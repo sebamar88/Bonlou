@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **BREAKING**: Package renamed from `bytekit` to `@bonloujs/core`. Update dependencies and imports (`bytekit/api-client` becomes `@bonloujs/core/api-client`). The API is unchanged.
 - **BREAKING**: CLI command renamed from `bytekit` to `bonlou`.
+- Releases are published from GitHub Actions through npm trusted publishing, without a stored npm token.
 
 ## [3.2.1] - 2026-05-10
 
