@@ -1,8 +1,8 @@
-[**bytekit v1.0.32**](../README.md)
+[**@bonloujs/core v1.0.32**](../README.md)
 
 ***
 
-[bytekit](../globals.md) / PollingResult
+[@bonloujs/core](../globals.md) / PollingResult
 
 # Interface: PollingResult\<T\>
 

@@ -55,7 +55,7 @@ try {
 ### ✅ ApiClient - Error handling automático + acceso completo
 
 ```typescript
-import { ApiClient, ApiError } from "bytekit";
+import { ApiClient, ApiError } from "@bonloujs/core";
 
 const client = new ApiClient({
   baseUrl: "https://api.groq.com/openai/v1",

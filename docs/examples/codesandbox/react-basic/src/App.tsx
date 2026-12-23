@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { ApiClient, ApiError } from "@sebamar88/bytekit";
+import { ApiClient, ApiError } from "@bonloujs/core";
 
 // Type definitions
 interface User {
@@ -71,7 +71,7 @@ function App() {
     return (
         <div className="container">
             <div className="header">
-                <h1>🚀 bytekit React Example</h1>
+                <h1>🚀 bonlou React Example</h1>
                 <p>Demonstrating ApiClient with React hooks</p>
             </div>
 

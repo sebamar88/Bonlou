@@ -1,6 +1,6 @@
-# Bytekit + React Example
+# Bonlou + React Example
 
-This example demonstrates how to use [bytekit](https://www.npmjs.com/package/bytekit) with React.
+This example demonstrates how to use [bonlou](https://www.npmjs.com/package/@bonloujs/core) with React.
 
 ## Features
 
@@ -22,7 +22,7 @@ npm start
 ### Basic Setup
 
 ```jsx
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 import { useState } from "react";
 
 function App() {
@@ -67,7 +67,7 @@ function useApiQuery(client, url) {
 
 ```jsx
 import { useQuery } from "@tanstack/react-query";
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 const client = createApiClient({ baseUrl: "https://api.example.com" });
 
@@ -81,8 +81,8 @@ function useUser(id) {
 
 ## Learn More
 
--   [Bytekit Documentation](https://github.com/sebamar88/utils)
--   [npm Package](https://www.npmjs.com/package/bytekit)
+-   [Bonlou Documentation](https://github.com/sebamar88/utils)
+-   [npm Package](https://www.npmjs.com/package/@bonloujs/core)
 -   [React Documentation](https://react.dev)
 
 ## License

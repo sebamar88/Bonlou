@@ -8,7 +8,7 @@ import {
     RequestQueue,
     RequestBatcher,
     QueueAbortError,
-} from "bytekit/async";
+} from "@bonloujs/core/async";
 
 // ---------------------------------------------------------------------------
 // Example 1: Concurrency-limited queue
@@ -211,7 +211,7 @@ async function example7_apiClientIntegration() {
     console.log("\n── Example 7: ApiClient transparent integration ──");
 
     // Inline import to avoid top-level dependency on ApiClient in the example
-    const { ApiClient } = await import("bytekit");
+    const { ApiClient } = await import("@bonloujs/core");
 
     // Queue limits concurrency across all client.get() calls
     const queuedClient = new ApiClient({

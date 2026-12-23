@@ -5,7 +5,7 @@
 
 ## Summary
 
-Add a zero-dependency, TypeScript-first functional pipeline system to bytekit that lets developers compose `map`, `filter`, and `reduce` operations with full type inference across async/sync transformations. A `pipe()` factory function builds a `Pipeline<TIn, TOut>` with a `.pipe(op)` chainable builder and a `.process(data)` executor. Additionally, `ApiClient` gains an optional per-request `pipeline` option so responses can be post-processed automatically.
+Add a zero-dependency, TypeScript-first functional pipeline system to bonlou that lets developers compose `map`, `filter`, and `reduce` operations with full type inference across async/sync transformations. A `pipe()` factory function builds a `Pipeline<TIn, TOut>` with a `.pipe(op)` chainable builder and a `.process(data)` executor. Additionally, `ApiClient` gains an optional per-request `pipeline` option so responses can be post-processed automatically.
 
 ## Technical Context
 
@@ -14,7 +14,7 @@ Add a zero-dependency, TypeScript-first functional pipeline system to bytekit th
 **Storage**: N/A
 **Testing**: Vitest 3.x (`vitest run`, `globals: true`)
 **Target Platform**: Node.js 18+, modern browsers (isomorphic — no Node-specific APIs)
-**Project Type**: Library module added to existing `bytekit` package
+**Project Type**: Library module added to existing `@bonloujs/core` package
 **Performance Goals**: Lazy evaluation — ops accumulate; execution starts only on `.process()` call
 **Constraints**: Zero deps; tree-shakeable ESM export; strict TypeScript (no `any` in public API)
 **Scale/Scope**: Single new file `src/utils/async/pipeline.ts` + minor edits to `ApiClient.ts`, `async/index.ts`, `package.json`, `src/utils/index.ts`

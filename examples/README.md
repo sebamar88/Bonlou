@@ -1,6 +1,6 @@
-# Bytekit Framework Examples
+# Bonlou Framework Examples
 
-Real-world examples demonstrating how to use bytekit with popular frameworks.
+Real-world examples demonstrating how to use bonlou with popular frameworks.
 
 ## Available Examples
 
@@ -39,7 +39,7 @@ npm run dev
 All frameworks use the same core API:
 
 ```js
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 const client = createApiClient({
     baseUrl: "https://api.example.com",
@@ -108,6 +108,6 @@ export function createApiStore(config) {
 
 ## Learn More
 
--   [Bytekit Documentation](https://github.com/yourusername/bytekit)
--   [API Reference](https://github.com/yourusername/bytekit#api-reference)
--   [Migration Guides](https://github.com/yourusername/bytekit#migration)
+-   [Bonlou Documentation](https://github.com/yourusername/Bonlou)
+-   [API Reference](https://github.com/yourusername/Bonlou#api-reference)
+-   [Migration Guides](https://github.com/yourusername/Bonlou#migration)

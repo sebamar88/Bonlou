@@ -5,7 +5,7 @@
 
 ## Summary
 
-Raise bytekit's test-suite coverage from **88% → 100%** (statements, branches, functions, lines) by adding behavioural tests for every currently-uncovered code path across `src/utils/async`, `src/utils/core`, `src/utils/helpers`, and `src/cli`. Additionally, exclude logic-free barrel re-export files from the coverage report, and raise all four coverage thresholds in `vitest.config.ts` to 100.
+Raise bonlou's test-suite coverage from **88% → 100%** (statements, branches, functions, lines) by adding behavioural tests for every currently-uncovered code path across `src/utils/async`, `src/utils/core`, `src/utils/helpers`, and `src/cli`. Additionally, exclude logic-free barrel re-export files from the coverage report, and raise all four coverage thresholds in `vitest.config.ts` to 100.
 
 The implementation is exclusively test-code (`.test.ts` additions to the existing `tests/` folder) plus one config change to `vitest.config.ts`. Zero production-code changes are required.
 

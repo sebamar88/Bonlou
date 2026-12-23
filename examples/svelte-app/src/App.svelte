@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { createApiClient } from 'bytekit';
+  import { createApiClient } from '@bonloujs/core';
 
   interface User {
     id: number;
@@ -32,7 +32,7 @@
 </script>
 
 <div class="container">
-  <h1>🚀 Bytekit + Svelte</h1>
+  <h1>🚀 Bonlou + Svelte</h1>
   
   <div class="example">
     <h2>API Client Example</h2>

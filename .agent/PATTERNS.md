@@ -1,4 +1,4 @@
-# Bytekit Coding Patterns
+# Bonlou Coding Patterns
 
 > Patrones de código y convenciones utilizadas en el proyecto.
 

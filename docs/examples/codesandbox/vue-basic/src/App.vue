@@ -1,6 +1,6 @@
 <template>
     <div class="header">
-        <h1>🚀 bytekit Vue Example</h1>
+        <h1>🚀 bonlou Vue Example</h1>
         <p>Demonstrating ApiClient with Vue 3 Composition API</p>
     </div>
 
@@ -54,7 +54,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
-import { ApiClient, ApiError } from "@sebamar88/bytekit";
+import { ApiClient, ApiError } from "@bonloujs/core";
 
 // Type definitions
 interface User {

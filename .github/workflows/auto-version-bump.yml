@@ -12,15 +12,13 @@ jobs:
         runs-on: ubuntu-latest
         permissions:
             contents: write
+            actions: write # dispatches release.yml
             pull-requests: read
 
         steps:
             - uses: actions/checkout@v4
               with:
                   fetch-depth: 0
-                  # IMPORTANT: To trigger the 'Auto Release' workflow which watches for package.json changes,
-                  # you should use a Personal Access Token (PAT) with 'contents: write' permissions.
-                  # If you use the default GITHUB_TOKEN, the push won't trigger other workflows.
                   token: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
 
             - name: Determine bump type from labels
@@ -50,9 +48,12 @@ jobs:
             - name: Bump version
               env:
                   PR_BODY: ${{ github.event.pull_request.body }}
-              run: node scripts/bump-version.js ${{ steps.labels.outputs.type }} "${{ github.event.pull_request.title }}"
+                  PR_TITLE: ${{ github.event.pull_request.title }}
+              run: node scripts/bump-version.js ${{ steps.labels.outputs.type }} "$PR_TITLE"
 
-            - name: Commit and push changes
+            - name: Commit, push and start the release
+              env:
+                  GH_TOKEN: ${{ github.token }}
               run: |
                   git config --global user.name "github-actions[bot]"
                   git config --global user.email "github-actions[bot]@users.noreply.github.com"
@@ -69,4 +70,5 @@ jobs:
                   else
                     git commit -m "chore(release): bump version to $VERSION [skip ci]"
                     git push origin main
+                    gh workflow run release.yml --ref main
                   fi

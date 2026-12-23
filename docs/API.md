@@ -1,6 +1,6 @@
 # API Reference
 
-Welcome to the **bytekit** API reference. This document provides an overview of all available modules in the current version (**v3.2.0+**).
+Welcome to the **bonlou** API reference. This document provides an overview of all available modules in the current version (**v3.2.0+**).
 
 ## 🌐 Networking & Resilience
 
@@ -15,7 +15,7 @@ Core modules for making robust, type-safe HTTP requests.
 - **[RateLimiter](./api/classes/RateLimiter.md)** - Token bucket and sliding window rate limiting.
 - **[ErrorBoundary](./api/classes/ErrorBoundary.md)** - Global error normalization and recovery.
 
-## ⚡ Async Toolkit (`bytekit/async`)
+## ⚡ Async Toolkit (`@bonloujs/core/async`)
 
 High-performance utilities for concurrency and execution control.
 

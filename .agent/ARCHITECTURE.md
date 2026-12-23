@@ -1,4 +1,4 @@
-# Bytekit Architecture
+# Bonlou Architecture
 
 > Este documento describe la arquitectura técnica del proyecto.
 
@@ -9,7 +9,7 @@ graph TB
     subgraph Entry["Entry Points"]
         Main["index.ts"]
         CLI["cli/index.ts"]
-        Modular["Modular exports<br/>bytekit/api-client, etc."]
+        Modular["Modular exports<br/>@bonloujs/core/api-client, etc."]
     end
     
     subgraph Core["Core Modules"]

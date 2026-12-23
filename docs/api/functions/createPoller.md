@@ -1,8 +1,8 @@
-[**bytekit v1.0.32**](../README.md)
+[**@bonloujs/core v1.0.32**](../README.md)
 
 ***
 
-[bytekit](../globals.md) / createPoller
+[@bonloujs/core](../globals.md) / createPoller
 
 # Function: createPoller()
 

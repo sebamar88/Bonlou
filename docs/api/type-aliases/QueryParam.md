@@ -1,8 +1,8 @@
-[**bytekit v1.0.32**](../README.md)
+[**@bonloujs/core v1.0.32**](../README.md)
 
 ***
 
-[bytekit](../globals.md) / QueryParam
+[@bonloujs/core](../globals.md) / QueryParam
 
 # Type Alias: QueryParam
 

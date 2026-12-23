@@ -24,13 +24,13 @@ This directory contains automated workflows for CI/CD, testing, and repository m
 - **Purpose:** Track and improve test coverage
 
 #### `release.yml` - Automated Releases
-- **Triggers:** Push to main when package.json changes
+- **Triggers:** Every PR merged to main (dispatched by `auto-version-bump.yml`), or a push to main that changes the version
 - **Jobs:**
   - Create GitHub releases
   - Publish to npm
   - Generate release notes
 - **Purpose:** Automate package publishing
-- **Requirements:** Set `NPM_TOKEN` secret
+- **Requirements:** npm Trusted Publisher, no token (see `../ACTIONS_SETUP.md`)
 
 ### 🔒 Security
 
@@ -73,12 +73,7 @@ This directory contains automated workflows for CI/CD, testing, and repository m
 
 Add these secrets in repository settings:
 
-1. **`NPM_TOKEN`** (for release.yml)
-   - Go to npmjs.com → Access Tokens
-   - Create automation token
-   - Add to GitHub Secrets
-
-2. **`CODECOV_TOKEN`** (optional, for ci.yml)
+1. **`CODECOV_TOKEN`** (optional, for ci.yml)
    - Go to codecov.io
    - Add repository
    - Copy token to GitHub Secrets
@@ -96,9 +91,9 @@ Workflows require these permissions:
 Add these to your README.md:
 
 ```markdown
-![CI](https://github.com/sebamar88/bytekit/workflows/CI/badge.svg)
-![CodeQL](https://github.com/sebamar88/bytekit/workflows/CodeQL%20Security%20Analysis/badge.svg)
-[![codecov](https://codecov.io/gh/sebamar88/bytekit/branch/main/graph/badge.svg)](https://codecov.io/gh/sebamar88/bytekit)
+![CI](https://github.com/sebamar88/Bonlou/workflows/CI/badge.svg)
+![CodeQL](https://github.com/sebamar88/Bonlou/workflows/CodeQL%20Security%20Analysis/badge.svg)
+[![codecov](https://codecov.io/gh/sebamar88/Bonlou/branch/main/graph/badge.svg)](https://codecov.io/gh/sebamar88/Bonlou)
 ```
 
 ## Customization
@@ -144,7 +139,7 @@ days-before-issue-close: 14  # Days before closing
 
 ### Release Failing
 
-1. Verify `NPM_TOKEN` is valid
+1. On `ENEEDAUTH`, check the npm Trusted Publisher fields (see `../ACTIONS_SETUP.md`)
 2. Check package.json version is unique
 3. Ensure tests pass before release
 

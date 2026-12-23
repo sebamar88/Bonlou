@@ -29,7 +29,7 @@ export function zodAdapter<T>(schema: {
  *
  * @example
  * import { object, string } from "valibot";
- * import { valibotAdapter } from "bytekit";
+ * import { valibotAdapter } from "@bonloujs/core";
  *
  * const schema = object({ name: string() });
  * const adapter = valibotAdapter(schema, parse);

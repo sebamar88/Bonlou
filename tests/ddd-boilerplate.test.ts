@@ -45,7 +45,7 @@ describe("generateDddBoilerplate", () => {
     });
 
     it("crea la jerarquía y archivos de puertos inbound/outbound", async () => {
-        tmp = await fs.mkdtemp(path.join(os.tmpdir(), "bytekit-ddd-"));
+        tmp = await fs.mkdtemp(path.join(os.tmpdir(), "bonlou-ddd-"));
         originalCwd = process.cwd();
         process.chdir(tmp);
         const { rootDir, slug } = await generateDddBoilerplate({
@@ -86,7 +86,7 @@ describe("generateDddBoilerplate", () => {
     });
 
     it("rechaza dominio vacío", async () => {
-        tmp = await fs.mkdtemp(path.join(os.tmpdir(), "bytekit-ddd-"));
+        tmp = await fs.mkdtemp(path.join(os.tmpdir(), "bonlou-ddd-"));
         originalCwd = process.cwd();
         process.chdir(tmp);
         await expect(
@@ -99,7 +99,7 @@ describe("generateDddBoilerplate", () => {
     });
 
     it("rechaza nombre de puerto vacío", async () => {
-        tmp = await fs.mkdtemp(path.join(os.tmpdir(), "bytekit-ddd-"));
+        tmp = await fs.mkdtemp(path.join(os.tmpdir(), "bonlou-ddd-"));
         originalCwd = process.cwd();
         process.chdir(tmp);
         await expect(
@@ -112,7 +112,7 @@ describe("generateDddBoilerplate", () => {
     });
 
     it("genera entidad, repositorio, casos de uso e impl HTTP cubriendo todas las ramas de verbo (POST/PUT/PATCH/DELETE/GET)", async () => {
-        tmp = await fs.mkdtemp(path.join(os.tmpdir(), "bytekit-ddd-actions-"));
+        tmp = await fs.mkdtemp(path.join(os.tmpdir(), "bonlou-ddd-actions-"));
         originalCwd = process.cwd();
         process.chdir(tmp);
         const { rootDir, slug } = await generateDddBoilerplate({
@@ -229,7 +229,7 @@ describe("generateDddBoilerplate", () => {
     });
 
     it("silencia EEXIST al generar dos veces en el mismo directorio", async () => {
-        tmp = await fs.mkdtemp(path.join(os.tmpdir(), "bytekit-ddd-twice-"));
+        tmp = await fs.mkdtemp(path.join(os.tmpdir(), "bonlou-ddd-twice-"));
         originalCwd = process.cwd();
         process.chdir(tmp);
         // Primera pasada — crea directorios y .gitkeep
@@ -248,7 +248,7 @@ describe("generateDddBoilerplate", () => {
     });
 
     it("relanza errores no-EEXIST que ocurren al escribir .gitkeep (rama throw e, línea 371)", async () => {
-        tmp = await fs.mkdtemp(path.join(os.tmpdir(), "bytekit-ddd-rethrow-"));
+        tmp = await fs.mkdtemp(path.join(os.tmpdir(), "bonlou-ddd-rethrow-"));
         originalCwd = process.cwd();
         process.chdir(tmp);
         const permError = Object.assign(new Error("Permission denied"), {
@@ -271,9 +271,7 @@ describe("generateDddBoilerplate", () => {
     });
 
     it("genera interfaz de repositorio sin EntityProps cuando ninguna acción usa PATCH (rama needsProps=false)", async () => {
-        tmp = await fs.mkdtemp(
-            path.join(os.tmpdir(), "bytekit-ddd-nopartial-")
-        );
+        tmp = await fs.mkdtemp(path.join(os.tmpdir(), "bonlou-ddd-nopartial-"));
         originalCwd = process.cwd();
         process.chdir(tmp);
         await generateDddBoilerplate({
@@ -294,7 +292,7 @@ describe("generateDddBoilerplate", () => {
     });
 
     it("usa el slug como directorio raíz cuando outDir no se proporciona (rama `|| slug`)", async () => {
-        tmp = await fs.mkdtemp(path.join(os.tmpdir(), "bytekit-ddd-cwd-"));
+        tmp = await fs.mkdtemp(path.join(os.tmpdir(), "bonlou-ddd-cwd-"));
         originalCwd = process.cwd();
         process.chdir(tmp);
         const { rootDir, slug } = await generateDddBoilerplate({

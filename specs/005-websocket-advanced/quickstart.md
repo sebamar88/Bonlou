@@ -8,7 +8,7 @@
 ## US1 — Auto-reconnect with Exponential Backoff
 
 ```typescript
-import { WebSocketHelper } from "@bytekit/utils/helpers";
+import { WebSocketHelper } from "@bonloujs/core";
 
 const ws = new WebSocketHelper("wss://api.example.com/stream", {
   reconnect: true,
@@ -52,7 +52,7 @@ unsubMaxRetries();
 ## US1 — Custom Backoff Function
 
 ```typescript
-import { WebSocketHelper } from "@bytekit/utils/helpers";
+import { WebSocketHelper } from "@bonloujs/core";
 
 const ws = new WebSocketHelper("wss://api.example.com/stream", {
   backoffStrategy: (attempt) => {
@@ -71,8 +71,8 @@ await ws.connect();
 ## US2 — Schema Validation (with Zod)
 
 ```typescript
-import { WebSocketHelper } from "@bytekit/utils/helpers";
-import { zodAdapter } from "@bytekit/utils/core"; // SchemaAdapter wrapper
+import { WebSocketHelper } from "@bonloujs/core";
+import { zodAdapter } from "@bonloujs/core"; // SchemaAdapter wrapper
 import { z } from "zod";
 
 const TradeSchema = z.object({
@@ -107,8 +107,8 @@ await ws.connect();
 ## US2 — Schema Validation (with Valibot)
 
 ```typescript
-import { WebSocketHelper } from "@bytekit/utils/helpers";
-import { valibotAdapter } from "@bytekit/utils/core";
+import { WebSocketHelper } from "@bonloujs/core";
+import { valibotAdapter } from "@bonloujs/core";
 import * as v from "valibot";
 
 const ChatMessageSchema = v.object({
@@ -134,7 +134,7 @@ await ws.connect();
 ## US3 — Heartbeat with Pong Detection
 
 ```typescript
-import { WebSocketHelper } from "@bytekit/utils/helpers";
+import { WebSocketHelper } from "@bonloujs/core";
 
 const ws = new WebSocketHelper("wss://api.example.com/stream", {
   heartbeatIntervalMs: 15000, // ping every 15 s
@@ -159,8 +159,8 @@ await ws.connect();
 ## All Features Combined
 
 ```typescript
-import { WebSocketHelper } from "@bytekit/utils/helpers";
-import { zodAdapter } from "@bytekit/utils/core";
+import { WebSocketHelper } from "@bonloujs/core";
+import { zodAdapter } from "@bonloujs/core";
 import { z } from "zod";
 
 const PriceUpdateSchema = z.object({
@@ -217,7 +217,7 @@ await ws.connect();
 ## JavaScript (no types)
 
 ```js
-import { WebSocketHelper } from "@bytekit/utils/helpers";
+import { WebSocketHelper } from "@bonloujs/core";
 
 const ws = new WebSocketHelper("wss://api.example.com/stream", {
   reconnect: true,

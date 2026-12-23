@@ -1,6 +1,6 @@
-# 📚 bytekit Examples
+# 📚 bonlou Examples
 
-Interactive examples and code snippets demonstrating bytekit features.
+Interactive examples and code snippets demonstrating bonlou features.
 
 ## 🚀 Quick Links
 
@@ -23,7 +23,7 @@ node signal-basic.js
 
 ### Interactive Examples
 
-Try bytekit in your browser without installation:
+Try bonlou in your browser without installation:
 
 #### React
 
@@ -46,7 +46,7 @@ Try bytekit in your browser without installation:
 ### ApiClient - Basic Request
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 const api = new ApiClient({
     baseUrl: "https://jsonplaceholder.typicode.com",
@@ -88,7 +88,7 @@ users.forEach((u) => console.log(u.email));
 ### Error Handling
 
 ```typescript
-import { ApiClient, ApiError } from "bytekit";
+import { ApiClient, ApiError } from "@bonloujs/core";
 
 const api = new ApiClient({
     baseUrl: "https://api.example.com",
@@ -109,7 +109,7 @@ try {
 ### Request Caching
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 const api = new ApiClient({
     baseUrl: "https://api.example.com",
@@ -173,7 +173,7 @@ const api = new ApiClient({
 ### String Utilities
 
 ```typescript
-import { StringUtils } from "bytekit";
+import { StringUtils } from "@bonloujs/core";
 
 // Format
 StringUtils.capitalize("hello world"); // "Hello world"
@@ -200,7 +200,7 @@ StringUtils.slugify("Hello World! 🎉");
 ### Date Utilities
 
 ```typescript
-import { DateUtils } from "bytekit";
+import { DateUtils } from "@bonloujs/core";
 
 // Format
 DateUtils.format(new Date(), "YYYY-MM-DD");
@@ -225,7 +225,7 @@ DateUtils.getBusinessDaysBetween(startDate, endDate);
 ### Array Utilities
 
 ```typescript
-import { ArrayUtils } from "bytekit";
+import { ArrayUtils } from "@bonloujs/core";
 
 const users = [
     { id: 1, name: "Alice", age: 30 },
@@ -253,7 +253,7 @@ ArrayUtils.sortBy(users, "age", "desc");
 ### Logging
 
 ```typescript
-import { createLogger } from "bytekit";
+import { createLogger } from "@bonloujs/core";
 
 const logger = createLogger({
     namespace: "app",
@@ -269,7 +269,7 @@ logger.error("Request failed", { endpoint: "/users" }, error);
 ### Profiling
 
 ```typescript
-import { Profiler, withTiming } from "bytekit";
+import { Profiler, withTiming } from "@bonloujs/core";
 
 const profiler = new Profiler({ namespace: "api" });
 
@@ -293,7 +293,7 @@ console.log(metrics.fetchUsers);
 
 ```typescript
 import { useState, useEffect } from 'react';
-import { ApiClient } from 'bytekit';
+import { ApiClient } from '@bonloujs/core';
 
 const api = new ApiClient({
   baseUrl: 'https://api.example.com',
@@ -331,7 +331,7 @@ function UserList() {
 
 ```typescript
 import { ref, onMounted } from "vue";
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 const api = new ApiClient({
     baseUrl: "https://api.example.com",
@@ -359,7 +359,7 @@ export default {
 
 ```typescript
 import { writable } from "svelte/store";
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 const api = new ApiClient({
     baseUrl: "https://api.example.com",
@@ -394,7 +394,7 @@ https://codesandbox.io/s/new?template=typescript
 Add this code:
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 const api = new ApiClient({
     baseUrl: "https://jsonplaceholder.typicode.com",
@@ -408,7 +408,7 @@ console.log(users);
 #### 2. String Utilities
 
 ```typescript
-import { StringUtils } from "bytekit";
+import { StringUtils } from "@bonloujs/core";
 
 console.log(StringUtils.capitalize("hello world")); // "Hello world"
 console.log(StringUtils.camelCase("hello_world")); // "helloWorld"
@@ -421,7 +421,7 @@ console.log(StringUtils.truncate("Long text", { maxLength: 5 }));
 #### 3. Date Utilities
 
 ```typescript
-import { DateUtils } from "bytekit";
+import { DateUtils } from "@bonloujs/core";
 
 console.log(DateUtils.format(new Date(), "YYYY-MM-DD"));
 console.log(DateUtils.timeAgo(new Date("2024-01-01")));
@@ -430,15 +430,15 @@ console.log(DateUtils.addDays(new Date(), 7));
 
 ## 📚 More Resources
 
-- **[API Reference](https://github.com/sebamar88/bytekit/wiki)** - Complete documentation
-- **[GitHub Repository](https://github.com/sebamar88/bytekit)** - Source code
-- **[npm Package](https://npmjs.com/package/@sebamar88/bytekit)** - Install
+- **[API Reference](https://github.com/sebamar88/Bonlou/wiki)** - Complete documentation
+- **[GitHub Repository](https://github.com/sebamar88/Bonlou)** - Source code
+- **[npm Package](https://npmjs.com/package/@bonloujs/core)** - Install
 
 ## 💬 Need Help?
 
-- **[Open an Issue](https://github.com/sebamar88/bytekit/issues)**
-- **[Discussions](https://github.com/sebamar88/bytekit/discussions)**
+- **[Open an Issue](https://github.com/sebamar88/Bonlou/issues)**
+- **[Discussions](https://github.com/sebamar88/Bonlou/discussions)**
 
 ---
 
-Made with ❤️ by the bytekit team
+Made with ❤️ by the bonlou team

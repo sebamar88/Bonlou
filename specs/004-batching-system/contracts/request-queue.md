@@ -1,7 +1,7 @@
 # Interface Contract: RequestQueue & RequestBatcher
 
 **Feature**: `004-batching-system`  
-**Module**: `bytekit/async`
+**Module**: `@bonloujs/core/async`
 
 ---
 

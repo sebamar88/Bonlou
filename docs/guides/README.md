@@ -1,6 +1,6 @@
-# 📚 ByteKit Guides
+# 📚 Bonlou Guides
 
-Explore the following guides to master the ByteKit toolkit.
+Explore the following guides to master the Bonlou toolkit.
 
 ### 🚀 Getting Started
 - **[Getting Started](./GETTING_STARTED.md)**: Core concepts, installation, and first steps.

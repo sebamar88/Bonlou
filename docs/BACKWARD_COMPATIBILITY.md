@@ -1,4 +1,4 @@
-# Retrocompatibilidad de bytekit
+# Retrocompatibilidad de bonlou
 
 ## ✅ Cambios implementados
 
@@ -7,7 +7,7 @@
 **Antes**: `typescript >= 5.9.0`
 **Ahora**: `typescript >= 4.5.0`
 
-bytekit ahora soporta versiones de TypeScript desde **4.5.0** en adelante, haciéndolo compatible con una mayor cantidad de proyectos.
+bonlou ahora soporta versiones de TypeScript desde **4.5.0** en adelante, haciéndolo compatible con una mayor cantidad de proyectos.
 
 ### Cambios en tsconfig.json
 
@@ -87,18 +87,18 @@ pnpm tsx scripts/test-error-handling.ts # ✅ OK
 ## 📦 Instalación en proyectos con TypeScript 4.5+
 
 ```bash
-npm install bytekit
+npm install @bonloujs/core
 # o
-pnpm add bytekit
+pnpm add @bonloujs/core
 # o
-yarn add bytekit
+yarn add @bonloujs/core
 ```
 
 **No debería haber warnings sobre peer dependencies** con TypeScript 4.5+.
 
 ## 🔄 Migración desde versiones anteriores
 
-Si ya usas bytekit, **no necesitas cambiar nada**. Los cambios son solo internos para mejorar la compatibilidad.
+Si ya usas bonlou, **no necesitas cambiar nada**. Los cambios son solo internos para mejorar la compatibilidad.
 
 ## ⚠️ Nota sobre moduleResolution
 

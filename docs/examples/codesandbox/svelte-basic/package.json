@@ -1,7 +1,7 @@
 {
-    "name": "bytekit-svelte-example",
+    "name": "bonlou-svelte-example",
     "version": "1.0.0",
-    "description": "Svelte example using bytekit",
+    "description": "Svelte example using bonlou",
     "type": "module",
     "scripts": {
         "dev": "vite",
@@ -9,7 +9,7 @@
         "preview": "vite preview"
     },
     "dependencies": {
-        "@sebamar88/bytekit": "latest"
+        "@bonloujs/core": "latest"
     },
     "devDependencies": {
         "@sveltejs/vite-plugin-svelte": "^3.0.0",

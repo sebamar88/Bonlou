@@ -1,4 +1,4 @@
-# SonarQube Issues - bytekit
+# SonarQube Issues - bonlou
 
 ## ✅ Issues Corregidos
 
@@ -124,18 +124,18 @@ throw new HttpError(response.status, response.statusText);
 
 ```typescript
 // src/utils/errors/index.ts
-export class BytekitError extends Error {
+export class BonlouError extends Error {
     constructor(
         message: string,
         public code: string,
         public details?: Record<string, unknown>
     ) {
         super(message);
-        this.name = "BytekitError";
+        this.name = "BonlouError";
     }
 }
 
-export class HttpError extends BytekitError {
+export class HttpError extends BonlouError {
     constructor(
         public status: number,
         message: string,
@@ -146,14 +146,14 @@ export class HttpError extends BytekitError {
     }
 }
 
-export class ValidationError extends BytekitError {
+export class ValidationError extends BonlouError {
     constructor(message: string, details?: Record<string, unknown>) {
         super(message, "VALIDATION_ERROR", details);
         this.name = "ValidationError";
     }
 }
 
-export class ConfigurationError extends BytekitError {
+export class ConfigurationError extends BonlouError {
     constructor(message: string, details?: Record<string, unknown>) {
         super(message, "CONFIGURATION_ERROR", details);
         this.name = "ConfigurationError";
@@ -180,7 +180,7 @@ static generateToken(length: number = 32): string {
 
 ```properties
 # sonar-project.properties
-sonar.projectKey=bytekit
+sonar.projectKey=bonlou
 sonar.organization=sebamar88
 sonar.sources=src
 sonar.tests=tests

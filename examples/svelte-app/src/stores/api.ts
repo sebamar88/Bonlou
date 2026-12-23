@@ -1,5 +1,5 @@
 import { writable } from "svelte/store";
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 export function createApiStore(config: Parameters<typeof createApiClient>[0]) {
     const client = createApiClient(config);

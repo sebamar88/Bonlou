@@ -5,16 +5,16 @@ import { pathToFileURL } from "node:url";
 import { expect, test, describe, beforeEach, afterEach } from "vitest";
 
 /**
- * Integration tests for the bytekit CLI using subprocess execution
+ * Integration tests for the bonlou CLI using subprocess execution
  * to avoid environment pollution and serialization issues.
  */
-describe("bytekit CLI Integration", () => {
+describe("bonlou CLI Integration", () => {
     let tempDir: string;
     let originalCwd: string;
     let originalFetch: typeof globalThis.fetch;
 
     beforeEach(async () => {
-        tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "bytekit-cli-test-"));
+        tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "bonlou-cli-test-"));
         originalCwd = process.cwd();
         originalFetch = globalThis.fetch;
     });
@@ -36,8 +36,8 @@ describe("bytekit CLI Integration", () => {
             status: 200,
             url: String(url),
             headers: new Headers({ "content-type": "application/json" }),
-            json: async () => ({ id: 1, name: "ByteKit" }),
-            text: async () => JSON.stringify({ id: 1, name: "ByteKit" }),
+            json: async () => ({ id: 1, name: "Bonlou" }),
+            text: async () => JSON.stringify({ id: 1, name: "Bonlou" }),
             body: null,
         });
 
@@ -192,7 +192,7 @@ describe("bytekit CLI Integration", () => {
         );
         expect(findUseCase).toContain("export class FindByIdProductUseCase");
 
-        // HTTP infrastructure — always uses ApiClient from bytekit
+        // HTTP infrastructure — always uses ApiClient from bonlou
         const httpRepo = await fs.readFile(
             path.join(
                 tempDir,
@@ -205,11 +205,11 @@ describe("bytekit CLI Integration", () => {
         );
         expect(httpRepo).toContain("export class HttpProductRepository");
         expect(httpRepo).toContain("implements IProductRepository");
-        expect(httpRepo).toContain('from "bytekit/api-client"');
+        expect(httpRepo).toContain('from "@bonloujs/core/api-client"');
         expect(httpRepo).toContain("this.client");
     });
 
-    test("should import ApiClient from bytekit when --bytekit flag is set", async () => {
+    test("should import ApiClient from bonlou when --bonlou flag is set", async () => {
         const cliUrl = pathToFileURL(
             path.join(originalCwd, "dist/cli/index.js")
         ).href;
@@ -233,7 +233,7 @@ describe("bytekit CLI Integration", () => {
             ),
             "utf8"
         );
-        expect(httpRepo).toContain('from "bytekit/api-client"');
+        expect(httpRepo).toContain('from "@bonloujs/core/api-client"');
         expect(httpRepo).toContain("ApiClient");
         expect(httpRepo).toContain("this.client");
         expect(httpRepo).not.toContain("this.baseUrl");

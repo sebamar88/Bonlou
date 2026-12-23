@@ -1,4 +1,4 @@
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 /**
  * Example: Best way to handle paginated results and filtering

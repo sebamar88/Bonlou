@@ -1,4 +1,4 @@
-# Bytekit v3 Security Migration Guide
+# Bonlou v3 Security Migration Guide
 
 ## Overview
 
@@ -36,10 +36,10 @@ What to change:
 `CryptoUtils.hash()` now throws when no secure crypto backend is available.
 
 Previous behavior:
-- bytekit could fall back to `simpleHash()`, which is not cryptographically secure.
+- bonlou could fall back to `simpleHash()`, which is not cryptographically secure.
 
 New behavior:
-- bytekit fails fast so callers cannot mistake a weak hash for a secure one.
+- bonlou fails fast so callers cannot mistake a weak hash for a secure one.
 
 What to change:
 - ensure the runtime provides `crypto.subtle` or a real Node crypto backend.
@@ -83,7 +83,7 @@ What to change:
 
 ## Recommended Upgrade Steps
 
-1. Upgrade to `bytekit@3`.
+1. Upgrade to `@bonloujs/core@3`.
 2. Regenerate any CLI-produced types.
 3. Re-run tests and snapshot checks.
 4. Audit any code that serializes `ApiError`.

@@ -81,7 +81,7 @@ jobs:
                   token: ${{ secrets.CODECOV_TOKEN }}
                   files: ./coverage/lcov.info
                   flags: unittests
-                  name: codecov-bytekit
+                  name: codecov-bonlou
                   fail_ci_if_error: false
                   verbose: true
 
@@ -102,7 +102,7 @@ jobs:
               with:
                   auth: ${{ env.GIST_SECRET }}
                   gistID: ${{ env.GIST_ID }}
-                  filename: bytekit-coverage.json
+                  filename: bonlou-coverage.json
                   label: Coverage
                   message: ${{ steps.coverage.outputs.coverage }}%
                   valColorRange: ${{ steps.coverage.outputs.coverage }}

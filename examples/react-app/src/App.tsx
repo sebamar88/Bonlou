@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 interface User {
     id: number;
@@ -68,7 +68,7 @@ export default function App() {
 
     return (
         <div style={{ padding: "2rem", fontFamily: "system-ui" }}>
-            <h1>🚀 Bytekit + React</h1>
+            <h1>🚀 Bonlou + React</h1>
 
             <div style={{ marginTop: "2rem" }}>
                 <h2>API Client Example</h2>

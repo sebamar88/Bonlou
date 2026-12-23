@@ -1,8 +1,8 @@
-[**bytekit v1.0.32**](../README.md)
+[**@bonloujs/core v1.0.32**](../README.md)
 
 ***
 
-[bytekit](../globals.md) / EventEmitter
+[@bonloujs/core](../globals.md) / EventEmitter
 
 # Class: EventEmitter\<Events\>
 

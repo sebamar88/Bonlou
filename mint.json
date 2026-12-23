@@ -1,6 +1,6 @@
 {
   "$schema": "https://mintlify.com/schema.json",
-  "name": "bytekit",
+  "name": "bonlou",
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg"
@@ -18,12 +18,12 @@
   "topbarLinks": [
     {
       "name": "Support",
-      "url": "https://github.com/sebamar88/bytekit/issues"
+      "url": "https://github.com/sebamar88/Bonlou/issues"
     }
   ],
   "topbarCtaButton": {
     "name": "GitHub",
-    "url": "https://github.com/sebamar88/bytekit"
+    "url": "https://github.com/sebamar88/Bonlou"
   },
   "tabs": [
     {
@@ -77,6 +77,6 @@
     }
   ],
   "footerSocials": {
-    "github": "https://github.com/sebamar88/bytekit"
+    "github": "https://github.com/sebamar88/Bonlou"
   }
 }

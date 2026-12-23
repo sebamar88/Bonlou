@@ -1,5 +1,5 @@
 {
-    "projectTitle": "ByteKit (Isomorphic HTTP & Async Toolkit)",
+    "projectTitle": "Bonlou (Isomorphic HTTP & Async Toolkit)",
     "description": "Lightning-fast, zero-dependency TypeScript toolkit for Isomorphic HTTP networking, Resilience (retries, circuit breaker), and Advanced Async utilities.",
     "folders": [
         "src",
@@ -22,10 +22,10 @@
         "Always handle API failures by catching the exported ApiError class. The error.message property is automatically localized based on the client's locale and errorMessages config.",
         "To achieve full resilience, combine retryPolicy, circuitBreaker, and rateLimiter directly in the ApiClient config object.",
         "You must prevent duplicate requests using the dedupe: true option and cache successful responses using cache: true with a defined cacheTTL in request options.",
-        "To enable structured logging for retries, you must pass a ByteKit Logger instance to the ApiClient constructor. It automatically logs every request and retry lifecycle event.",
+        "To enable structured logging for retries, you must pass a Bonlou Logger instance to the ApiClient constructor. It automatically logs every request and retry lifecycle event.",
         "Standardize all collection handling using api.getList(path, { pagination, filters, sort }). This method automatically constructs complex query strings and handles paginated JSON responses.",
         "Always ensure type-safe responses by passing a zodAdapter(schema) or valibotAdapter(schema) to the validateResponse option in any ApiClient request.",
         "Configure automatic retries for transient failures by defining retryPolicy: { maxAttempts: N, initialDelayMs: X, backoffMultiplier: 2 } in the ApiClient constructor configuration.",
-        "Always prefer modular sub-path imports for better tree-shaking: 'bytekit/api-client', 'bytekit/async', 'bytekit/streaming', 'bytekit/logger', 'bytekit/schema-adapter'."
+        "Always prefer modular sub-path imports for better tree-shaking: '@bonloujs/core/api-client', '@bonloujs/core/async', '@bonloujs/core/streaming', '@bonloujs/core/logger', '@bonloujs/core/schema-adapter'."
     ]
 }

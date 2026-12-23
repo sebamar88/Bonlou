@@ -31,7 +31,7 @@
 - [X] T003 Add `pipe(...ops)` factory function with 7 typed overloads (1-op to 7-op) and an escape-hatch variadic overload — all returning `Pipeline<TIn, TOut>` — in `src/utils/async/pipeline.ts`
 - [X] T004 Export `Pipeline`, `PipelineOp`, and `pipe` from `src/utils/async/index.ts`
 
-**Checkpoint**: `pnpm build` passes. Consumers can `import { Pipeline, pipe } from "bytekit"` and chain `.pipe()` calls, but operator factories are not yet available.
+**Checkpoint**: `pnpm build` passes. Consumers can `import { Pipeline, pipe } from "@bonloujs/core"` and chain `.pipe()` calls, but operator factories are not yet available.
 
 ---
 
@@ -105,7 +105,7 @@
 
 - [X] T026 [P] Add `"./pipeline"` export entry to `package.json` pointing to `dist/utils/async/pipeline` (types + import) following the existing pattern for `"./async"`, `"./websocket"` etc.
 - [X] T027 [P] Create `examples/pipeline-example.ts` demonstrating: sync composition (filter + map + reduce), async map with enrichment, mixed sync/async pipeline, ApiClient integration, and the dynamic builder pattern — per quickstart.md
-- [X] T028 [P] Update `bytekit.wiki/` (create `Pipeline.md`) with: description, all exported types/functions with signatures, options table, How It Works section, and 3+ examples
+- [X] T028 [P] Update `bonlou.wiki/` (create `Pipeline.md`) with: description, all exported types/functions with signatures, options table, How It Works section, and 3+ examples
 - [X] T029 Run `pnpm test` (full suite) and confirm all tests pass with zero regressions across all existing tests
 - [X] T030 Run `pnpm test -- --coverage pipeline` scoped to `src/utils/async/pipeline.ts` and confirm statement/branch/function/line coverage ≥ 95%
 

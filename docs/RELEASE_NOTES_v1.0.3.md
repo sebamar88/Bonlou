@@ -1,4 +1,4 @@
-# ✅ Corrección de bytekit para compatibilidad con Groq API y otras APIs externas
+# ✅ Corrección de bonlou para compatibilidad con Groq API y otras APIs externas
 
 ## 📝 Resumen Ejecutivo
 
@@ -183,21 +183,21 @@ git push origin v1.0.3
 
 Luego ir a GitHub y crear un release con las notas del CHANGELOG.
 
-### 6. Actualizar en proyectos que usan bytekit
+### 6. Actualizar en proyectos que usan bonlou
 
 ```bash
 # En cloudcost-calculator y otros proyectos
-pnpm update bytekit
+pnpm update @bonloujs/core
 # o
-npm update bytekit
+npm update @bonloujs/core
 ```
 
 ## 🎯 Ejemplo de Uso con Groq API
 
-Después de actualizar bytekit, este código debería funcionar perfectamente:
+Después de actualizar bonlou, este código debería funcionar perfectamente:
 
 ```javascript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 const client = new ApiClient({
     baseURL: "https://api.groq.com/openai/v1",
@@ -272,7 +272,7 @@ await client.post("/data", {
 
 Si encuentras algún problema después de esta actualización, por favor:
 
-1. Verifica que estás usando la versión más reciente de bytekit
+1. Verifica que estás usando la versión más reciente de bonlou
 2. Ejecuta `node verify-fix.js` para verificar que el fix está aplicado
 3. Revisa los logs con un Logger configurado para ver los headers
 4. Abre un issue en GitHub con detalles completos

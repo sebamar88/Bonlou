@@ -78,7 +78,7 @@ Transforms each element in an array. Async `fn` values are resolved concurrently
 
 **Behaviour**:
 - Preserves order (same as `Array.prototype.map`).
-- All `fn` calls run concurrently (wrapped in `Promise.all`). For sequential processing, use `sequential` from `bytekit/async`.
+- All `fn` calls run concurrently (wrapped in `Promise.all`). For sequential processing, use `sequential` from `@bonloujs/core/async`.
 - Throws (from `fn`) will reject the wrapping `Promise.all`.
 
 ---
@@ -199,4 +199,4 @@ try {
 }
 ```
 
-This matches the error model of all other bytekit async utilities (no hidden error swallowing).
+This matches the error model of all other bonlou async utilities (no hidden error swallowing).

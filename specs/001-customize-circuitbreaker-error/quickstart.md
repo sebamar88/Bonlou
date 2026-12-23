@@ -7,7 +7,7 @@ This guide shows how to configure the `ApiClient` to display human-readable erro
 When initializing the `ApiClient`, provide an `errorMessageFormatter` inside the `circuitBreaker` configuration.
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 const client = new ApiClient({
     baseUrl: "https://api.example.com",

@@ -4,8 +4,8 @@
  * Demonstrates all Pipeline features: sync composition, async operators,
  * immutability, the builder pattern, and ApiClient integration.
  */
-import { pipe, map, filter, reduce, Pipeline } from "bytekit/pipeline";
-import { ApiClient } from "bytekit";
+import { pipe, map, filter, reduce, Pipeline } from "@bonloujs/core/pipeline";
+import { ApiClient } from "@bonloujs/core";
 
 // ── Example 1: Sync composition (filter + map + reduce) ───────────────────────
 

@@ -1,6 +1,6 @@
 # Advanced Usage Guide
 
-This guide covers advanced patterns and techniques for getting the most out of bytekit.
+This guide covers advanced patterns and techniques for getting the most out of bonlou.
 
 For specific advanced topics, see our dedicated guides:
 - [📊 Resilience & Performance](./RESILIENCE.md) (Retries, Circuit Breaker, Rate Limiting)
@@ -15,7 +15,7 @@ For specific advanced topics, see our dedicated guides:
 Replace the default fetch with your own implementation:
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 import nodeFetch from "node-fetch";
 
 const api = new ApiClient({
@@ -29,7 +29,7 @@ const api = new ApiClient({
 Prevent duplicate concurrent requests:
 
 ```typescript
-import { ApiClient, RequestDeduplicator } from "bytekit";
+import { ApiClient, RequestDeduplicator } from "@bonloujs/core";
 
 const deduplicator = new RequestDeduplicator();
 const api = new ApiClient({ baseUrl: "https://api.example.com" });
@@ -48,7 +48,7 @@ const [users1, users2, users3] = await Promise.all([
 Validate API responses against schemas:
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 const api = new ApiClient({
     baseUrl: "https://api.example.com",
@@ -72,7 +72,7 @@ const user = await api.get("/users/1", {
 Handle paginated APIs easily:
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 const api = new ApiClient({
     baseUrl: "https://api.example.com",
@@ -95,7 +95,7 @@ console.log(page1.pagination.hasNextPage);
 Override global error messages for specific requests:
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 const api = new ApiClient({
     baseUrl: "https://api.example.com",
@@ -116,7 +116,7 @@ try {
 ### Sensitive Data Masking
 
 ```typescript
-import { StringUtils } from "bytekit";
+import { StringUtils } from "@bonloujs/core";
 
 // Mask credit cards
 const maskedCard = StringUtils.mask("4532-1234-5678-9010", {
@@ -138,7 +138,7 @@ const maskedEmail = StringUtils.mask("john.doe@example.com", {
 ### Crypto Operations
 
 ```typescript
-import { CryptoUtils } from "bytekit";
+import { CryptoUtils } from "@bonloujs/core";
 
 // Generate secure tokens
 const token = CryptoUtils.generateToken(32);
@@ -162,7 +162,7 @@ const match = CryptoUtils.constantTimeCompare(signature1, signature2);
 ### Caching Strategies
 
 ```typescript
-import { CacheManager } from "bytekit";
+import { CacheManager } from "@bonloujs/core";
 
 // Create a multi-tier cache (memory + localStorage)
 const cache = new CacheManager({
@@ -190,8 +190,8 @@ console.log("Cache size:", stats.size);
 ### Request Batching
 
 ```typescript
-import { BatchRequest } from "bytekit";
-import { ApiClient } from "bytekit";
+import { BatchRequest } from "@bonloujs/core";
+import { ApiClient } from "@bonloujs/core";
 
 const api = new ApiClient({ baseUrl: "https://api.example.com" });
 const batcher = new BatchRequest({
@@ -210,7 +210,7 @@ const results = await Promise.all([
 ### Compression
 
 ```typescript
-import { CompressionUtils } from "bytekit";
+import { CompressionUtils } from "@bonloujs/core";
 
 // Compress large payloads
 const data = { large: "payload", with: "lots", of: "data" };
@@ -232,7 +232,7 @@ const decompressed = CompressionUtils.deserializeCompressed(compressed);
 ### Token Bucket Rate Limiter
 
 ```typescript
-import { RateLimiter } from "bytekit";
+import { RateLimiter } from "@bonloujs/core";
 
 const limiter = new RateLimiter({
     maxRequests: 100,
@@ -257,7 +257,7 @@ console.log("Resets at:", new Date(stats.resetAt));
 ### Sliding Window Rate Limiter
 
 ```typescript
-import { SlidingWindowRateLimiter } from "bytekit";
+import { SlidingWindowRateLimiter } from "@bonloujs/core";
 
 const limiter = new SlidingWindowRateLimiter({
     maxRequests: 50,
@@ -277,7 +277,7 @@ if (limiter.isAllowed("https://api.example.com")) {
 ### WebSocket Helper
 
 ```typescript
-import { WebSocketHelper } from "bytekit";
+import { WebSocketHelper } from "@bonloujs/core";
 
 const ws = new WebSocketHelper("wss://api.example.com/ws", {
     reconnect: true,
@@ -307,7 +307,7 @@ ws.close();
 ### Server-Sent Events (SSE)
 
 ```typescript
-import { StreamingHelper } from "bytekit";
+import { StreamingHelper } from "@bonloujs/core";
 
 const stream = StreamingHelper.streamSSE("https://api.example.com/events", {
     onError: (error) => console.error("Stream error:", error),
@@ -326,7 +326,7 @@ stream.close();
 ### JSON Lines Streaming
 
 ```typescript
-import { StreamingHelper } from "bytekit";
+import { StreamingHelper } from "@bonloujs/core";
 
 const result = await StreamingHelper.streamJsonLines(
     "https://api.example.com/stream",
@@ -347,7 +347,7 @@ console.log("All data:", result.data);
 ## 🎨 Form Management
 
 ```typescript
-import { FormUtils, Validators } from "bytekit";
+import { FormUtils, Validators } from "@bonloujs/core";
 
 const form = new FormUtils({
     initialValues: {
@@ -405,7 +405,7 @@ console.log("Errors:", state.errors);
 ## 📡 Polling
 
 ```typescript
-import { PollingHelper } from "bytekit";
+import { PollingHelper } from "@bonloujs/core";
 
 const poller = new PollingHelper({
     interval: 5000, // Poll every 5 seconds
@@ -433,7 +433,7 @@ setTimeout(() => poller.stop(), 60000);
 ### Mocking ApiClient
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 // Create a mock fetch implementation for testing
 const mockFetch = async (url: string, init?: RequestInit) => {
@@ -455,7 +455,7 @@ const user = await api.get("/users/1");
 ## 🎯 Error Boundaries
 
 ```typescript
-import { ErrorBoundary, AppError } from "bytekit";
+import { ErrorBoundary, AppError } from "@bonloujs/core";
 
 const errorBoundary = new ErrorBoundary({
     logger: console,
@@ -491,7 +491,7 @@ console.log("Recent errors:", history);
 ## 🔍 Debugging Utilities
 
 ```typescript
-import { createDebug, measureAsync, withTiming } from "bytekit";
+import { createDebug, measureAsync, withTiming } from "@bonloujs/core";
 
 // Create namespaced debugger
 const debug = createDebug("app:api");
@@ -515,7 +515,7 @@ console.log("Elapsed:", elapsed, "ms");
 ## 📊 Signal-based State Management
 
 ```typescript
-import { signal, computed, effect, batch } from "bytekit";
+import { signal, computed, effect, batch } from "@bonloujs/core";
 
 // Create reactive signals
 const count = signal(0);
@@ -553,7 +553,7 @@ effect(() => {
 ### Middleware Pattern
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 const authMiddleware = {
     request: async (url: string, init: RequestInit) => {
@@ -581,7 +581,7 @@ const api = new ApiClient({
 ### Repository Pattern
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 class UserRepository {
     constructor(private api: ApiClient) {}
@@ -626,11 +626,11 @@ const allUsers = await users.findAll({ status: "active" });
 
 ## 🔗 Next Steps
 
-- **[API Reference](https://github.com/sebamar88/bytekit/wiki)** - Complete API documentation
+- **[API Reference](https://github.com/sebamar88/Bonlou/wiki)** - Complete API documentation
 - **[Migration Guide](./MIGRATION.md)** - Upgrading from previous versions
-- **[Contributing](../CONTRIBUTING.md)** - Help improve bytekit
+- **[Contributing](../CONTRIBUTING.md)** - Help improve bonlou
 
 ## 🆘 Need Help?
 
-- **[GitHub Issues](https://github.com/sebamar88/bytekit/issues)** - Report bugs
-- **[Discussions](https://github.com/sebamar88/bytekit/discussions)** - Ask questions
+- **[GitHub Issues](https://github.com/sebamar88/Bonlou/issues)** - Report bugs
+- **[Discussions](https://github.com/sebamar88/Bonlou/discussions)** - Ask questions

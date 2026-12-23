@@ -21,17 +21,17 @@ const securePath = "/usr/local/bin:/usr/bin:/bin";
 
 console.log("🚀 Setting up examples for local testing...\n");
 
-// Step 1: Link bytekit globally
-console.log("📦 Linking bytekit globally...");
+// Step 1: Link bonlou globally
+console.log("📦 Linking bonlou globally...");
 try {
     execSync("npm link", {
         cwd: join(__dirname, ".."),
         stdio: "inherit",
         env: { ...process.env, PATH: securePath },
     });
-    console.log("✅ bytekit linked globally\n");
+    console.log("✅ bonlou linked globally\n");
 } catch (error) {
-    console.error("❌ Failed to link bytekit");
+    console.error("❌ Failed to link bonlou");
     process.exit(1);
 }
 
@@ -55,9 +55,9 @@ for (const example of examples) {
             env: { ...process.env, PATH: securePath },
         });
 
-        // Link bytekit
-        console.log(`  Linking bytekit...`);
-        execSync("npm link bytekit", {
+        // Link bonlou
+        console.log(`  Linking bonlou...`);
+        execSync("npm link @bonloujs/core", {
             cwd: examplePath,
             stdio: "inherit",
             env: { ...process.env, PATH: securePath },

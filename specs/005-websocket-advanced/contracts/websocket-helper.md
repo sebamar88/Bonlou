@@ -1,7 +1,7 @@
 # Contract: WebSocketHelper (v2)
 
 **Feature**: 005-websocket-advanced  
-**Module**: `@bytekit/utils/helpers` → `WebSocketHelper`  
+**Module**: `@bonloujs/core` → `WebSocketHelper`  
 **Stability**: Stable  
 
 This contract describes the **full public surface** of `WebSocketHelper` after the 005-websocket-advanced upgrade. Bold items are **new** in this release.
@@ -11,7 +11,7 @@ This contract describes the **full public surface** of `WebSocketHelper` after t
 ## Types
 
 ```typescript
-import type { SchemaAdapter } from "@bytekit/utils/core";
+import type { SchemaAdapter } from "@bonloujs/core";
 
 export interface WebSocketMessage<T = unknown> {
   type: string;

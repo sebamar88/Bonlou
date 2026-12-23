@@ -1,5 +1,5 @@
 {
-	"name": "bytekit",
+	"name": "@bonloujs/core",
 	"description": "Lightning-fast TypeScript utilities: Isomorphic API client, Async toolkit (retry, debounce, parallel), functional helpers (string, object, collection), and CLI for Swagger/OpenAPI type generation.",
 	"version": "3.2.2",
 	"type": "module",
@@ -15,7 +15,7 @@
 	"main": "./dist/index.js",
 	"types": "./dist/index.d.ts",
 	"bin": {
-		"bytekit": "./bin/bytekit.js"
+		"bonlou": "./bin/bonlou.js"
 	},
 	"exports": {
 		".": {
@@ -167,15 +167,14 @@
 		"typescript",
 		"http-client",
 		"logger",
-		"utilities",
-		"formerly @sebamar88/utils"
+		"utilities"
 	],
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/sebamar88/bytekit.git"
+		"url": "git+https://github.com/sebamar88/Bonlou.git"
 	},
 	"bugs": {
-		"url": "https://github.com/sebamar88/bytekit/issues"
+		"url": "https://github.com/sebamar88/Bonlou/issues"
 	},
 	"homepage": "https://bytekit.mintlify.app/",
 	"author": "Sebastián Martinez",

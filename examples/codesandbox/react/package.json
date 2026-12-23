@@ -1,9 +1,9 @@
 {
-    "name": "bytekit-react-typescript-example",
+    "name": "bonlou-react-typescript-example",
     "version": "1.0.0",
-    "description": "Bytekit + React + TypeScript example with custom hooks",
+    "description": "Bonlou + React + TypeScript example with custom hooks",
     "keywords": [
-        "bytekit",
+        "bonlou",
         "react",
         "typescript",
         "hooks",
@@ -11,7 +11,7 @@
     ],
     "main": "src/index.tsx",
     "dependencies": {
-        "bytekit": "^0.2.1",
+        "@bonloujs/core": "latest",
         "react": "^18.3.1",
         "react-dom": "^18.3.1",
         "react-scripts": "5.0.1"

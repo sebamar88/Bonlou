@@ -1,6 +1,6 @@
 # ⚡ Real-Time Communication
 
-bytekit provides a suite of tools for building responsive, real-time applications, including WebSockets, Event Emitters, and Server-Sent Events.
+bonlou provides a suite of tools for building responsive, real-time applications, including WebSockets, Event Emitters, and Server-Sent Events.
 
 ## 🔌 WebSocketHelper
 
@@ -9,7 +9,7 @@ The `WebSocketHelper` simplifies working with WebSockets by providing automatic 
 ### Basic Usage
 
 ```typescript
-import { WebSocketHelper } from "bytekit";
+import { WebSocketHelper } from "@bonloujs/core";
 
 const ws = new WebSocketHelper("wss://api.example.com/events", {
     reconnect: true,
@@ -70,7 +70,7 @@ await ws.connect();
 Validate incoming messages with any `SchemaAdapter`-compatible library (Zod, Valibot, etc.). Invalid messages fire `onValidationError` and are **dropped** — the WebSocket session stays alive:
 
 ```typescript
-import { zodAdapter } from "bytekit";
+import { zodAdapter } from "@bonloujs/core";
 import { z } from "zod";
 
 const TradeSchema = z.object({
@@ -126,7 +126,7 @@ A lightweight, framework-agnostic implementation of the Pub/Sub pattern for inte
 ### Basic Usage
 
 ```typescript
-import { createEventEmitter } from "bytekit";
+import { createEventEmitter } from "@bonloujs/core";
 
 // Define typed events
 interface AppEvents {
@@ -157,7 +157,7 @@ events.emit("auth:login", { user: "sebamar88", timestamp: Date.now() });
 For one-way streaming from server to client, use `StreamingHelper.streamSSE`.
 
 ```typescript
-import { StreamingHelper } from "bytekit";
+import { StreamingHelper } from "@bonloujs/core";
 
 const stream = StreamingHelper.streamSSE("https://api.example.com/notifications");
 

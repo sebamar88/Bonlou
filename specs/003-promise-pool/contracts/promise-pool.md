@@ -1,6 +1,6 @@
 # Contract: PromisePool Public API
 
-**Module**: `bytekit/async`  
+**Module**: `@bonloujs/core/async`  
 **Export**: `PromisePool`  
 **Phase**: 1 — Contracts  
 **Date**: 28 de marzo de 2026
@@ -53,7 +53,7 @@ export class PoolTimeoutError extends Error {
  *
  * @example
  * ```typescript
- * import { PromisePool } from "bytekit/async";
+ * import { PromisePool } from "@bonloujs/core/async";
  *
  * const pool = new PromisePool({ concurrency: 3, timeout: 5000 });
  *
@@ -93,7 +93,7 @@ export class PromisePool {
 | `concurrency < 1` in constructor | Throws `TypeError` synchronously |
 | Non-array passed to `run()` | Throws `TypeError` synchronously |
 
-## Exported from `bytekit/async`
+## Exported from `@bonloujs/core/async`
 
 ```typescript
 export { PromisePool, PoolTimeoutError } from "./promise-pool.js";

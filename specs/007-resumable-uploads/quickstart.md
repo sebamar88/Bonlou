@@ -1,16 +1,16 @@
 # Quickstart: Resumable File Uploads with Chunking
 
 **Feature**: `007-resumable-uploads`  
-**Module**: `bytekit/helpers` or `bytekit`
+**Module**: `@bonloujs/core/helpers` or `@bonloujs/core`
 
 ---
 
 ## Installation
 
 ```bash
-npm install bytekit
+npm install @bonloujs/core
 # or
-pnpm add bytekit
+pnpm add @bonloujs/core
 ```
 
 ---
@@ -20,8 +20,8 @@ pnpm add bytekit
 Split a `File` (or `Blob`) into fixed-size chunks and upload them sequentially.
 
 ```typescript
-import { FileUploadHelper } from "bytekit/helpers";
-// or: import { FileUploadHelper } from "bytekit";
+import { FileUploadHelper } from "@bonloujs/core/helpers";
+// or: import { FileUploadHelper } from "@bonloujs/core";
 
 const file = document.querySelector<HTMLInputElement>("#file-input")!.files![0];
 
@@ -51,7 +51,7 @@ When an upload fails mid-way, use `uploadedChunks` from the failed response as
 `resumeFrom` on the next call. The server must store previously received chunks.
 
 ```typescript
-import { FileUploadHelper } from "bytekit/helpers";
+import { FileUploadHelper } from "@bonloujs/core/helpers";
 
 const file = document.querySelector<HTMLInputElement>("#file-input")!.files![0];
 const ENDPOINT = "https://api.example.com/upload";
@@ -97,7 +97,7 @@ Increase throughput on fast connections by uploading multiple chunks concurrentl
 display live upload progress to the user.
 
 ```typescript
-import { FileUploadHelper } from "bytekit/helpers";
+import { FileUploadHelper } from "@bonloujs/core/helpers";
 
 const file = document.querySelector<HTMLInputElement>("#file-input")!.files![0];
 const progressBar = document.querySelector<HTMLProgressElement>("#progress")!;
@@ -128,7 +128,7 @@ console.log(result.success ? "Done!" : `Failed: ${result.error}`);
 ## Combining all three features
 
 ```typescript
-import { FileUploadHelper } from "bytekit/helpers";
+import { FileUploadHelper } from "@bonloujs/core/helpers";
 
 async function robustUpload(file: File, endpoint: string) {
     const options = {
@@ -159,7 +159,7 @@ async function robustUpload(file: File, endpoint: string) {
 ## Validation before upload
 
 ```typescript
-import { FileUploadHelper } from "bytekit/helpers";
+import { FileUploadHelper } from "@bonloujs/core/helpers";
 
 const file = document.querySelector<HTMLInputElement>("#file-input")!.files![0];
 
@@ -181,7 +181,7 @@ if (!validation.valid) {
 ## TypeScript types
 
 ```typescript
-import type { FileUploadOptions, UploadResponse, UploadProgress } from "bytekit/helpers";
+import type { FileUploadOptions, UploadResponse, UploadProgress } from "@bonloujs/core/helpers";
 
 const options: FileUploadOptions = {
     chunkSize: 2 * 1024 * 1024,

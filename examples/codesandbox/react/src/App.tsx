@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 import "./styles.css";
 
 // Custom hook for API client
@@ -70,7 +70,7 @@ export default function App() {
 
     return (
         <div className="App">
-            <h1>🚀 Bytekit + React + TypeScript</h1>
+            <h1>🚀 Bonlou + React + TypeScript</h1>
             <p className="subtitle">
                 Framework-agnostic TypeScript utilities for modern development
             </p>
@@ -120,7 +120,7 @@ export default function App() {
                     📖 Documentation
                 </a>
                 <a
-                    href="https://www.npmjs.com/package/bytekit"
+                    href="https://www.npmjs.com/package/@bonloujs/core"
                     target="_blank"
                     rel="noopener noreferrer"
                 >

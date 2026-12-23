@@ -1,4 +1,4 @@
-# Bytekit API Quick Reference
+# Bonlou API Quick Reference
 
 > Referencia rápida de los módulos principales y sus APIs.
 
@@ -7,7 +7,7 @@
 ### ApiClient
 
 ```typescript
-import { ApiClient } from 'bytekit/api-client';
+import { ApiClient } from '@bonloujs/core/api-client';
 
 const client = new ApiClient({
   baseUrl: 'https://api.example.com',
@@ -30,7 +30,7 @@ await client.delete<T>(path, options?);
 ### Logger
 
 ```typescript
-import { createLogger, Logger } from 'bytekit/logger';
+import { createLogger, Logger } from '@bonloujs/core/logger';
 
 const logger = createLogger({
   namespace: 'my-service',
@@ -46,7 +46,7 @@ logger.error('Error message', { error, metadata });
 ### RetryPolicy
 
 ```typescript
-import { RetryPolicy } from 'bytekit/retry-policy';
+import { RetryPolicy } from '@bonloujs/core/retry-policy';
 
 const policy = new RetryPolicy({
   maxAttempts: 3,
@@ -64,7 +64,7 @@ await policy.execute(async () => {
 ### RateLimiter
 
 ```typescript
-import { RateLimiter } from 'bytekit/rate-limiter';
+import { RateLimiter } from '@bonloujs/core/rate-limiter';
 
 const limiter = new RateLimiter({
   maxRequests: 100,
@@ -79,7 +79,7 @@ if (await limiter.tryAcquire()) {
 ### RequestCache
 
 ```typescript
-import { RequestCache } from 'bytekit/request-cache';
+import { RequestCache } from '@bonloujs/core/request-cache';
 
 const cache = new RequestCache({
   ttlMs: 60000,
@@ -94,7 +94,7 @@ cache.clear();
 ### ErrorBoundary
 
 ```typescript
-import { ErrorBoundary, withErrorBoundary } from 'bytekit/error-boundary';
+import { ErrorBoundary, withErrorBoundary } from '@bonloujs/core/error-boundary';
 
 const boundary = new ErrorBoundary({
   onError: (error) => console.error(error),
@@ -114,7 +114,7 @@ const safeFn = withErrorBoundary(riskyFn, { fallback: defaultValue });
 ### DateUtils
 
 ```typescript
-import { DateUtils } from 'bytekit/date-utils';
+import { DateUtils } from '@bonloujs/core/date-utils';
 
 DateUtils.format(date, locale?);              // Format date
 DateUtils.parse(dateString);                   // Parse string to Date
@@ -131,7 +131,7 @@ DateUtils.isFuture(date);                      // Check if future
 ### StringUtils
 
 ```typescript
-import { StringUtils } from 'bytekit/string-utils';
+import { StringUtils } from '@bonloujs/core/string-utils';
 
 StringUtils.slugify('Hello World!');           // 'hello-world'
 StringUtils.capitalize('hello');               // 'Hello'
@@ -147,7 +147,7 @@ StringUtils.kebabCase('helloWorld');           // 'hello-world'
 ### ArrayUtils
 
 ```typescript
-import { ArrayUtils } from 'bytekit/array-utils';
+import { ArrayUtils } from '@bonloujs/core/array-utils';
 
 ArrayUtils.chunk([1,2,3,4,5], 2);              // [[1,2], [3,4], [5]]
 ArrayUtils.flatten([[1,2], [3,4]]);            // [1,2,3,4]
@@ -164,7 +164,7 @@ ArrayUtils.compact([1, null, 2, undefined]);   // [1, 2]
 ### ObjectUtils
 
 ```typescript
-import { ObjectUtils } from 'bytekit/object-utils';
+import { ObjectUtils } from '@bonloujs/core/object-utils';
 
 ObjectUtils.pick(obj, ['id', 'name']);         // Pick properties
 ObjectUtils.omit(obj, ['password']);           // Omit properties
@@ -181,7 +181,7 @@ ObjectUtils.set(obj, 'a.b.c', value);          // Safe set
 ### Validator
 
 ```typescript
-import { Validator } from 'bytekit/validator';
+import { Validator } from '@bonloujs/core/validator';
 
 Validator.isEmail('user@example.com');         // true
 Validator.isUrl('https://example.com');        // true
@@ -198,7 +198,7 @@ Validator.matches(str, /pattern/);             // Regex match
 ### CryptoUtils
 
 ```typescript
-import { CryptoUtils } from 'bytekit/crypto-utils';
+import { CryptoUtils } from '@bonloujs/core/crypto-utils';
 
 CryptoUtils.uuid();                            // Generate UUID v4
 CryptoUtils.randomToken(32);                   // Random token
@@ -213,7 +213,7 @@ CryptoUtils.fromHex(hex);                      // Decode hex
 ### FormUtils
 
 ```typescript
-import { FormUtils } from 'bytekit/form-utils';
+import { FormUtils } from '@bonloujs/core/form-utils';
 
 FormUtils.serialize(formElement);              // Form to object
 FormUtils.toFormData(object);                  // Object to FormData
@@ -225,7 +225,7 @@ FormUtils.validate(formData, rules);           // Validate form
 ### TimeUtils
 
 ```typescript
-import { TimeUtils } from 'bytekit/time-utils';
+import { TimeUtils } from '@bonloujs/core/time-utils';
 
 TimeUtils.sleep(1000);                         // Sleep ms
 TimeUtils.debounce(fn, 300);                   // Debounce function
@@ -239,7 +239,7 @@ TimeUtils.measure(async () => work());         // Measure execution
 ### UrlBuilder
 
 ```typescript
-import { UrlBuilder } from 'bytekit/url-builder';
+import { UrlBuilder } from '@bonloujs/core/url-builder';
 
 const builder = new UrlBuilder('https://api.example.com');
 
@@ -254,7 +254,7 @@ const url = builder
 ### CacheManager
 
 ```typescript
-import { CacheManager } from 'bytekit/cache-manager';
+import { CacheManager } from '@bonloujs/core/cache-manager';
 
 const cache = new CacheManager({
   ttl: 60000,         // Time to live (ms)
@@ -277,7 +277,7 @@ cache.stats();                                 // { hits, misses, size }
 ### EventEmitter
 
 ```typescript
-import { EventEmitter } from 'bytekit/event-emitter';
+import { EventEmitter } from '@bonloujs/core/event-emitter';
 
 const emitter = new EventEmitter();
 
@@ -291,7 +291,7 @@ emitter.removeAllListeners('event');
 ### PollingHelper
 
 ```typescript
-import { PollingHelper } from 'bytekit/polling-helper';
+import { PollingHelper } from '@bonloujs/core/polling-helper';
 
 const poller = new PollingHelper({
   intervalMs: 5000,
@@ -307,7 +307,7 @@ poller.stop();
 ### WebSocketHelper
 
 ```typescript
-import { WebSocketHelper } from 'bytekit/websocket';
+import { WebSocketHelper } from '@bonloujs/core/websocket';
 
 const ws = new WebSocketHelper('wss://example.com/socket', {
   autoReconnect: true,
@@ -322,7 +322,7 @@ ws.close();
 ### PaginationHelper
 
 ```typescript
-import { PaginationHelper } from 'bytekit/pagination-helper';
+import { PaginationHelper } from '@bonloujs/core/pagination-helper';
 
 const pagination = new PaginationHelper({
   totalItems: 100,

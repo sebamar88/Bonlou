@@ -1,16 +1,19 @@
-# Bytekit
+# Bonlou
 
  **EN:** A lean, high-performance TypeScript toolkit focused on **Isomorphic HTTP Networking** and **Advanced Async Utilities** . Deep-zero dependencies.  
  **ES:** Un toolkit TypeScript ligero y de alto rendimiento enfocado en **Networking HTTP Isomórfico** y **Utilidades Asíncronas Avanzadas** . Cero dependencias.
 
+> **EN:** Previously published as [`bytekit`](https://www.npmjs.com/package/bytekit). To migrate, replace `bytekit` with `@bonloujs/core` in your dependencies and imports; the CLI command is now `bonlou`. The API is unchanged.
+> **ES:** Antes publicado como [`bytekit`](https://www.npmjs.com/package/bytekit). Para migrar, reemplaza `bytekit` por `@bonloujs/core` en tus dependencias e imports; el comando de CLI ahora es `bonlou`. La API no cambia.
+
 ## 📊 Status / Estado
 
-[![CI](https://github.com/sebamar88/bytekit/workflows/CI/badge.svg)](https://github.com/sebamar88/bytekit/actions/workflows/ci.yml)
-[![Coverage](https://codecov.io/gh/sebamar88/bytekit/branch/main/graph/badge.svg)](https://codecov.io/gh/sebamar88/bytekit)
-[![CodeQL](https://github.com/sebamar88/bytekit/workflows/CodeQL%20Security%20Analysis/badge.svg)](https://github.com/sebamar88/bytekit/actions/workflows/codeql.yml)
-[![npm version](https://img.shields.io/npm/v/bytekit.svg?style=flat-square)](https://www.npmjs.com/package/bytekit)
-[![npm downloads](https://img.shields.io/npm/dm/bytekit.svg?style=flat-square)](https://www.npmjs.com/package/bytekit)
-[![Bundle Size](https://img.shields.io/bundlephobia/minzip/bytekit?style=flat-square&label=gzip%20size)](https://bundlephobia.com/package/bytekit)
+[![CI](https://github.com/sebamar88/Bonlou/workflows/CI/badge.svg)](https://github.com/sebamar88/Bonlou/actions/workflows/ci.yml)
+[![Coverage](https://codecov.io/gh/sebamar88/Bonlou/branch/main/graph/badge.svg)](https://codecov.io/gh/sebamar88/Bonlou)
+[![CodeQL](https://github.com/sebamar88/Bonlou/workflows/CodeQL%20Security%20Analysis/badge.svg)](https://github.com/sebamar88/Bonlou/actions/workflows/codeql.yml)
+[![npm version](https://img.shields.io/npm/v/@bonloujs/core.svg?style=flat-square)](https://www.npmjs.com/package/@bonloujs/core)
+[![npm downloads](https://img.shields.io/npm/dm/@bonloujs/core.svg?style=flat-square)](https://www.npmjs.com/package/@bonloujs/core)
+[![Bundle Size](https://img.shields.io/bundlephobia/minzip/@bonloujs/core?style=flat-square&label=gzip%20size)](https://bundlephobia.com/package/@bonloujs/core)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 
 ---
@@ -30,18 +33,18 @@
 ### Installation / Instalación
 
 ```bash
-npm install bytekit
+npm install @bonloujs/core
 # or / o
-pnpm add bytekit
+pnpm add @bonloujs/core
 # or / o
-yarn add bytekit
+yarn add @bonloujs/core
 ```
 
 ### 1. HTTP Client with Schema Validation (Zod)
 
 ```ts
-import { ApiClient } from "bytekit/api-client";
-import { zodAdapter } from "bytekit/schema-adapter";
+import { ApiClient } from "@bonloujs/core/api-client";
+import { zodAdapter } from "@bonloujs/core/schema-adapter";
 import { z } from "zod";
 
 const UserSchema = z.object({
@@ -64,7 +67,7 @@ const user = await http.get("/users/1", {
 ### 2. Async Toolkit
 
 ```ts
-import { parallel, retry, sleep, debounceAsync } from "bytekit/async";
+import { parallel, retry, sleep, debounceAsync } from "@bonloujs/core/async";
 
 // Retry an async operation automatically
 const data = await retry(fetchDataFromUnstableAPI, {
@@ -82,18 +85,18 @@ const fetchSuggestions = debounceAsync(api.getSuggestions, { waitMs: 300 });
 
 ### 3. Modular Imports / Importaciones Modulares
 
-Bytekit is fully tree-shakeable. You can import exactly what you need:
+Bonlou is fully tree-shakeable. You can import exactly what you need:
 
 ```ts
-import { ApiClient } from "bytekit/api-client";
-import { Logger } from "bytekit/logger";
-import { retry, timeout } from "bytekit/async";
-import { StringUtils } from "bytekit/string-utils";
+import { ApiClient } from "@bonloujs/core/api-client";
+import { Logger } from "@bonloujs/core/logger";
+import { retry, timeout } from "@bonloujs/core/async";
+import { StringUtils } from "@bonloujs/core/string-utils";
 ```
 
 ## 🛠️ CLI
 
-Bytekit includes a command-line tool for rapid scaffolding directly from your terminal.
+Bonlou includes a command-line tool for rapid scaffolding directly from your terminal.
 
 ### Security Notes for v3
 
@@ -107,14 +110,14 @@ Bytekit includes a command-line tool for rapid scaffolding directly from your te
 
 ```bash
 # Generates src/types/users.ts with a typed interface inferred from the JSON response
-bytekit --type https://api.example.com/users
+bonlou --type https://api.example.com/users
 ```
 
 ### Type Generation from Swagger / OpenAPI
 
 ```bash
 # Generates src/types/api-docs.ts with all DTOs from the spec
-bytekit --swagger https://api.example.com/swagger.json
+bonlou --swagger https://api.example.com/swagger.json
 ```
 
 Plain `http://` is now reserved for local development only, for example `http://localhost:3000/swagger.json` .
@@ -125,13 +128,13 @@ Generate a full **Domain-Driven Design** folder structure with hexagonal ports, 
 
 ```bash
 # Minimal: creates the DDD directory tree + hexagonal port stubs
-bytekit --ddd --domain=Product --port=ProductRepository
+bonlou --ddd --domain=Product --port=ProductRepository
 
 # Full: also generates entity, repository interface, use cases & HTTP adapter
-bytekit --ddd --domain=Product --port=ProductRepository --actions=create,findById,update,delete
+bonlou --ddd --domain=Product --port=ProductRepository --actions=create,findById,update,delete
 ```
 
-The generated HTTP infrastructure repository always imports `ApiClient` from `bytekit/api-client` , keeping your data layer consistent with the rest of the toolkit.
+The generated HTTP infrastructure repository always imports `ApiClient` from `@bonloujs/core/api-client` , keeping your data layer consistent with the rest of the toolkit.
 
 <details>
 <summary>Generated file tree (with <code>--actions</code>)</summary>

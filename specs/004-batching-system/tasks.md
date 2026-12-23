@@ -144,7 +144,7 @@
 - [X] T045 [P] Add full JSDoc to all public members of `RequestBatcher` in `src/utils/async/request-batcher.ts`
 - [X] T046 [P] Create usage examples matching the `quickstart.md` scenarios: `examples/request-queue.ts` (TypeScript) and `examples/request-queue.js` (JavaScript CJS/ESM) covering priority queue + batching + cancellation (constitution requires both TS and JS)
 - [X] T047 [P] Document `RequestQueue` and `RequestBatcher` in `docs/api-reference/async.mdx` (API table, constructor options, method signatures, error types)
-- [X] T048 [P] Add `RequestQueue` and `RequestBatcher` sections to `bytekit.wiki/Async-Toolkit.md` with API table, comparison table, and examples
+- [X] T048 [P] Add `RequestQueue` and `RequestBatcher` sections to `bonlou.wiki/Async-Toolkit.md` with API table, comparison table, and examples
 - [X] T049 Verify test coverage ≥95% with `npm run coverage`; fix any gaps in `src/utils/async/request-queue.ts` and `src/utils/async/request-batcher.ts`
 - [X] T050 Validate all TypeScript quickstart scenarios from `specs/004-batching-system/quickstart.md` run without errors
 - [X] T051 [P] Measure bundle size delta: assert `request-queue.ts` and `request-batcher.ts` each add <2KB gzipped (run `npm run build` and inspect dist output)

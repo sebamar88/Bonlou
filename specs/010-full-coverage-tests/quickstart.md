@@ -37,7 +37,7 @@ pnpm test -- --coverage --reporter=verbose tests/logger.test.ts tests/retry-poli
 pnpm test -- --coverage --reporter=verbose tests/cache-manager.test.ts tests/compression-utils.test.ts tests/crypto-utils.test.ts tests/diff-utils.test.ts tests/env-manager.test.ts tests/event-emitter.test.ts tests/streaming-helper.test.ts tests/url-helper.test.ts tests/websocket-helper.test.ts tests/file-upload.test.ts tests/polling-helper.test.ts
 
 # CLI only
-pnpm test -- --coverage --reporter=verbose tests/cli-main.test.ts tests/ddd-boilerplate.test.ts tests/swagger-generator.test.ts tests/type-generator*.test.ts tests/bytekit-cli.test.ts tests/cli.test.ts
+pnpm test -- --coverage --reporter=verbose tests/cli-main.test.ts tests/ddd-boilerplate.test.ts tests/swagger-generator.test.ts tests/type-generator*.test.ts tests/bonlou-cli.test.ts tests/cli.test.ts
 ```
 
 ## Checking a specific source file's coverage

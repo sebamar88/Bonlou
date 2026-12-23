@@ -1,12 +1,12 @@
-# bytekit Vue Example
+# bonlou Vue Example
 
-Interactive example demonstrating bytekit's ApiClient with Vue 3 Composition API.
+Interactive example demonstrating bonlou's ApiClient with Vue 3 Composition API.
 
 ## 🚀 Quick Start
 
 Click the button below to open this example in CodeSandbox:
 
-[![Open in CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/github/sebamar88/bytekit/tree/main/docs/examples/codesandbox/vue-basic)
+[![Open in CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/github/sebamar88/Bonlou/tree/main/docs/examples/codesandbox/vue-basic)
 
 ## 📦 What's Included
 
@@ -72,7 +72,7 @@ npm run build
 ## 📚 Learn More
 
 - **[Vue 3 Documentation](https://vuejs.org/)**
-- **[bytekit Documentation](https://github.com/sebamar88/bytekit)**
+- **[bonlou Documentation](https://github.com/sebamar88/Bonlou)**
 - **[Getting Started Guide](../../../guides/GETTING_STARTED.md)**
 
 ## 💡 Tips

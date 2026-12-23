@@ -1,5 +1,5 @@
 import { ref, onMounted, onUnmounted, Ref } from "vue";
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 export function useApiClient(config: Parameters<typeof createApiClient>[0]) {
     const client = createApiClient(config);

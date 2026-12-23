@@ -1,7 +1,7 @@
 {
-    "name": "bytekit-vue-example",
+    "name": "bonlou-vue-example",
     "version": "1.0.0",
-    "description": "Vue 3 example using bytekit",
+    "description": "Vue 3 example using bonlou",
     "type": "module",
     "scripts": {
         "dev": "vite",
@@ -9,7 +9,7 @@
         "preview": "vite preview"
     },
     "dependencies": {
-        "@sebamar88/bytekit": "latest",
+        "@bonloujs/core": "latest",
         "vue": "^3.3.0"
     },
     "devDependencies": {

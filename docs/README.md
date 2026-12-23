@@ -1,10 +1,10 @@
 # Documentation Index
 
-Welcome to the bytekit documentation! This index helps you navigate all available documentation resources.
+Welcome to the bonlou documentation! This index helps you navigate all available documentation resources.
 
 ## 📖 Getting Started
 
-New to bytekit? Start here:
+New to bonlou? Start here:
 
 1. **[Main README](../README.md)** - Project overview, installation, and quick start
 2. **[Getting Started Guide](./guides/GETTING_STARTED.md)** - Comprehensive beginner's guide (400+ lines)
@@ -172,9 +172,9 @@ docs/
 
 Help us improve the documentation!
 
-1. Found a typo? [Open an issue](https://github.com/sebamar88/bytekit/issues)
-2. Want to add an example? [Submit a PR](https://github.com/sebamar88/bytekit/pulls)
-3. Need clarification? [Start a discussion](https://github.com/sebamar88/bytekit/discussions)
+1. Found a typo? [Open an issue](https://github.com/sebamar88/Bonlou/issues)
+2. Want to add an example? [Submit a PR](https://github.com/sebamar88/Bonlou/pulls)
+3. Need clarification? [Start a discussion](https://github.com/sebamar88/Bonlou/discussions)
 
 See our [Contributing Guide](../CONTRIBUTING.md) for more details.
 
@@ -193,14 +193,14 @@ When adding new features, ensure:
 
 ## 🔗 External Resources
 
-- **[GitHub Repository](https://github.com/sebamar88/bytekit)**
-- **[npm Package](https://www.npmjs.com/package/bytekit)**
-- **[Issue Tracker](https://github.com/sebamar88/bytekit/issues)**
+- **[GitHub Repository](https://github.com/sebamar88/Bonlou)**
+- **[npm Package](https://www.npmjs.com/package/@bonloujs/core)**
+- **[Issue Tracker](https://github.com/sebamar88/Bonlou/issues)**
 - **[Changelog](../CHANGELOG.md)**
 
 ---
 
-**Need help?** Can't find what you're looking for? [Open an issue](https://github.com/sebamar88/bytekit/issues) and we'll add it to the docs!
+**Need help?** Can't find what you're looking for? [Open an issue](https://github.com/sebamar88/Bonlou/issues) and we'll add it to the docs!
 
 ---
 

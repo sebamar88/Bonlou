@@ -3,14 +3,14 @@
  * Feature: 004-batching-system
  *
  * ESM: run with  node examples/request-queue-example.js
- * CJS: change the imports to require("bytekit/async")
+ * CJS: change the imports to require("@bonloujs/core/async")
  */
 
 // ESM imports (Node.js 18+ with "type":"module")
-import { RequestQueue, RequestBatcher, QueueAbortError } from "bytekit/async";
+import { RequestQueue, RequestBatcher, QueueAbortError } from "@bonloujs/core/async";
 
 // ── CommonJS equivalent ──
-// const { RequestQueue, RequestBatcher, QueueAbortError } = require("bytekit/async");
+// const { RequestQueue, RequestBatcher, QueueAbortError } = require("@bonloujs/core/async");
 
 // ---------------------------------------------------------------------------
 // Example 1: Concurrency-limited queue

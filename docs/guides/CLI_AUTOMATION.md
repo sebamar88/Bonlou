@@ -1,6 +1,6 @@
 # CLI Automation Guide
 
-The `bytekit` CLI is designed to speed up the transition from backend specifications to frontend implementation.
+The `bonlou` CLI is designed to speed up the transition from backend specifications to frontend implementation.
 
 ## Security defaults in v3
 
@@ -10,11 +10,11 @@ The `bytekit` CLI is designed to speed up the transition from backend specificat
 
 ## 1. Type Generation from Swagger/OpenAPI
 
-Stop manually writing interfaces. Use `bytekit --swagger` to keep your frontend types in sync with the backend.
+Stop manually writing interfaces. Use `bonlou --swagger` to keep your frontend types in sync with the backend.
 
 ### Command
 ```bash
-npx bytekit --swagger https://api.yourservice.com/v3/api-docs
+npx @bonloujs/core --swagger https://api.yourservice.com/v3/api-docs
 ```
 
 ### Why use it?
@@ -28,7 +28,7 @@ If you don't have a Swagger spec, you can still generate types by inspecting a l
 
 ### Command
 ```bash
-npx bytekit --type https://api.example.com/users/1
+npx @bonloujs/core --type https://api.example.com/users/1
 ```
 
 This will call the API, inspect the JSON, and generate a `UserProfile` interface including optional fields and proper primitive types.
@@ -39,5 +39,5 @@ Create a bounded-context skeleton with inbound/outbound ports and optional use c
 
 ### Command
 ```bash
-npx bytekit --ddd --domain=Product --port=ProductRepository --actions=create,findById,update,delete
+npx @bonloujs/core --ddd --domain=Product --port=ProductRepository --actions=create,findById,update,delete
 ```

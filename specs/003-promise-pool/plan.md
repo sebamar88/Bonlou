@@ -14,7 +14,7 @@ Añadir `PromisePool` — una clase reutilizable con estado que ejecuta arrays d
 **Storage**: N/A  
 **Testing**: Vitest 3.x  
 **Target Platform**: Node.js 18+ y browsers modernos (isomórfico)  
-**Project Type**: Library — módulo async dentro de `bytekit/async`  
+**Project Type**: Library — módulo async dentro de `@bonloujs/core/async`  
 **Performance Goals**: Overhead mínimo vs `Promise.all`; <1KB gzipped de bundle impact  
 **Constraints**: Cero dependencias runtime; compatible ESM tree-shakeable; strict TS sin `any`  
 **Scale/Scope**: Módulo standalone; reutilizable en otros módulos (RequestQueue, ApiClient)

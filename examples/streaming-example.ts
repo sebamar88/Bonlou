@@ -1,4 +1,4 @@
-import { StreamingHelper } from "bytekit";
+import { StreamingHelper } from "@bonloujs/core";
 
 /**
  * Example: Processing real-time events via Server-Sent Events (SSE)

@@ -1,4 +1,4 @@
-import { ApiClient, ApiError } from "bytekit";
+import { ApiClient, ApiError } from "@bonloujs/core";
 
 /**
  * Example: Localized error handling and custom error messages

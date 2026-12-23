@@ -39,7 +39,7 @@ Como desarrollador avanzado, quiero configurar un timeout por task individual y 
 
 ### User Story 3 - Integración con ApiClient (Priority: P3)
 
-Como usuario de Bytekit, quiero que el PromisePool se integre automáticamente en requests paralelos del ApiClient.
+Como usuario de Bonlou, quiero que el PromisePool se integre automáticamente en requests paralelos del ApiClient.
 
 **Why this priority**: Mejora la experiencia, pero no es core; puede ser un enhancement posterior.
 
@@ -58,7 +58,7 @@ Como usuario de Bytekit, quiero que el PromisePool se integre automáticamente e
 
 - Clase `PromisePool` con constructor: `new PromisePool(options: { concurrency: number, timeout?: number, onError?: (error: Error, taskIndex: number) => void })`
 - Método `run<T>(tasks: (() => Promise<T>)[]): Promise<T[]>`
-- Tipos TS estrictos, compatibles con el resto de Bytekit.
+- Tipos TS estrictos, compatibles con el resto de Bonlou.
 
 ### Constraints
 

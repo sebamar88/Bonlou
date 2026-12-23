@@ -1,6 +1,6 @@
 # Best Practices
 
-This guide outlines recommended patterns and practices for using bytekit effectively in production applications.
+This guide outlines recommended patterns and practices for using bonlou effectively in production applications.
 
 ## 🏗️ Architecture Patterns
 
@@ -10,7 +10,7 @@ Organize your API calls into service modules:
 
 ```typescript
 // services/api.ts
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 export const api = new ApiClient({
     baseUrl: import.meta.env.VITE_API_URL || "https://api.example.com",
@@ -106,7 +106,7 @@ Use environment variables for configuration:
 
 ```typescript
 // config/api.config.ts
-import { EnvManager } from "bytekit";
+import { EnvManager } from "@bonloujs/core";
 
 const env = new EnvManager();
 
@@ -129,7 +129,7 @@ env.validate({
 ### 1. Secure Token Management
 
 ```typescript
-import { CryptoUtils } from "bytekit";
+import { CryptoUtils } from "@bonloujs/core";
 
 class TokenManager {
     isTokenExpired(jwt: string): boolean {
@@ -153,7 +153,7 @@ Recommendations:
 ### 2. Sensitive Data Handling
 
 ```typescript
-import { ApiClient, createLogger } from "bytekit";
+import { ApiClient, createLogger } from "@bonloujs/core";
 
 const logger = createLogger({
     namespace: "app",
@@ -176,7 +176,7 @@ Recommendations:
 ### 3. Input Validation
 
 ```typescript
-import { Validator } from "bytekit";
+import { Validator } from "@bonloujs/core";
 
 function validateUserInput(data: any) {
     const errors: string[] = [];
@@ -211,7 +211,7 @@ function validateUserInput(data: any) {
 ### 1. Request Caching Strategy
 
 ```typescript
-import { ApiClient, CacheManager } from "bytekit";
+import { ApiClient, CacheManager } from "@bonloujs/core";
 
 // Create a shared cache instance
 const cache = new CacheManager({
@@ -244,7 +244,7 @@ async function updateUserProfile(userId: string, data: any) {
 ### 2. Request Batching
 
 ```typescript
-import { BatchRequest } from "bytekit";
+import { BatchRequest } from "@bonloujs/core";
 
 const batcher = new BatchRequest({
     maxBatchSize: 50,
@@ -264,7 +264,7 @@ async function loadMultipleUsers(userIds: string[]) {
 ### 3. Lazy Loading
 
 ```typescript
-import { signal, computed } from "bytekit";
+import { signal, computed } from "@bonloujs/core";
 
 // Only load data when needed
 class LazyDataLoader {
@@ -295,7 +295,7 @@ class LazyDataLoader {
 ### 1. Centralized Error Handler
 
 ```typescript
-import { ErrorBoundary, ApiError, createLogger } from "bytekit";
+import { ErrorBoundary, ApiError, createLogger } from "@bonloujs/core";
 
 const logger = createLogger({ namespace: "errors" });
 
@@ -336,7 +336,7 @@ export async function safeApiCall<T>(
 ### 2. Graceful Degradation
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 async function loadUserData(userId: string) {
     try {
@@ -358,7 +358,7 @@ async function loadUserData(userId: string) {
 ### 3. Retry with Exponential Backoff
 
 ```typescript
-import { TimeUtils } from "bytekit";
+import { TimeUtils } from "@bonloujs/core";
 
 async function fetchWithRetry<T>(
     fn: () => Promise<T>,
@@ -380,7 +380,7 @@ const data = await fetchWithRetry(() => api.get("/data"));
 ### 1. Structured Logging
 
 ```typescript
-import { createLogger } from "bytekit";
+import { createLogger } from "@bonloujs/core";
 
 const logger = createLogger({
     namespace: "app",
@@ -413,7 +413,7 @@ try {
 ### 2. Performance Monitoring
 
 ```typescript
-import { Profiler, withTiming } from "bytekit";
+import { Profiler, withTiming } from "@bonloujs/core";
 
 const profiler = new Profiler({ namespace: "api-calls" });
 
@@ -443,7 +443,7 @@ Object.entries(metrics).forEach(([name, stats]) => {
 ### 3. Request Tracing
 
 ```typescript
-import { ApiClient, createLogger } from "bytekit";
+import { ApiClient, createLogger } from "@bonloujs/core";
 
 const logger = createLogger({ namespace: "api" });
 
@@ -483,7 +483,7 @@ const api = new ApiClient({
 ### 1. Mock API Responses
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 // Create mock fetch for testing
 function createMockFetch(responses: Record<string, any>) {
@@ -518,7 +518,7 @@ expect(users).toHaveLength(1);
 ### 2. Integration Tests
 
 ```typescript
-import { ApiClient, TimeUtils } from "bytekit";
+import { ApiClient, TimeUtils } from "@bonloujs/core";
 
 describe("Users API", () => {
     let api: ApiClient;
@@ -558,7 +558,7 @@ describe("Users API", () => {
 ### 1. Signal-based Store
 
 ```typescript
-import { signal, computed, effect } from "bytekit";
+import { signal, computed, effect } from "@bonloujs/core";
 
 class UserStore {
     private _users = signal<User[]>([]);
@@ -610,7 +610,7 @@ effect(() => {
 
 ```typescript
 import { useState, useEffect } from 'react';
-import { ApiClient } from 'bytekit';
+import { ApiClient } from '@bonloujs/core';
 
 function useApi<T>(endpoint: string, options = {}) {
   const [data, setData] = useState<T | null>(null);
@@ -671,12 +671,12 @@ function UserList() {
 
 ```typescript
 // ❌ Don't import everything
-import { ApiClient, DateUtils, StringUtils } from "bytekit";
+import { ApiClient, DateUtils, StringUtils } from "@bonloujs/core";
 
 // ✅ Import specific modules
-import { ApiClient } from "bytekit/api-client";
-import { DateUtils } from "bytekit/date-utils";
-import { StringUtils } from "bytekit/string-utils";
+import { ApiClient } from "@bonloujs/core/api-client";
+import { DateUtils } from "@bonloujs/core/date-utils";
+import { StringUtils } from "@bonloujs/core/string-utils";
 ```
 
 ### 2. Configure Global Defaults
@@ -715,8 +715,8 @@ const post = await fetchEntity<Post>("/posts/1");
 
 ## 📚 Additional Resources
 
-- **[API Reference](https://github.com/sebamar88/bytekit/wiki)** - Complete documentation
-- **[Examples](https://github.com/sebamar88/bytekit/tree/main/examples)** - Working code samples
+- **[API Reference](https://github.com/sebamar88/Bonlou/wiki)** - Complete documentation
+- **[Examples](https://github.com/sebamar88/Bonlou/tree/main/examples)** - Working code samples
 - **[Contributing](../CONTRIBUTING.md)** - Contribution guidelines
 
 ## 🎯 Checklist

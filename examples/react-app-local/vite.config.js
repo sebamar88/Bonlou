@@ -6,7 +6,7 @@ export default defineConfig({
     plugins: [react()],
     resolve: {
         alias: {
-            bytekit: path.resolve(__dirname, "../../dist/index.js"),
+            "@bonloujs/core": path.resolve(__dirname, "../../dist/index.js"),
         },
     },
 });
