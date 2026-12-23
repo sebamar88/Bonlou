@@ -5,7 +5,7 @@ QueryClient provides a lightweight, framework-agnostic way to manage API data, c
 ## Basic Implementation
 
 ```typescript
-import { QueryClient, ApiClient } from 'bytekit';
+import { QueryClient, ApiClient } from '@bonloujs/core';
 
 const api = new ApiClient({ baseUrl: 'https://api.example.com' });
 const queryClient = new QueryClient(api);

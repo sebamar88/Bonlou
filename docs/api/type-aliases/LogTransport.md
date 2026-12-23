@@ -1,8 +1,8 @@
-[**bytekit v1.0.32**](../README.md)
+[**@bonloujs/core v1.0.32**](../README.md)
 
 ***
 
-[bytekit](../globals.md) / LogTransport
+[@bonloujs/core](../globals.md) / LogTransport
 
 # Type Alias: LogTransport()
 

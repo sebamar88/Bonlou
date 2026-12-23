@@ -1,6 +1,6 @@
 # 🌊 Streaming and Real-Time Events
 
-bytekit provides a powerful `StreamingHelper` to handle large JSON datasets (JSON Lines/NDJSON) and real-time events (Server-Sent Events) with ease.
+bonlou provides a powerful `StreamingHelper` to handle large JSON datasets (JSON Lines/NDJSON) and real-time events (Server-Sent Events) with ease.
 
 ## 📦 JSON Lines (NDJSON) Streaming
 
@@ -9,7 +9,7 @@ When processing large datasets, loading everything into memory can cause perform
 ### Basic Usage
 
 ```typescript
-import { StreamingHelper } from "bytekit";
+import { StreamingHelper } from "@bonloujs/core";
 
 interface LogEntry {
     id: string;
@@ -56,14 +56,14 @@ const result = await StreamingHelper.streamJsonLines<User>(
 
 ## 📡 Server-Sent Events (SSE)
 
-Real-time updates are best handled with SSE. ByteKit provides two ways to handle them: the modern `api.stream()` for full feature support, and the legacy `streamSSE`.
+Real-time updates are best handled with SSE. Bonlou provides two ways to handle them: the modern `api.stream()` for full feature support, and the legacy `streamSSE`.
 
 ### Modern Usage (`ApiClient.stream`)
 
 This is the recommended way to handle SSE. It supports `Authorization` headers, `POST` requests with bodies, and custom interceptors.
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 const api = new ApiClient({ baseUrl: "https://api.example.com" });
 
@@ -82,7 +82,7 @@ for await (const event of api.stream<PriceUpdate>("/prices", {
 > `StreamingHelper.streamSSE` is deprecated. It uses the native `EventSource` API which is limited to `GET` requests and doesn't support custom headers or request bodies.
 
 ```typescript
-import { StreamingHelper } from "bytekit";
+import { StreamingHelper } from "@bonloujs/core";
 // ... (rest of legacy example)
 ```
 
@@ -101,7 +101,7 @@ const stream = StreamingHelper.streamSSE(url, {
 You can also use the streaming utility to track download progress for large files:
 
 ```typescript
-import { StreamingHelper } from "bytekit";
+import { StreamingHelper } from "@bonloujs/core";
 
 const blob = await StreamingHelper.downloadStream(
     "https://example.com/large-file.zip",

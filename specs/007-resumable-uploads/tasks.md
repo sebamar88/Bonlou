@@ -118,7 +118,7 @@ after each individual chunk (not each batch). Acceptance: `concurrency=3` with 6
 - [X] T019 [P] Audit JSDoc on all modified public symbols in `src/utils/helpers/FileUploadHelper.ts` — every new option field and response field must have a `@param`/`@default` note per constitution Principle VI
 - [X] T020 [P] Create `examples/resumable-upload.ts` demonstrating the full resume workflow (initial upload → failure → resume with `resumeFrom`) per `quickstart.md`
 - [X] T021 Run `pnpm test -- file-upload` and confirm all 20 tests pass (8 existing + 12 new: T005–T007, T011–T013, T016–T018, T023–T025); fix any regressions in `tests/file-upload.test.ts` or `src/utils/helpers/FileUploadHelper.ts`
-- [X] T022 Update `bytekit.wiki/FileUploadHelper.md` with new `FileUploadOptions` fields (`resumeFrom`, `concurrency`) and new `UploadResponse` fields (`uploadedChunks`, `totalChunks`)
+- [X] T022 Update `bonlou.wiki/FileUploadHelper.md` with new `FileUploadOptions` fields (`resumeFrom`, `concurrency`) and new `UploadResponse` fields (`uploadedChunks`, `totalChunks`)
 
 ---
 

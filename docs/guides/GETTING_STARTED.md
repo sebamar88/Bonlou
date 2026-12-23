@@ -1,6 +1,6 @@
-# Getting Started with bytekit
+# Getting Started with bonlou
 
-Welcome to bytekit! This guide will help you get up and running quickly with our modern TypeScript utilities.
+Welcome to bonlou! This guide will help you get up and running quickly with our modern TypeScript utilities.
 
 ## 📦 Installation
 
@@ -8,13 +8,13 @@ Welcome to bytekit! This guide will help you get up and running quickly with our
 
 ```bash
 # npm
-npm install bytekit
+npm install @bonloujs/core
 
 # pnpm (recommended)
-pnpm add bytekit
+pnpm add @bonloujs/core
 
 # yarn
-yarn add bytekit
+yarn add @bonloujs/core
 ```
 
 ### Global CLI Installation
@@ -22,7 +22,7 @@ yarn add bytekit
 For CLI utilities like code generation:
 
 ```bash
-npm install -g bytekit
+npm install -g @bonloujs/core
 
 # Verify installation
 sutils --version
@@ -33,7 +33,7 @@ sutils --version
 Let's start with a simple HTTP request using the ApiClient:
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 // Create a client instance
 const api = new ApiClient({
@@ -53,7 +53,7 @@ console.log("Users:", users);
 The ApiClient provides a powerful, type-safe way to make HTTP requests:
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 // Define your response types
 interface User {
@@ -91,10 +91,10 @@ const results = await api.get<User[]>("/users", {
 
 ### 2. Error Handling
 
-bytekit provides localized error messages and structured error handling:
+bonlou provides localized error messages and structured error handling:
 
 ```typescript
-import { ApiClient, ApiError } from "bytekit";
+import { ApiClient, ApiError } from "@bonloujs/core";
 
 const api = new ApiClient({
     baseUrl: "https://api.example.com",
@@ -127,7 +127,7 @@ try {
 Handle network failures gracefully:
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 const api = new ApiClient({
     baseUrl: "https://api.example.com",
@@ -152,7 +152,7 @@ const data = await api.get("/unstable-endpoint");
 Cache responses to reduce redundant requests:
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 const api = new ApiClient({
     baseUrl: "https://api.example.com",
@@ -173,7 +173,7 @@ const users2 = await api.get("/users", { cache: true });
 Modify requests and responses on the fly:
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 const api = new ApiClient({
     baseUrl: "https://api.example.com",
@@ -199,7 +199,7 @@ const api = new ApiClient({
 In modern full-stack applications, you often need to configure your API client differently depending on where the code is running.
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 // Detect environment reliably
 const isBrowser = typeof window !== "undefined";
@@ -228,7 +228,7 @@ const api = new ApiClient({
 `EnvManager` automatically handles the difference between `process.env` (Node) and `import.meta.env` (Vite/Browser):
 
 ```typescript
-import { ApiClient, EnvManager } from "bytekit";
+import { ApiClient, EnvManager } from "@bonloujs/core";
 
 const env = new EnvManager();
 
@@ -245,14 +245,14 @@ if (env.isProd()) {
 
 ## 🛠️ Error Handling and Localization
 
-bytekit makes it easy to handle API errors with built-in localization and custom message mapping.
+bonlou makes it easy to handle API errors with built-in localization and custom message mapping.
 
 ### Catching and Processing Errors
 
 Always use `try/catch` with `ApiError` to handle failures gracefully:
 
 ```typescript
-import { ApiClient, ApiError } from "bytekit";
+import { ApiClient, ApiError } from "@bonloujs/core";
 
 const api = new ApiClient({
     baseUrl: "https://api.example.com",
@@ -328,7 +328,7 @@ const data = await api.get("/orders", {
 ### String Utilities
 
 ```typescript
-import { StringUtils } from "bytekit";
+import { StringUtils } from "@bonloujs/core";
 
 // Case conversion
 StringUtils.camelCase("hello_world"); // => 'helloWorld'
@@ -362,7 +362,7 @@ const message = StringUtils.interpolate(
 ### Date Utilities
 
 ```typescript
-import { DateUtils } from "bytekit";
+import { DateUtils } from "@bonloujs/core";
 
 // Format dates
 const formatted = DateUtils.format(new Date(), "es-AR");
@@ -383,7 +383,7 @@ const isPast = DateUtils.isPast(new Date("2020-01-01"));
 ### Array Utilities
 
 ```typescript
-import { ArrayUtils } from "bytekit";
+import { ArrayUtils } from "@bonloujs/core";
 
 // Chunk arrays
 const chunks = ArrayUtils.chunk([1, 2, 3, 4, 5], 2);
@@ -407,7 +407,7 @@ const flat = ArrayUtils.flatten([
 ### Object Utilities
 
 ```typescript
-import { ObjectUtils } from "bytekit";
+import { ObjectUtils } from "@bonloujs/core";
 
 // Pick specific keys
 const picked = ObjectUtils.pick(
@@ -435,7 +435,7 @@ const grouped = ObjectUtils.groupBy(users, "department");
 Create structured logs with levels and namespaces:
 
 ```typescript
-import { createLogger } from "bytekit";
+import { createLogger } from "@bonloujs/core";
 
 const logger = createLogger({
     namespace: "app",
@@ -452,7 +452,7 @@ logger.error("Database connection failed", {}, new Error("Connection timeout"));
 Measure and optimize performance:
 
 ```typescript
-import { Profiler, withTiming } from "bytekit";
+import { Profiler, withTiming } from "@bonloujs/core";
 
 // Create a profiler
 const profiler = new Profiler({ namespace: "api" });
@@ -477,7 +477,7 @@ console.log("Average fetch time:", metrics.fetchUsers.avg);
 ### React
 
 ```typescript
-import { createApiClient } from 'bytekit';
+import { createApiClient } from '@bonloujs/core';
 import { useState, useEffect } from 'react';
 
 function UserList() {
@@ -509,7 +509,7 @@ function UserList() {
 ### Vue 3
 
 ```typescript
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 import { ref, onMounted } from "vue";
 
 export default {
@@ -531,7 +531,7 @@ export default {
 ### Svelte
 
 ```typescript
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 import { onMount } from "svelte";
 
 let users = [];
@@ -549,7 +549,7 @@ onMount(async () => {
 
 Now that you've learned the basics, explore more:
 
-- **[API Reference](https://github.com/sebamar88/bytekit/wiki)** - Complete documentation
+- **[API Reference](https://github.com/sebamar88/Bonlou/wiki)** - Complete documentation
 - **[Advanced Examples](./ADVANCED_USAGE.md)** - Complex scenarios
 - **[Best Practices](./BEST_PRACTICES.md)** - Tips and patterns
 - **[Migration Guide](./MIGRATION.md)** - Upgrading from older versions
@@ -564,8 +564,8 @@ Now that you've learned the basics, explore more:
 
 ## 🆘 Getting Help
 
-- **[GitHub Issues](https://github.com/sebamar88/bytekit/issues)** - Report bugs or request features
-- **[Discussions](https://github.com/sebamar88/bytekit/discussions)** - Ask questions and share ideas
-- **[Wiki](https://github.com/sebamar88/bytekit/wiki)** - Browse complete documentation
+- **[GitHub Issues](https://github.com/sebamar88/Bonlou/issues)** - Report bugs or request features
+- **[Discussions](https://github.com/sebamar88/Bonlou/discussions)** - Ask questions and share ideas
+- **[Wiki](https://github.com/sebamar88/Bonlou/wiki)** - Browse complete documentation
 
 Happy coding! 🚀

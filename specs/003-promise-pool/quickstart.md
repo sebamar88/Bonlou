@@ -1,18 +1,18 @@
 # Quickstart: PromisePool
 
 **Feature**: `003-promise-pool`  
-**Module**: `bytekit/async`
+**Module**: `@bonloujs/core/async`
 
 ## Installation
 
 ```bash
-npm install bytekit
+npm install @bonloujs/core
 ```
 
 ## Basic Usage — Limit Concurrency
 
 ```typescript
-import { PromisePool } from "bytekit/async";
+import { PromisePool } from "@bonloujs/core/async";
 
 const pool = new PromisePool({ concurrency: 3 });
 
@@ -84,7 +84,7 @@ const batch2 = await pool.run([...tasks2]);
 ## JavaScript (CommonJS) Examples
 
 ```javascript
-const { PromisePool, PoolTimeoutError } = require("bytekit/async");
+const { PromisePool, PoolTimeoutError } = require("@bonloujs/core/async");
 
 // Basic concurrency limit
 const pool = new PromisePool({ concurrency: 3 });
@@ -100,7 +100,7 @@ pool
 ```
 
 ```javascript
-const { PromisePool, PoolTimeoutError } = require("bytekit/async");
+const { PromisePool, PoolTimeoutError } = require("@bonloujs/core/async");
 
 // Timeout + onError
 const pool = new PromisePool({
@@ -124,7 +124,7 @@ pool
 ## JavaScript (ESM) Examples
 
 ```javascript
-import { PromisePool, PoolTimeoutError } from "bytekit/async";
+import { PromisePool, PoolTimeoutError } from "@bonloujs/core/async";
 
 const pool = new PromisePool({ concurrency: 3, timeout: 3000 });
 

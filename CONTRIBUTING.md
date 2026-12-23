@@ -1,8 +1,8 @@
-# Contributing to Bytekit
+# Contributing to Bonlou
 
 First off, thanks for taking the time to contribute! 🎉
 
-We love your input! We want to make contributing to Bytekit as easy and transparent as possible, whether it's:
+We love your input! We want to make contributing to Bonlou as easy and transparent as possible, whether it's:
 
 * Reporting a bug
 * Discussing the current state of the code
@@ -80,8 +80,8 @@ Unsure where to begin? You can start by looking through `good-first-issue` and `
 
 ```bash
 # Clone your fork
-git clone https://github.com/YOUR_USERNAME/bytekit.git
-cd bytekit
+git clone https://github.com/YOUR_USERNAME/Bonlou.git
+cd Bonlou
 
 # Install dependencies
 pnpm install
@@ -324,8 +324,8 @@ For major features:
 
 ### Getting Help
 
-* 💬 [GitHub Discussions](https://github.com/sebamar88/bytekit/discussions) - Ask questions and share ideas
-* 🐛 [GitHub Issues](https://github.com/sebamar88/bytekit/issues) - Report bugs and request features
+* 💬 [GitHub Discussions](https://github.com/sebamar88/Bonlou/discussions) - Ask questions and share ideas
+* 🐛 [GitHub Issues](https://github.com/sebamar88/Bonlou/issues) - Report bugs and request features
 * 📧 Email: sebamar88@gmail.com
 
 ### Recognition
@@ -342,4 +342,4 @@ By contributing, you agree that your contributions will be licensed under the MI
 
 ## 🙏 Thank You!
 
-Your contributions make Bytekit better for everyone. Thank you for being part of our community!
+Your contributions make Bonlou better for everyone. Thank you for being part of our community!

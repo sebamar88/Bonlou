@@ -2,7 +2,7 @@
 
 ## Library Overview
 
-ByteKit is a lean, zero-dependency TypeScript toolkit built around **isomorphic HTTP control**. Today the package surface revolves around:
+Bonlou is a lean, zero-dependency TypeScript toolkit built around **isomorphic HTTP control**. Today the package surface revolves around:
 
 - **ApiClient & resilience**: a typed fetch wrapper with `retryPolicy`, `CircuitBreaker`, `RequestCache`, `RequestDeduplicator`, `RateLimiter`, localized `ApiError`s and automatic schema validation.
 - **Observability**: `Logger`, `createLogger`, `Profiler`, `withTiming`, `measureAsync` and `createStopwatch` for capturing latency without extra agents.
@@ -16,7 +16,7 @@ ByteKit is a lean, zero-dependency TypeScript toolkit built around **isomorphic 
 `withTiming` is ideal when you only need to time a single async step (e.g., a single API call) and optionally log the duration. `Profiler` is for multi-step workflows where you need labeled intervals. For a fetch, wrap the promise via `withTiming` and let it log automatically.
 
 ```ts
-import { ApiClient, withTiming, createLogger } from "bytekit";
+import { ApiClient, withTiming, createLogger } from "@bonloujs/core";
 
 const logger = createLogger({ namespace: "user", level: "info" });
 const client = new ApiClient({ baseUrl: "https://api.service.local" });
@@ -32,7 +32,7 @@ logger.info("Fetch-user complete", { durationMs: response });
 Use `typeof window` to detect the runtime and let `EnvManager` drive the server address while defaulting to a relative path in the browser.
 
 ```ts
-import { ApiClient, EnvManager } from "bytekit";
+import { ApiClient, EnvManager } from "@bonloujs/core";
 
 const env = new EnvManager();
 const baseUrl =
@@ -43,12 +43,12 @@ const baseUrl =
 const client = new ApiClient({ baseUrl });
 ```
 
-### Q3: How do I validate an HTTP response using ByteKit’s validators?
+### Q3: How do I validate an HTTP response using Bonlou’s validators?
 
 Supply a `ResponseValidator` schema or a `SchemaAdapter` to the request options. If validation fails, `ApiClient` throws detailed errors you can log, metric, or surface to the user.
 
 ```ts
-import { ApiClient, ResponseValidator } from "bytekit";
+import { ApiClient, ResponseValidator } from "@bonloujs/core";
 
 const client = new ApiClient({ baseUrl: "https://api.service.local" });
 await client.get("/products", {
@@ -67,7 +67,7 @@ await client.get("/products", {
 `ApiClient` normalizes errors into `ApiError` instances that expose status, message, body, and a localized message depending on the configured `locale`. Wrap your call in a `try/catch` and inspect the error properties.
 
 ```ts
-import { ApiClient, ApiError } from "bytekit";
+import { ApiClient, ApiError } from "@bonloujs/core";
 
 const api = new ApiClient({
     baseUrl: "https://api.service.local",
@@ -120,7 +120,7 @@ const [first, second] = await Promise.all([
 Create a logger and pass it to `ApiClient`. The logger records each attempt; use its `child` namespaces to separate concerns.
 
 ```ts
-import { createLogger } from "bytekit";
+import { createLogger } from "@bonloujs/core";
 
 const logger = createLogger({ namespace: "api", level: "info" });
 const client = new ApiClient({ baseUrl: "https://api.service.local", logger });

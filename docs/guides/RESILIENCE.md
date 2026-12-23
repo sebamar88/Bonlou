@@ -1,6 +1,6 @@
 # 📊 Resilience and Performance
 
-bytekit provides a robust suite of tools to ensure your API requests are reliable and efficient. This guide demonstrates how to combine these features for production-grade resilience.
+bonlou provides a robust suite of tools to ensure your API requests are reliable and efficient. This guide demonstrates how to combine these features for production-grade resilience.
 
 ## 🛡️ Combining Resilience Patterns
 
@@ -18,7 +18,7 @@ Ensure you don't exceed the server's request limits by throttling outgoing reque
 ### Full Example: The "Bulletproof" Client
 
 ```typescript
-import { ApiClient, RateLimiter } from "bytekit";
+import { ApiClient, RateLimiter } from "@bonloujs/core";
 
 const api = new ApiClient({
     baseUrl: "https://api.example.com",
@@ -76,7 +76,7 @@ const data = await api.get("/config", {
 For complex state, use `RequestCache` directly:
 
 ```typescript
-import { RequestCache } from "bytekit";
+import { RequestCache } from "@bonloujs/core";
 
 const myCache = new RequestCache({
     ttl: 10 * 60 * 1000,
@@ -104,7 +104,7 @@ async function getStats() {
 Integrating a `Logger` with your `ApiClient` provides deep visibility into the retry lifecycle.
 
 ```typescript
-import { createLogger, ApiClient } from "bytekit";
+import { createLogger, ApiClient } from "@bonloujs/core";
 
 const logger = createLogger({ namespace: "API" });
 

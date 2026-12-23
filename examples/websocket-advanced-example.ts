@@ -1,4 +1,4 @@
-import { WebSocketHelper } from "bytekit/helpers";
+import { WebSocketHelper } from "@bonloujs/core/helpers";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Example 1: Exponential backoff with onReconnect / onMaxRetriesReached
@@ -68,7 +68,7 @@ export async function example2_customBackoff() {
 // Example 3: Schema validation with a mock SchemaAdapter
 //
 // In a real project you would use zodAdapter(schema) or valibotAdapter(schema, parse)
-// from "bytekit/core" — both produce a SchemaAdapter that can be used here.
+// from "@bonloujs/core/core" — both produce a SchemaAdapter that can be used here.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export async function example3_schemaValidation() {

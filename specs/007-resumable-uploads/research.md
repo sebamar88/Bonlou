@@ -57,13 +57,13 @@ failures in concurrent uploads)?
 ## D3 — Concurrency Mechanism
 
 **Question**: How to implement parallel chunk uploads in an isomorphic way without adding
-external dependencies? Use the existing `PromisePool` from `bytekit/async` or write
+external dependencies? Use the existing `PromisePool` from `@bonloujs/core/async` or write
 inline?
 
 **Decision**: Inline `Promise.all`-based batch concurrency inside `FileUploadHelper`
 
 **Rationale**:
-- Importing from `bytekit/async` within `FileUploadHelper.ts` introduces intra-package
+- Importing from `@bonloujs/core/async` within `FileUploadHelper.ts` introduces intra-package
   coupling. While technically safe, it creates an implicit build-order dependency and
   means changes to the async module API could break the upload helper.
 - The required concurrency primitive is small (~10 lines): split the chunks array into
@@ -74,7 +74,7 @@ inline?
   `PromisePool` internally is a one-function change.
 
 **Alternatives considered**:
-- `PromisePool` from `bytekit/async` — correct abstraction but adds intra-package coupling
+- `PromisePool` from `@bonloujs/core/async` — correct abstraction but adds intra-package coupling
   and is over-engineered for 3 user stories.
 - Async semaphore with `Promise` queue — more general but ~30 extra lines for no benefit
   over windowed batching at the chunk sizes in scope.

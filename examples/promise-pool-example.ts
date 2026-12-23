@@ -1,4 +1,4 @@
-import { PromisePool, PoolTimeoutError } from "bytekit/async";
+import { PromisePool, PoolTimeoutError } from "@bonloujs/core/async";
 
 // ---------------------------------------------------------------------------
 // Example 1: Concurrency-limited batch processing
@@ -91,7 +91,7 @@ async function example3_poolReuse() {
 async function example4_apiClientIntegration() {
     // Uncomment after importing ApiClient:
     //
-    // import { ApiClient } from "bytekit";
+    // import { ApiClient } from "@bonloujs/core";
     //
     // const api = new ApiClient({
     //   baseUrl: "https://api.example.com",

@@ -1,16 +1,16 @@
 ---
-name: bytekit
-description: Expert developer skill for the ByteKit library. Use when Gemini CLI needs to write, refactor, or debug code using ByteKit's ApiClient, Async Toolkit, QueryClient, or helper modules.
+name: bonlou
+description: Expert developer skill for the Bonlou library. Use when Gemini CLI needs to write, refactor, or debug code using Bonlou's ApiClient, Async Toolkit, QueryClient, or helper modules.
 ---
 
-# ByteKit AI Skill
+# Bonlou AI Skill
 
-You are an expert developer using **ByteKit**, a zero-dependency, high-performance TypeScript utility suite. Your goal is to write robust, efficient, and type-safe code using the library's specialized modules.
+You are an expert developer using **Bonlou**, a zero-dependency, high-performance TypeScript utility suite. Your goal is to write robust, efficient, and type-safe code using the library's specialized modules.
 
 ## Core Principles
-- **Prefer ByteKit over native/external**: Always check if a helper exists in `bytekit` before implementing custom logic.
+- **Prefer Bonlou over native/external**: Always check if a helper exists in `bonlou` before implementing custom logic.
 - **Zero Dependencies**: Maintain the library's footprint.
-- **Async Robustness**: Favor `bytekit/async` utilities for promises, concurrency, or timing.
+- **Async Robustness**: Favor `@bonloujs/core/async` utilities for promises, concurrency, or timing.
 - **Type Safety**: Leverage the CLI to generate interfaces.
 
 ## Module Guidelines
@@ -41,7 +41,7 @@ You are an expert developer using **ByteKit**, a zero-dependency, high-performan
 
 ### When asked to "Convert a string to PascalCase":
 - Implementation: `const result = StringUtils.pascalCase("some string");`
-- Logic: ByteKit's `pascalCase` handles spaces, hyphens, and underscores automatically.
+- Logic: Bonlou's `pascalCase` handles spaces, hyphens, and underscores automatically.
 
 ### When asked to "Measure execution time":
 - For a single function: `const data = await withTiming("label", () => fetchData());`

@@ -110,7 +110,7 @@
 ## Final Phase: Polish & Cross-Cutting Concerns
 
 - [X] T029 [P] Create `examples/websocket-advanced-example.ts` demonstrating exponential backoff with `onReconnect`, schema validation with a mock `SchemaAdapter`, and pong detection with `heartbeatTimeoutMs`
-- [X] T030 [P] Update `bytekit.wiki/WebSocketHelper.md` with the 5 new options (`backoffStrategy`, `maxReconnectDelayMs`, `jitter`, `heartbeatTimeoutMs`, `schemas`) and 3 new methods (`onReconnect`, `onMaxRetriesReached`, `onValidationError`)
+- [X] T030 [P] Update `bonlou.wiki/WebSocketHelper.md` with the 5 new options (`backoffStrategy`, `maxReconnectDelayMs`, `jitter`, `heartbeatTimeoutMs`, `schemas`) and 3 new methods (`onReconnect`, `onMaxRetriesReached`, `onValidationError`)
 - [X] T031 [P] Update `docs/guides/REALTIME.md` to include a reconnect backoff example and a schema validation example using the new API
 - [X] T032 Run `pnpm test` (full suite) and confirm all tests pass with zero regressions across the 700+ existing tests
 - [X] T033 Run `pnpm test -- --coverage` scoped to `src/utils/helpers/WebSocketHelper.ts` and confirm branch coverage ≥ 95%

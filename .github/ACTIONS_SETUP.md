@@ -20,9 +20,9 @@ Se han creado 6 nuevos workflows de GitHub Actions para automatizar testing, seg
 - **Visualización:** Badge en README + Security tab en GitHub
 
 ### 4. 🚀 Auto Release (`release.yml`)
-- **Trigger:** Push a main cuando cambia package.json
-- **Función:** Crea releases en GitHub y publica a npm automáticamente
-- **Requisito:** Configurar secret `NPM_TOKEN`
+- **Trigger:** Cada PR mergeado a main (vía `auto-version-bump.yml`), o push a main que cambia la versión
+- **Función:** Prueba, publica a npm y crea el release en GitHub automáticamente
+- **Requisito:** npm Trusted Publisher de `@bonloujs/core` (sin token)
 
 ### 5. 📦 Bundle Size Check (`bundle-size.yml`)
 - **Trigger:** Pull Requests
@@ -53,15 +53,23 @@ Los siguientes badges ahora aparecen en el README principal:
 
 Agrega estos secrets en: **Settings → Secrets and variables → Actions**
 
-1. **`NPM_TOKEN`** (para auto-release)
-   - Ve a npmjs.com → Access Tokens
-   - Crea un "Automation" token
-   - Cópialo a GitHub Secrets
-
-2. **`CODECOV_TOKEN`** (opcional, para coverage detallado)
+1. **`CODECOV_TOKEN`** (opcional, para coverage detallado)
    - Ve a codecov.io
    - Agrega tu repositorio
    - Copia el token a GitHub Secrets
+
+### npm Trusted Publisher (para auto-release)
+
+No hay token de npm. En npmjs.com → `@bonloujs/core` → Settings → Trusted Publisher → GitHub Actions (distingue mayúsculas):
+
+| Campo | Valor |
+|-------|-------|
+| Organization or user | `sebamar88` |
+| Repository | `Bonlou` |
+| Workflow filename | `release.yml` |
+| Environment name | `prd` |
+
+El paquete debe existir en npm antes: la primera publicación es manual.
 
 ### Permisos del Repositorio
 
@@ -89,7 +97,7 @@ Cuando crees un Pull Request, verás automáticamente:
    ```
 
 2. **Configurar secrets:**
-   - Agrega `NPM_TOKEN` para auto-release
+   - Configura el Trusted Publisher de npm para auto-release
    - Opcionalmente `CODECOV_TOKEN` para coverage
 
 3. **Crear un PR de prueba:**

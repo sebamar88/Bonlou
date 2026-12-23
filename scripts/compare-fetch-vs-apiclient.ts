@@ -242,7 +242,7 @@ async function runComparison() {
     if (!results.apiClientBasic && results.nativeFetch) {
         console.log("🔍 DIAGNÓSTICO:");
         console.log(
-            "fetch funciona pero ApiClient falla → hay un bug en bytekit"
+            "fetch funciona pero ApiClient falla → hay un bug en bonlou"
         );
         console.log("\nPosibles causas:");
         console.log("  1. Double JSON.stringify() del body");

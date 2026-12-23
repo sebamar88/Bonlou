@@ -1,6 +1,6 @@
 # Async Utilities - Real World Use Cases
 
-ByteKit provides a suite of high-performance asynchronous utilities designed to simplify complex flow control.
+Bonlou provides a suite of high-performance asynchronous utilities designed to simplify complex flow control.
 
 ## 1. Resilience with `retry`
 
@@ -8,7 +8,7 @@ The `retry` function is essential for handling flaky network connections or rate
 
 ### Use Case: Polling a Transaction Status
 ```typescript
-import { retry, AbortError } from 'bytekit/async';
+import { retry, AbortError } from '@bonloujs/core/async';
 
 async function checkPaymentStatus(id: string) {
   return await retry(async () => {
@@ -34,7 +34,7 @@ When you need to process hundreds of items but don't want to overwhelm the serve
 
 ### Use Case: Uploading Multiple Files with Concurrency Limit
 ```typescript
-import { parallel } from 'bytekit/async';
+import { parallel } from '@bonloujs/core/async';
 
 const files = [file1, file2, file3, ...file100];
 
@@ -51,7 +51,7 @@ Unlike standard debounce, `debounceAsync` returns a Promise that resolves when t
 
 ### Use Case: Type-ahead Search with API
 ```typescript
-import { debounceAsync } from 'bytekit/async';
+import { debounceAsync } from '@bonloujs/core/async';
 
 const searchApi = async (query: string) => {
   const res = await fetch(`/api/search?q=${query}`);
@@ -80,7 +80,7 @@ Our `race` implementation is safer than `Promise.race` because it handles multip
 
 ### Use Case: Fetch with Timeout and Fallback
 ```typescript
-import { race, sleep } from 'bytekit/async';
+import { race, sleep } from '@bonloujs/core/async';
 
 try {
   const result = await race([

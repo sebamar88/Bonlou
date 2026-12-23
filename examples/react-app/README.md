@@ -1,6 +1,6 @@
-# Bytekit + React Example
+# Bonlou + React Example
 
-Minimal React app demonstrating bytekit usage patterns.
+Minimal React app demonstrating bonlou usage patterns.
 
 ## Features
 
@@ -23,7 +23,7 @@ Open http://localhost:5173
 ### Basic Setup
 
 ```jsx
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 import { useState } from "react";
 
 function App() {
@@ -69,7 +69,7 @@ function useApiQuery(client, url) {
 
 ```jsx
 import { useQuery } from "@tanstack/react-query";
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 const client = createApiClient({ baseUrl: "https://api.example.com" });
 
@@ -83,5 +83,5 @@ function useUser(id) {
 
 ## Learn More
 
--   [Bytekit Documentation](https://github.com/yourusername/bytekit)
+-   [Bonlou Documentation](https://github.com/yourusername/Bonlou)
 -   [React Documentation](https://react.dev)

@@ -1,4 +1,4 @@
-# JSDoc Implementation Guide — bytekit 009-add-jsdoc-docs
+# JSDoc Implementation Guide — bonlou 009-add-jsdoc-docs
 
 **Audience**: Developer implementing this feature  
 **Purpose**: Authoritative reference for JSDoc style, patterns, and file-by-file checklist

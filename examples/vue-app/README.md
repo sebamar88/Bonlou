@@ -1,6 +1,6 @@
-# Bytekit + Vue Example
+# Bonlou + Vue Example
 
-Minimal Vue 3 app demonstrating bytekit usage patterns with Composition API.
+Minimal Vue 3 app demonstrating bonlou usage patterns with Composition API.
 
 ## Features
 
@@ -25,7 +25,7 @@ Open http://localhost:5173
 
 ```vue
 <script setup>
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 const client = createApiClient({
     baseUrl: "https://api.example.com",
@@ -37,7 +37,7 @@ const client = createApiClient({
 
 ```js
 // composables/useApi.js
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 export function useApiClient(config) {
     return createApiClient(config);
@@ -73,7 +73,7 @@ export function useApiQuery(client, url) {
 ```vue
 <script setup>
 import { useQuery } from "@tanstack/vue-query";
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 const client = createApiClient({ baseUrl: "https://api.example.com" });
 
@@ -86,5 +86,5 @@ const { data, isLoading, error } = useQuery({
 
 ## Learn More
 
--   [Bytekit Documentation](https://github.com/yourusername/bytekit)
+-   [Bonlou Documentation](https://github.com/yourusername/Bonlou)
 -   [Vue 3 Documentation](https://vuejs.org)

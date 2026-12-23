@@ -5,13 +5,13 @@ Copia y pega estos badges al inicio de tu README.md (después del título y desc
 ```markdown
 ## 📊 Status / Estado
 
-[![CI](https://github.com/sebamar88/bytekit/workflows/CI/badge.svg)](https://github.com/sebamar88/bytekit/actions/workflows/ci.yml)
-[![Coverage](https://github.com/sebamar88/bytekit/workflows/Enhanced%20Coverage%20Report/badge.svg)](https://github.com/sebamar88/bytekit/actions/workflows/coverage.yml)
-[![CodeQL](https://github.com/sebamar88/bytekit/workflows/CodeQL%20Security%20Analysis/badge.svg)](https://github.com/sebamar88/bytekit/actions/workflows/codeql.yml)
-[![npm version](https://img.shields.io/npm/v/bytekit.svg)](https://www.npmjs.com/package/bytekit)
-[![npm downloads](https://img.shields.io/npm/dm/bytekit.svg)](https://www.npmjs.com/package/bytekit)
+[![CI](https://github.com/sebamar88/Bonlou/workflows/CI/badge.svg)](https://github.com/sebamar88/Bonlou/actions/workflows/ci.yml)
+[![Coverage](https://github.com/sebamar88/Bonlou/workflows/Enhanced%20Coverage%20Report/badge.svg)](https://github.com/sebamar88/Bonlou/actions/workflows/coverage.yml)
+[![CodeQL](https://github.com/sebamar88/Bonlou/workflows/CodeQL%20Security%20Analysis/badge.svg)](https://github.com/sebamar88/Bonlou/actions/workflows/codeql.yml)
+[![npm version](https://img.shields.io/npm/v/@bonloujs/core.svg)](https://www.npmjs.com/package/@bonloujs/core)
+[![npm downloads](https://img.shields.io/npm/dm/@bonloujs/core.svg)](https://www.npmjs.com/package/@bonloujs/core)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Node.js Version](https://img.shields.io/node/v/bytekit.svg)](https://nodejs.org)
+[![Node.js Version](https://img.shields.io/node/v/@bonloujs/core.svg)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue.svg)](https://www.typescriptlang.org/)
 ```
 
@@ -29,9 +29,9 @@ Copia y pega estos badges al inicio de tu README.md (después del título y desc
 ## Dónde colocarlos en README.md:
 
 ```markdown
-# bytekit
+# bonlou
 
-> **Previously known as:** `@sebamar88/utils` (v0.1.9 and earlier)
+> **Previously known as:** `bytekit` (v3.2.2 and earlier), `@sebamar88/utils` (v0.1.9 and earlier)
 
 **EN:** Modern TypeScript utilities...
 **ES:** Colección moderna de utilidades TypeScript...

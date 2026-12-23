@@ -19,7 +19,7 @@ external dependencies, fully isomorphic.
 **Storage**: N/A — stateless helper, callers own upload-state for resume  
 **Testing**: Vitest 3.x — `globals: true`, Node `assert.*` style, file `tests/file-upload.test.ts`  
 **Target Platform**: Isomorphic (browser + Node.js 18+), uses `Blob.slice()` and Fetch API  
-**Project Type**: TypeScript library (bytekit@2.x)  
+**Project Type**: TypeScript library (@bonloujs/core@2.x)  
 **Performance Goals**: Support concurrency up to 10 parallel chunks; progress callbacks must not block  
 **Constraints**: Zero external deps; must not break existing callers; Blob/Fetch only (no `fs`)  
 **Scale/Scope**: Single-file helper ~250 LOC; ~15 new tests; no new source files

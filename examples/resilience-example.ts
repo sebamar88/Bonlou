@@ -1,4 +1,4 @@
-import { ApiClient, RateLimiter, createLogger } from "bytekit";
+import { ApiClient, RateLimiter, createLogger } from "@bonloujs/core";
 
 /**
  * Example: Combining Retries, Circuit Breakers, and Rate Limiting

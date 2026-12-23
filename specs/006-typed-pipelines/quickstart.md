@@ -1,7 +1,7 @@
 # Quickstart: Typed Data Pipelines
 
 **Feature**: `006-typed-pipelines`
-**Module**: `bytekit/pipeline` | `bytekit`
+**Module**: `@bonloujs/core/pipeline` | `@bonloujs/core`
 **Branch**: `006-typed-pipelines`
 
 ---
@@ -10,10 +10,10 @@
 
 ```typescript
 // Named import from root entry
-import { pipe, map, filter, reduce } from "bytekit";
+import { pipe, map, filter, reduce } from "@bonloujs/core";
 
 // Or from the dedicated sub-entry (tree-shakeable)
-import { pipe, map, filter, reduce, Pipeline } from "bytekit/pipeline";
+import { pipe, map, filter, reduce, Pipeline } from "@bonloujs/core/pipeline";
 ```
 
 ---
@@ -23,7 +23,7 @@ import { pipe, map, filter, reduce, Pipeline } from "bytekit/pipeline";
 ### Basic map + filter pipeline
 
 ```typescript
-import { pipe, map, filter } from "bytekit/pipeline";
+import { pipe, map, filter } from "@bonloujs/core/pipeline";
 
 interface Product {
   id: number;
@@ -44,7 +44,7 @@ const names = await pipeline.process(products);
 ### pipeline with reduce (aggregation)
 
 ```typescript
-import { pipe, map, filter, reduce } from "bytekit/pipeline";
+import { pipe, map, filter, reduce } from "@bonloujs/core/pipeline";
 
 const totalRevenue = await pipe(
   filter<Product>((p) => p.inStock),
@@ -79,7 +79,7 @@ const [total, max] = await Promise.all([
 ### Async map (e.g., enriching items with external data)
 
 ```typescript
-import { pipe, map, filter } from "bytekit/pipeline";
+import { pipe, map, filter } from "@bonloujs/core/pipeline";
 
 interface Order {
   id: string;
@@ -112,7 +112,7 @@ const enriched = await pipeline.process(orders);
 ### Async filter (e.g., feature flags or remote checks)
 
 ```typescript
-import { pipe, filter, map } from "bytekit/pipeline";
+import { pipe, filter, map } from "@bonloujs/core/pipeline";
 
 const pipeline = pipe(
   filter<string>(async (id) => {
@@ -128,7 +128,7 @@ const activeIds = await pipeline.process(allIds);
 ### Async reduce (e.g., sequential DB writes)
 
 ```typescript
-import { pipe, reduce } from "bytekit/pipeline";
+import { pipe, reduce } from "@bonloujs/core/pipeline";
 
 interface WriteResult { id: string; success: boolean }
 
@@ -153,7 +153,7 @@ const results = await pipeline.process(idsToDelete);
 Post-process API responses automatically using a pipeline option on individual requests.
 
 ```typescript
-import { ApiClient, pipe, map, filter } from "bytekit";
+import { ApiClient, pipe, map, filter } from "@bonloujs/core";
 
 interface RawProduct {
   id: number;
@@ -190,7 +190,7 @@ const products = await client.get<RawProduct[]>("/products", {
 Errors thrown inside operators propagate out of `process()`:
 
 ```typescript
-import { pipe, map } from "bytekit/pipeline";
+import { pipe, map } from "@bonloujs/core/pipeline";
 
 const pipeline = pipe(
   map<number, number>((n) => {
@@ -213,7 +213,7 @@ try {
 For cases where operators are added programmatically at runtime:
 
 ```typescript
-import { Pipeline, map, filter } from "bytekit/pipeline";
+import { Pipeline, map, filter } from "@bonloujs/core/pipeline";
 
 function buildPipeline(ops: string[]): Pipeline<number[], unknown> {
   let p: Pipeline<number[], unknown> = new Pipeline([]);

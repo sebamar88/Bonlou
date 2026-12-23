@@ -1,6 +1,6 @@
-# Bytekit + Svelte Example
+# Bonlou + Svelte Example
 
-Minimal Svelte app demonstrating bytekit usage patterns.
+Minimal Svelte app demonstrating bonlou usage patterns.
 
 ## Features
 
@@ -24,7 +24,7 @@ Open http://localhost:5173
 
 ```svelte
 <script>
-  import { createApiClient } from 'bytekit';
+  import { createApiClient } from '@bonloujs/core';
 
   const client = createApiClient({
     baseUrl: 'https://api.example.com'
@@ -37,7 +37,7 @@ Open http://localhost:5173
 ```js
 // stores/api.js
 import { writable } from "svelte/store";
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 export function createApiStore(config) {
     return createApiClient(config);
@@ -82,5 +82,5 @@ export function createQueryStore(client, url) {
 
 ## Learn More
 
--   [Bytekit Documentation](https://github.com/yourusername/bytekit)
+-   [Bonlou Documentation](https://github.com/yourusername/Bonlou)
 -   [Svelte Documentation](https://svelte.dev)

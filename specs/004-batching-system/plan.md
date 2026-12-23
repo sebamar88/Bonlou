@@ -89,7 +89,7 @@ tests/
 └── request-queue-api-client.test.ts ← NEW (US4 integration)
 ```
 
-**Structure Decision**: Single-project library. Two new files (`request-queue.ts`, `request-batcher.ts`) separate concerns cleanly — queue handles concurrency+priority+cancel; batcher handles time-window deduplication. Both exported from `bytekit/async` index.
+**Structure Decision**: Single-project library. Two new files (`request-queue.ts`, `request-batcher.ts`) separate concerns cleanly — queue handles concurrency+priority+cancel; batcher handles time-window deduplication. Both exported from `@bonloujs/core/async` index.
 
 ## Complexity Tracking
 

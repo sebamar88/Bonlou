@@ -1,8 +1,8 @@
-[**bytekit v1.0.32**](../README.md)
+[**@bonloujs/core v1.0.32**](../README.md)
 
 ***
 
-[bytekit](../globals.md) / PollingHelper
+[@bonloujs/core](../globals.md) / PollingHelper
 
 # Class: PollingHelper\<T\>
 

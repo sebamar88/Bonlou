@@ -1,6 +1,6 @@
-# Using Bytekit with React
+# Using Bonlou with React
 
-Bytekit works seamlessly with React. Here are the recommended patterns and best practices.
+Bonlou works seamlessly with React. Here are the recommended patterns and best practices.
 
 ## 🚀 Quick Start
 
@@ -9,7 +9,7 @@ Bytekit works seamlessly with React. Here are the recommended patterns and best 
 ## Installation
 
 ```bash
-npm install bytekit
+npm install @bonloujs/core
 ```
 
 ## Basic Setup
@@ -17,7 +17,7 @@ npm install bytekit
 ### Creating an API Client
 
 ```jsx
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 import { useState } from "react";
 
 function App() {
@@ -42,7 +42,7 @@ Create a reusable hook for API client instances:
 ```jsx
 // hooks/useApiClient.js
 import { useState } from "react";
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 export function useApiClient(config) {
     const [client] = useState(() => createApiClient(config));
@@ -129,11 +129,11 @@ function UserProfile({ userId }) {
 
 ## Integration with React Query
 
-Bytekit works great with TanStack Query (React Query):
+Bonlou works great with TanStack Query (React Query):
 
 ```jsx
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 const client = createApiClient({
     baseUrl: "https://api.example.com",
@@ -174,7 +174,7 @@ Share a single API client across your app:
 ```jsx
 // contexts/ApiContext.jsx
 import { createContext, useContext } from "react";
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 const ApiContext = createContext(null);
 
@@ -251,7 +251,7 @@ function UserProfile({ userId }) {
 ## TypeScript Support
 
 ```tsx
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 import { useState, useEffect } from "react";
 
 interface User {
@@ -289,6 +289,6 @@ Check out the [complete React example](../../examples/react-app) for a working i
 
 ## Learn More
 
--   [Bytekit API Reference](../api-reference.md)
+-   [Bonlou API Reference](../api-reference.md)
 -   [React Query Integration](https://tanstack.com/query/latest)
 -   [React Documentation](https://react.dev)

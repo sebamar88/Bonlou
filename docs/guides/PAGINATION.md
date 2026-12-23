@@ -1,6 +1,6 @@
 # 📑 Pagination and Filtering
 
-Efficiently handling large datasets is crucial for performance. bytekit's `ApiClient` provides built-in helpers for common pagination and filtering patterns.
+Efficiently handling large datasets is crucial for performance. bonlou's `ApiClient` provides built-in helpers for common pagination and filtering patterns.
 
 ## 🔹 Offset-based Pagination
 
@@ -9,7 +9,7 @@ This is the most common pattern, using `page` and `limit` or `offset` and `limit
 ### Basic Usage
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 const api = new ApiClient({ baseUrl: "https://api.example.com" });
 
@@ -98,7 +98,7 @@ const nextPage = await fetchTimeline(lastItem.id);
 4. **Debounce Search Filters**: Use the `debounce` utility when binding search inputs to API filters to prevent rapid-fire requests.
 
 ```typescript
-import { debounce } from "bytekit/async";
+import { debounce } from "@bonloujs/core/async";
 
 const searchUsers = debounce(async (term: string) => {
     return await api.getList("/users", { filters: { q: term } });

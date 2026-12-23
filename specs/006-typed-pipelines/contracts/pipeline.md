@@ -3,7 +3,7 @@
 **Feature**: `006-typed-pipelines`
 **Phase**: 1 — Design
 **Date**: 2026-03-28
-**Module**: `bytekit/pipeline` (also re-exported from `bytekit`)
+**Module**: `@bonloujs/core/pipeline` (also re-exported from `@bonloujs/core`)
 
 ---
 

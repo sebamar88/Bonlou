@@ -1,8 +1,8 @@
-# Fix para compatibilidad de bytekit con APIs externas (Groq, OpenAI, etc.)
+# Fix para compatibilidad de bonlou con APIs externas (Groq, OpenAI, etc.)
 
 ## Problema
 
-Bytekit estaba generando errores 401 (Unauthorized) al intentar conectarse a APIs externas como Groq API, a pesar de tener credenciales válidas. El error ocurría porque:
+Bonlou estaba generando errores 401 (Unauthorized) al intentar conectarse a APIs externas como Groq API, a pesar de tener credenciales válidas. El error ocurría porque:
 
 1. **Los headers se pasaban como objeto `Headers`** en lugar de un objeto plano, lo cual no es compatible con todas las implementaciones de fetch (especialmente `cross-fetch` y `node-fetch`).
 
@@ -131,17 +131,17 @@ Se crearon tests específicos en [tests/api-client-headers.test.js](tests/api-cl
     npm publish
     ```
 
-4. Actualizar proyectos que dependen de bytekit:
+4. Actualizar proyectos que dependen de bonlou:
     ```bash
-    npm update bytekit
+    npm update @bonloujs/core
     # o
-    pnpm update bytekit
+    pnpm update @bonloujs/core
     ```
 
 ## Ejemplo de uso con Groq API
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 const client = new ApiClient({
     baseURL: "https://api.groq.com/openai/v1",
@@ -162,5 +162,5 @@ console.log(response.choices[0].message.content);
 ## Referencias
 
 - Issue original: Error 401 con Groq API a pesar de credenciales válidas
-- Fetch directo funcionaba, pero bytekit fallaba
+- Fetch directo funcionaba, pero bonlou fallaba
 - Problema identificado: Headers no se serializaban correctamente

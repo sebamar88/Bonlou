@@ -1,12 +1,12 @@
-# Gap Analysis: Bytekit vs. Lodash & Radash
+# Gap Analysis: Bonlou vs. Lodash & Radash
 
 **Fecha:** 2026-04-16  
-**Versión Bytekit analizada:** 3.1.0  
+**Versión Bonlou analizada:** 3.1.0  
 **Filosofía base:** Zero-Dependency, KISS, TypeScript-first
 
 ---
 
-## 1. Inventario actual de Bytekit
+## 1. Inventario actual de Bonlou
 
 ### Core (Infraestructura HTTP/API)
 | Módulo | Descripción |
@@ -62,7 +62,7 @@
 Lodash agrupa ~300 funciones en estas categorías:
 
 ### 2.1 Array
-| Función Lodash | Cobertura Bytekit | Prioridad |
+| Función Lodash | Cobertura Bonlou | Prioridad |
 |----------------|-------------------|-----------|
 | `chunk` | ❌ No existe | Alta |
 | `compact` | ❌ No existe | Alta |
@@ -85,7 +85,7 @@ Lodash agrupa ~300 funciones en estas categorías:
 | `xor / xorBy` | ❌ No existe | Baja |
 
 ### 2.2 Object
-| Función Lodash | Cobertura Bytekit | Prioridad |
+| Función Lodash | Cobertura Bonlou | Prioridad |
 |----------------|-------------------|-----------|
 | `get / set / has / unset` | ❌ No existe | **Crítica** |
 | `pick / pickBy` | ❌ No existe | **Crítica** |
@@ -101,7 +101,7 @@ Lodash agrupa ~300 funciones en estas categorías:
 | `toPairs / fromPairs` | ❌ No existe | Media |
 
 ### 2.3 String
-| Función Lodash | Cobertura Bytekit | Prioridad |
+| Función Lodash | Cobertura Bonlou | Prioridad |
 |----------------|-------------------|-----------|
 | `camelCase / snakeCase / kebabCase / pascalCase` | ❌ No existe | **Crítica** |
 | `capitalize / upperFirst / lowerFirst` | ❌ No existe | Alta |
@@ -115,7 +115,7 @@ Lodash agrupa ~300 funciones en estas categorías:
 | `words` | ❌ No existe | Media |
 
 ### 2.4 Number
-| Función Lodash | Cobertura Bytekit | Prioridad |
+| Función Lodash | Cobertura Bonlou | Prioridad |
 |----------------|-------------------|-----------|
 | `clamp` | ❌ No existe | Alta |
 | `inRange` | ❌ No existe | Media |
@@ -123,7 +123,7 @@ Lodash agrupa ~300 funciones en estas categorías:
 | `round / ceil / floor` | ❌ Duplica `Math.*` | Baja |
 
 ### 2.5 Function
-| Función Lodash | Cobertura Bytekit | Prioridad |
+| Función Lodash | Cobertura Bonlou | Prioridad |
 |----------------|-------------------|-----------|
 | `debounce` (sync) | ⚠️ Solo versión async | **Crítica** |
 | `throttle` (sync) | ⚠️ Solo versión async | **Crítica** |
@@ -135,7 +135,7 @@ Lodash agrupa ~300 funciones en estas categorías:
 | `wrap` | ❌ No existe | Baja |
 
 ### 2.6 Lang / Type-checking
-| Función Lodash | Cobertura Bytekit | Prioridad |
+| Función Lodash | Cobertura Bonlou | Prioridad |
 |----------------|-------------------|-----------|
 | `isArray / isObject / isString / isNumber / isNil / isEmpty / ...` | ❌ No existe | **Crítica** |
 | `isEqual / isEqualWith` | ⚠️ `DiffUtils` (no type-guard) | Alta |
@@ -143,7 +143,7 @@ Lodash agrupa ~300 funciones en estas categorías:
 | `toArray / toNumber / toString` | ❌ No existe | Baja |
 
 ### 2.7 Collection
-| Función Lodash | Cobertura Bytekit | Prioridad |
+| Función Lodash | Cobertura Bonlou | Prioridad |
 |----------------|-------------------|-----------|
 | `forEach / map / filter / reduce / find / every / some / includes` | ❌ Duplica native | Baja |
 | `countBy` | ❌ No existe | Media |
@@ -156,7 +156,7 @@ Lodash agrupa ~300 funciones en estas categorías:
 
 Radash es una alternativa moderna, TypeScript-first, sin dependencias (~60 funciones).
 
-### 3.1 Gaps de Radash no cubiertos por Bytekit
+### 3.1 Gaps de Radash no cubiertos por Bonlou
 
 | Función Radash | Descripción | Prioridad |
 |----------------|-------------|-----------|
@@ -190,9 +190,9 @@ Radash es una alternativa moderna, TypeScript-first, sin dependencias (~60 funci
 | `callable` | Hacer un objeto callable | Baja |
 | `uid` | Generación de IDs únicos | Alta |
 | `series` | Ejecución async coordinada | ⚠️ Parcial en `sequential` |
-| `sleep` | ✅ Ya existe en Bytekit | — |
-| `retry` | ✅ Ya existe en Bytekit | — |
-| `throttle / debounce` | ⚠️ Solo async en Bytekit | **Crítica** |
+| `sleep` | ✅ Ya existe en Bonlou | — |
+| `retry` | ✅ Ya existe en Bonlou | — |
+| `throttle / debounce` | ⚠️ Solo async en Bonlou | **Crítica** |
 
 ---
 

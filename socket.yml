@@ -1,22 +1,22 @@
 version: 2
 
-# bytekit publishes ONLY dist/ + bin/ with zero runtime dependencies.
+# bonlou publishes ONLY dist/ + bin/ with zero runtime dependencies.
 # ALL vulnerabilities listed below are in devDependencies (build/test/lint tooling)
-# and will NEVER reach consumers of the bytekit npm package.
+# and will NEVER reach consumers of the @bonloujs/core npm package.
 #
 # urlStrings: TypeScript's bundled lib.d.ts files reference MDN/W3C documentation
 #   URLs as spec comments — not runtime outbound connections.
-#   bytekit's own source URLs have been replaced with localhost examples.
+#   bonlou's own source URLs have been replaced with localhost examples.
 #
 # licenseNonPermissive: Reported against typescript@x because its lib.d.ts files
 #   include W3C specification text (LicenseRef-W3C-Community-Final-Specification-Agreement).
-#   bytekit has zero runtime dependencies and does not ship TypeScript code.
+#   bonlou has zero runtime dependencies and does not ship TypeScript code.
 #
 # obfuscatedCode: vite, markdown-it, and entities ship minified/bundled builds
 #   (legitimate build optimisation). Socket.dev's heuristic incorrectly flags
 #   minified npm tools as "obfuscated". These are well-known, widely audited packages.
 #
-# newAuthor: path-to-regexp publisher change is irrelevant — bytekit does not
+# newAuthor: path-to-regexp publisher change is irrelevant — bonlou does not
 #   depend on path-to-regexp directly or transitively at runtime.
 issueRules:
   urlStrings: false

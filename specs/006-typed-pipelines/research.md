@@ -74,7 +74,7 @@
 - Source file: `src/utils/async/pipeline.ts`
 - Re-exported from `src/utils/async/index.ts`
 - New package export: `"./pipeline"` entry in `package.json` pointing to `dist/utils/async/pipeline`
-- Also available from the root `"bytekit"` entry via `async/index.ts` → `src/utils/index.ts`
+- Also available from the root `"@bonloujs/core"` entry via `async/index.ts` → `src/utils/index.ts`
 
 **Rationale**:
 - `src/utils/async/` already contains all async composition utilities (`parallel`, `sequential`, `retry`, `request-batcher`). Pipeline is a natural fit.

@@ -1,5 +1,5 @@
 {
-    "name": "bytekit-react-example",
+    "name": "bonlou-react-example",
     "version": "1.0.0",
     "private": true,
     "type": "module",
@@ -8,7 +8,7 @@
         "build": "vite build"
     },
     "dependencies": {
-        "bytekit": "latest",
+        "@bonloujs/core": "latest",
         "react": "^18.3.1",
         "react-dom": "^18.3.1"
     },

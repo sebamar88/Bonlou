@@ -1,12 +1,12 @@
-# bytekit Svelte Example
+# bonlou Svelte Example
 
-Interactive example demonstrating bytekit's ApiClient with Svelte.
+Interactive example demonstrating bonlou's ApiClient with Svelte.
 
 ## 🚀 Quick Start
 
 Click the button below to open this example in CodeSandbox:
 
-[![Open in CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/github/sebamar88/bytekit/tree/main/docs/examples/codesandbox/svelte-basic)
+[![Open in CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/github/sebamar88/Bonlou/tree/main/docs/examples/codesandbox/svelte-basic)
 
 ## 📦 What's Included
 
@@ -67,7 +67,7 @@ npm run build
 ## 📚 Learn More
 
 - **[Svelte Documentation](https://svelte.dev/)**
-- **[bytekit Documentation](https://github.com/sebamar88/bytekit)**
+- **[bonlou Documentation](https://github.com/sebamar88/Bonlou)**
 - **[Getting Started Guide](../../../guides/GETTING_STARTED.md)**
 
 ## 💡 Tips

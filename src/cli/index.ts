@@ -80,7 +80,7 @@ function parseDddArgs(argv: string[]): DddCliArgs | null {
 }
 
 /**
- * Main CLI entry point for bytekit
+ * Main CLI entry point for bonlou
  */
 export async function runCli(argv: string[]): Promise<void> {
     if (argv.length === 0 || argv.includes("--help") || argv.includes("-h")) {
@@ -223,10 +223,10 @@ function printHelp(): void {
     // static help text as a live outbound connection.
     const exBase = "http://localhost:3000";
     console.log(`
-\u001b[1mbytekit CLI\u001b[0m - API Inspection & Type Generation
+\u001b[1mbonlou CLI\u001b[0m - API Inspection & Type Generation
 
 \u001b[1mUsage:\u001b[0m
-  bytekit [options] <url>
+  bonlou [options] <url>
 
 \u001b[1mOptions:\u001b[0m
   --type                Generate TypeScript types from a single API response.
@@ -241,7 +241,7 @@ function printHelp(): void {
   --out=<dir>           Directorio de salida para --ddd (opcional).
   --actions=<list>      Acciones de dominio separadas por coma (solo con --ddd).
                         Genera entidad, interfaz de repositorio, casos de uso e
-                        implementación HTTP (vía ApiClient de bytekit) por cada acción.
+                        implementación HTTP (vía ApiClient de bonlou) por cada acción.
                         Ej. --actions=create,findById,update,delete
   --method=<METHOD>     HTTP method (GET, POST, PUT, DELETE, PATCH). Default: GET.
   --body=<body>         JSON body for the request.
@@ -249,13 +249,13 @@ function printHelp(): void {
   --headers=<key:val>   Alias for --header.
 
 \u001b[1mExamples:\u001b[0m
-  bytekit ${exBase}/users
-  bytekit --type ${exBase}/users
-  bytekit --swagger ${exBase}/swagger.json
-  bytekit --type --method=POST --body='{"name":"test"}' ${exBase}/users
-  bytekit --ddd --domain=orders --port=OrderRepository
-  bytekit --ddd --domain="User Management" --port=notification-gateway --out=./apps/billing
-  bytekit --ddd --domain=Product --port=ProductRepository --actions=create,findById,update,delete
+  bonlou ${exBase}/users
+  bonlou --type ${exBase}/users
+  bonlou --swagger ${exBase}/swagger.json
+  bonlou --type --method=POST --body='{"name":"test"}' ${exBase}/users
+  bonlou --ddd --domain=orders --port=OrderRepository
+  bonlou --ddd --domain="User Management" --port=notification-gateway --out=./apps/billing
+  bonlou --ddd --domain=Product --port=ProductRepository --actions=create,findById,update,delete
 `);
 }
 

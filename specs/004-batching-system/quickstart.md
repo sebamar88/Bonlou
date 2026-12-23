@@ -1,18 +1,18 @@
 # Quickstart: RequestQueue & RequestBatcher
 
 **Feature**: `004-batching-system`  
-**Module**: `bytekit/async`
+**Module**: `@bonloujs/core/async`
 
 ## Installation
 
 ```bash
-npm install bytekit
+npm install @bonloujs/core
 ```
 
 ## Basic Usage — Concurrency-Limited Queue
 
 ```typescript
-import { RequestQueue } from "bytekit/async";
+import { RequestQueue } from "@bonloujs/core/async";
 
 const queue = new RequestQueue({ concurrency: 3 });
 
@@ -45,7 +45,7 @@ queue.add(() => fetchUser(), { priority: "normal" });
 ### Cancel a queued task
 
 ```typescript
-import { RequestQueue, QueueAbortError } from "bytekit/async";
+import { RequestQueue, QueueAbortError } from "@bonloujs/core/async";
 
 const queue = new RequestQueue({ concurrency: 1 });
 
@@ -115,7 +115,7 @@ const succeeded = results.filter((r) => r.status === "fulfilled");
 ## Batching — Coalesce Simultaneous Requests
 
 ```typescript
-import { RequestBatcher } from "bytekit/async";
+import { RequestBatcher } from "@bonloujs/core/async";
 
 const batcher = new RequestBatcher({ windowMs: 100 });
 
@@ -144,7 +144,7 @@ const batcher = new RequestBatcher({
 ## ApiClient Integration
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 // Transparent queue — all requests routed through the queue
 const api = new ApiClient({
@@ -189,7 +189,7 @@ const [a, b, c] = await Promise.all([
 ## JavaScript (CommonJS) Examples
 
 ```javascript
-const { RequestQueue, RequestBatcher, QueueAbortError } = require("bytekit/async");
+const { RequestQueue, RequestBatcher, QueueAbortError } = require("@bonloujs/core/async");
 
 const queue = new RequestQueue({ concurrency: 3 });
 
@@ -205,7 +205,7 @@ queue
 ## JavaScript (ESM) Examples
 
 ```javascript
-import { RequestQueue } from "bytekit/async";
+import { RequestQueue } from "@bonloujs/core/async";
 
 const queue = new RequestQueue({ concurrency: 2 });
 

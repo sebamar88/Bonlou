@@ -56,7 +56,7 @@ Como desarrollador, quiero que requests similares a la misma URL se agrupen en u
 
 ### User Story 4 - Integración con ApiClient (Priority: P3)
 
-Como usuario de Bytekit, quiero que la cola y el batching se integren transparentemente en ApiClient.
+Como usuario de Bonlou, quiero que la cola y el batching se integren transparentemente en ApiClient.
 
 **Why this priority**: Mejora DX sin cambios en el código de consumo.
 

@@ -1,8 +1,8 @@
-[**bytekit v1.0.32**](README.md)
+[**@bonloujs/core v1.0.32**](README.md)
 
 ***
 
-# bytekit v1.0.32
+# @bonloujs/core v1.0.32
 
 ## Classes
 

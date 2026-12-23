@@ -2,7 +2,7 @@
 
 **Feature**: `007-resumable-uploads`  
 **Phase**: 1 — Design  
-**Module**: `bytekit/helpers` (re-exported from root `bytekit`)
+**Module**: `@bonloujs/core/helpers` (re-exported from root `@bonloujs/core`)
 
 ---
 

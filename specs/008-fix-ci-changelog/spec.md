@@ -44,7 +44,7 @@ at least one `### Added` or `### Changed` section with a non-placeholder entry.
 **Acceptance Scenarios**:
 
 1. **Given** CHANGELOG.md, **When** reading the v2.2.3 section, **Then** it documents
-   the Pipeline feature (pipe(), map(), filter(), reduce(), Pipeline class, bytekit/pipeline export).
+   the Pipeline feature (pipe(), map(), filter(), reduce(), Pipeline class, @bonloujs/core/pipeline export).
 2. **Given** CHANGELOG.md, **When** reading the v2.2.2 section, **Then** it documents
    WebSocket advanced features (backoff strategies, schema validation, pong detection)
    and RequestQueue/RequestBatcher (batching system, priority lanes, concurrency).

@@ -1,6 +1,6 @@
-# Using Bytekit with Vue 3
+# Using Bonlou with Vue 3
 
-Bytekit integrates seamlessly with Vue 3's Composition API. Here are the recommended patterns.
+Bonlou integrates seamlessly with Vue 3's Composition API. Here are the recommended patterns.
 
 ## 🚀 Quick Start
 
@@ -9,7 +9,7 @@ Bytekit integrates seamlessly with Vue 3's Composition API. Here are the recomme
 ## Installation
 
 ```bash
-npm install bytekit
+npm install @bonloujs/core
 ```
 
 ## Basic Setup
@@ -18,7 +18,7 @@ npm install bytekit
 
 ```vue
 <script setup>
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 const client = createApiClient({
     baseUrl: "https://api.example.com",
@@ -38,7 +38,7 @@ Create a reusable composable for API client instances:
 
 ```js
 // composables/useApi.js
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 export function useApiClient(config) {
     const client = createApiClient(config);
@@ -131,7 +131,7 @@ const { data, loading, error } = useApiQuery(client, `/users/${props.userId}`);
 
 ## Integration with VueQuery
 
-Bytekit works great with TanStack Query (VueQuery):
+Bonlou works great with TanStack Query (VueQuery):
 
 ```vue
 <template>
@@ -148,7 +148,7 @@ Bytekit works great with TanStack Query (VueQuery):
 
 <script setup>
 import { useQuery, useMutation } from "@tanstack/vue-query";
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 const client = createApiClient({
     baseUrl: "https://api.example.com",
@@ -177,7 +177,7 @@ Share a single API client across your app:
 ```js
 // main.js
 import { createApp } from "vue";
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 import App from "./App.vue";
 
 const app = createApp(App);
@@ -263,7 +263,7 @@ onMounted(async () => {
 ```vue
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 interface User {
     id: number;
@@ -296,7 +296,7 @@ Use with Pinia stores:
 ```js
 // stores/users.js
 import { defineStore } from "pinia";
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 const client = createApiClient({
     baseUrl: "https://api.example.com",
@@ -335,6 +335,6 @@ Check out the [complete Vue example](../../examples/vue-app) for a working imple
 
 ## Learn More
 
--   [Bytekit API Reference](../api-reference.md)
+-   [Bonlou API Reference](../api-reference.md)
 -   [VueQuery Integration](https://tanstack.com/query/latest/docs/vue/overview)
 -   [Vue 3 Documentation](https://vuejs.org)

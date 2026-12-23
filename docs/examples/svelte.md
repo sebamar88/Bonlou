@@ -1,6 +1,6 @@
-# Using Bytekit with Svelte
+# Using Bonlou with Svelte
 
-Bytekit works beautifully with Svelte's reactive stores. Here are the recommended patterns.
+Bonlou works beautifully with Svelte's reactive stores. Here are the recommended patterns.
 
 ## 🚀 Quick Start
 
@@ -9,7 +9,7 @@ Bytekit works beautifully with Svelte's reactive stores. Here are the recommende
 ## Installation
 
 ```bash
-npm install bytekit
+npm install @bonloujs/core
 ```
 
 ## Basic Setup
@@ -18,7 +18,7 @@ npm install bytekit
 
 ```svelte
 <script>
-  import { createApiClient } from 'bytekit';
+  import { createApiClient } from '@bonloujs/core';
 
   const client = createApiClient({
     baseUrl: 'https://api.example.com',
@@ -38,7 +38,7 @@ Create a reusable store for your API client:
 
 ```js
 // stores/api.js
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 export const apiClient = createApiClient({
     baseUrl: "https://api.example.com",
@@ -65,7 +65,7 @@ Create a reactive store for data fetching:
 ```js
 // stores/api.js
 import { writable } from "svelte/store";
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 export function createApiStore(config) {
     return createApiClient(config);
@@ -126,7 +126,7 @@ Create a more feature-rich store:
 ```js
 // stores/users.js
 import { writable, derived } from "svelte/store";
-import { createApiClient } from "bytekit";
+import { createApiClient } from "@bonloujs/core";
 
 const client = createApiClient({
     baseUrl: "https://api.example.com",
@@ -236,7 +236,7 @@ export const userCount = derived(users, ($users) => $users.items.length);
 ```svelte
 <script>
   import { onMount } from 'svelte';
-  import { createApiClient } from 'bytekit';
+  import { createApiClient } from '@bonloujs/core';
 
   const client = createApiClient({ baseUrl: 'https://api.example.com' });
 
@@ -270,7 +270,7 @@ export const userCount = derived(users, ($users) => $users.items.length);
 ```svelte
 <script lang="ts">
   import { writable } from 'svelte/store';
-  import { createApiClient } from 'bytekit';
+  import { createApiClient } from '@bonloujs/core';
   import type { Writable } from 'svelte/store';
 
   interface User {
@@ -300,7 +300,7 @@ Share API client across components:
 <!-- App.svelte -->
 <script>
   import { setContext } from 'svelte';
-  import { createApiClient } from 'bytekit';
+  import { createApiClient } from '@bonloujs/core';
   import UserList from './UserList.svelte';
 
   const client = createApiClient({
@@ -337,6 +337,6 @@ Check out the [complete Svelte example](../../examples/svelte-app) for a working
 
 ## Learn More
 
--   [Bytekit API Reference](../api-reference.md)
+-   [Bonlou API Reference](../api-reference.md)
 -   [Svelte Stores Documentation](https://svelte.dev/docs/svelte-store)
 -   [Svelte Documentation](https://svelte.dev)

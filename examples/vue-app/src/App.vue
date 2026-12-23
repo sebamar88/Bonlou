@@ -1,6 +1,6 @@
 <template>
     <div class="container">
-        <h1>🚀 Bytekit + Vue</h1>
+        <h1>🚀 Bonlou + Vue</h1>
 
         <div class="example">
             <h2>API Client Example</h2>

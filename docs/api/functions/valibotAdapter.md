@@ -1,8 +1,8 @@
-[**bytekit v1.0.32**](../README.md)
+[**@bonloujs/core v1.0.32**](../README.md)
 
 ***
 
-[bytekit](../globals.md) / valibotAdapter
+[@bonloujs/core](../globals.md) / valibotAdapter
 
 # Function: valibotAdapter()
 
@@ -37,7 +37,7 @@ Wraps Valibot's `parse` function and schema into a SchemaAdapter.
 
 ```ts
 import { object, string } from "valibot";
-import { valibotAdapter } from "bytekit";
+import { valibotAdapter } from "@bonloujs/core";
 
 const schema = object({ name: string() });
 const adapter = valibotAdapter(schema, parse);

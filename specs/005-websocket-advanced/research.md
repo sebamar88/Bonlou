@@ -42,7 +42,7 @@ This is the AWS Full Jitter variant from the canonical "Exponential Backoff And 
 |----------------------|-----------|------------|-------------------|
 | reconnecting-websocket | 1 000 ms | 10 000 ms | 1.5×             |
 | socket.io-client     | 1 000 ms  | 5 000 ms   | 1.5× + 0.5 random |
-| bytekit (proposed)   | 3 000 ms *(existing, kept)* | 30 000 ms | 2× (pure base-2) |
+| bonlou (proposed)   | 3 000 ms *(existing, kept)* | 30 000 ms | 2× (pure base-2) |
 
 `Math.min` for the cap is non-negotiable — without it, `3000 × 2¹⁵ ≈ 27 hours`.
 
@@ -138,9 +138,9 @@ onValidationError(handler: (error: Error, message: WebSocketMessage) => void): (
 - `onReconnect` — exposes both `attempt` number and the computed `delay` (essential when using exponential backoff, since the actual delay is no longer obvious from config alone). Used for "Reconnecting in 8s... (attempt 3/5)" UI patterns.
 - `onMaxRetriesReached()` — currently the code calls `this.notifyError(new Error("Max reconnection attempts reached"))`, forcing users to do string-matching on error messages to detect terminal exhaustion. A dedicated handler avoids that fragility.
 - `onValidationError` — receives the schema `parse` error and the **raw, unvalidated** `WebSocketMessage` for logging/debugging.
-- `() => void` return type on all three — identical to `onError()`. Consistency beats minor convenience of chaining. The existing test suite pattern confirms this is the established bytekit idiom.
+- `() => void` return type on all three — identical to `onError()`. Consistency beats minor convenience of chaining. The existing test suite pattern confirms this is the established bonlou idiom.
 
 **Alternatives considered**:
 - **Callback fields in `WebSocketOptions`** (`onReconnect?: (attempt) => void` in constructor opts): Rejected — options-object callbacks cannot be added/removed after construction, cannot have multiple subscribers, and are harder to test with the existing mock pattern.
 - **`onMaxRetriesReached` via `onError`**: Rejected — string-matching error messages is fragile and forces type-narrowing that TypeScript cannot help with.
-- **`return this` (builder chaining)**: Rejected — `onError` already returns `() => void`. Mixing return types on similar methods violates the Principle of Least Astonishment and breaks the established bytekit convention.
+- **`return this` (builder chaining)**: Rejected — `onError` already returns `() => void`. Mixing return types on similar methods violates the Principle of Least Astonishment and breaks the established bonlou convention.

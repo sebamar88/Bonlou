@@ -1,7 +1,7 @@
 {
-    "name": "bytekit-react-example",
+    "name": "bonlou-react-example",
     "version": "1.0.0",
-    "description": "Basic React example using bytekit",
+    "description": "Basic React example using bonlou",
     "main": "src/index.tsx",
     "scripts": {
         "start": "react-scripts start",
@@ -10,7 +10,7 @@
         "eject": "react-scripts eject"
     },
     "dependencies": {
-        "@sebamar88/bytekit": "latest",
+        "@bonloujs/core": "latest",
         "react": "^18.2.0",
         "react-dom": "^18.2.0",
         "react-scripts": "5.0.1",

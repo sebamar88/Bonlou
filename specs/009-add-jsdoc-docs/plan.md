@@ -5,12 +5,12 @@
 
 ## Summary
 
-Add complete JSDoc documentation to seven source files in the `bytekit` library that are either fully undocumented (`Logger.ts`, `Profiler.ts`, `RetryPolicy.ts`, `EnvManager.ts`, `StorageUtils.ts`) or partially documented (`ResponseValidator.ts`, `UrlHelper.ts`). Every public class, constructor, method, factory function, and interface property in those files must receive a JSDoc comment with `@param`, `@returns`, `@throws` (where applicable), `@template` (for generics), and at least one `@example`. No new code, tests, or dependencies are introduced — this is a pure documentation change that fulfils Constitution Principle VI.
+Add complete JSDoc documentation to seven source files in the `bonlou` library that are either fully undocumented (`Logger.ts`, `Profiler.ts`, `RetryPolicy.ts`, `EnvManager.ts`, `StorageUtils.ts`) or partially documented (`ResponseValidator.ts`, `UrlHelper.ts`). Every public class, constructor, method, factory function, and interface property in those files must receive a JSDoc comment with `@param`, `@returns`, `@throws` (where applicable), `@template` (for generics), and at least one `@example`. No new code, tests, or dependencies are introduced — this is a pure documentation change that fulfils Constitution Principle VI.
 
 ## Technical Context
 
 **Language/Version**: TypeScript 5.x — strict mode, `target: ES2020`, `lib: ["ES2020","ES2021","ES2022","DOM"]`  
-**Primary Dependencies**: Zero production dependencies (bytekit is zero-dep by constitution). Dev tooling: `vitest`, `prettier`, `eslint`, `typedoc`.  
+**Primary Dependencies**: Zero production dependencies (bonlou is zero-dep by constitution). Dev tooling: `vitest`, `prettier`, `eslint`, `typedoc`.  
 **Storage**: N/A  
 **Testing**: vitest — existing suite must stay green; no new tests required for JSDoc-only changes.  
 **Target Platform**: Node.js ≥ 18 + modern browsers (isomorphic). ESM only (`"type": "module"`).  

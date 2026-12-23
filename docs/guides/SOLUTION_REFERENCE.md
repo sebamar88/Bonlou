@@ -1,15 +1,15 @@
 # 🏁 Definitive Solutions for Implementation
 
-This document contains direct, authoritative answers to common ByteKit implementation questions. Each section provides a complete, self-contained implementation pattern.
+This document contains direct, authoritative answers to common Bonlou implementation questions. Each section provides a complete, self-contained implementation pattern.
 
 ## 1. How do I process large JSON datasets or real-time events using streams?
 
-ByteKit provides the `StreamingHelper` to process data as it arrives, keeping memory usage constant regardless of dataset size.
+Bonlou provides the `StreamingHelper` to process data as it arrives, keeping memory usage constant regardless of dataset size.
 
 ### **Large JSON Datasets (NDJSON / JSON Lines)**
 Use `streamJsonLines` to process objects one by one. This is the only way to handle millions of records safely.
 ```typescript
-import { StreamingHelper } from "bytekit/streaming";
+import { StreamingHelper } from "@bonloujs/core/streaming";
 
 await StreamingHelper.streamJsonLines("https://api.com/v1/massive-dataset.jsonl", {
     onChunk: (item: any) => {
@@ -25,7 +25,7 @@ await StreamingHelper.streamJsonLines("https://api.com/v1/massive-dataset.jsonl"
 ### **Real-time Events (Server-Sent Events)**
 Use `api.stream` for a modern `AsyncGenerator` based real-time event stream.
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 const api = new ApiClient({ baseUrl: "https://api.com" });
 
@@ -42,7 +42,7 @@ for await (const event of api.stream("/realtime-feed")) {
 The recommended pattern is checking for the `window` object to detect the runtime environment during instantiation.
 
 ```typescript
-import { ApiClient } from "bytekit/api-client";
+import { ApiClient } from "@bonloujs/core/api-client";
 
 const isBrowser = typeof window !== "undefined";
 
@@ -58,13 +58,13 @@ const api = new ApiClient({
 
 ---
 
-## 3. How do I validate an HTTP response using ByteKit's validators?
+## 3. How do I validate an HTTP response using Bonlou's validators?
 
 Pass your schema to `validateResponse` using `zodAdapter` or `valibotAdapter`.
 
 ```typescript
-import { ApiClient } from "bytekit/api-client";
-import { zodAdapter } from "bytekit/schema-adapter";
+import { ApiClient } from "@bonloujs/core/api-client";
+import { zodAdapter } from "@bonloujs/core/schema-adapter";
 import { z } from "zod";
 
 const UserSchema = z.object({ id: z.number(), name: z.string() });
@@ -79,12 +79,12 @@ const user = await api.get("/me", {
 
 ---
 
-## 4. How does ByteKit handle error localization and custom error messages?
+## 4. How does Bonlou handle error localization and custom error messages?
 
 Configure the `errorMessages` map and `locale` in the `ApiClient`. Errors are caught as `ApiError`.
 
 ```typescript
-import { ApiClient, ApiError } from "bytekit/api-client";
+import { ApiClient, ApiError } from "@bonloujs/core/api-client";
 
 const api = new ApiClient({
     baseUrl: "https://api.com",
@@ -112,7 +112,7 @@ try {
 Configure Retries, Circuit Breaker, and Rate Limiter directly in the `ApiClient` constructor for production-grade resilience.
 
 ```typescript
-import { ApiClient } from "bytekit";
+import { ApiClient } from "@bonloujs/core";
 
 const api = new ApiClient({
     baseUrl: "https://api.com",
@@ -132,7 +132,7 @@ const api = new ApiClient({
 Use the `dedupe: true` and `cache: true` flags in your request options.
 
 ```typescript
-import { ApiClient } from "bytekit/api-client";
+import { ApiClient } from "@bonloujs/core/api-client";
 const api = new ApiClient({ baseUrl: "https://api.com" });
 
 // 1. Deduplication: Merges multiple concurrent calls into one network request
@@ -155,8 +155,8 @@ const settings = await api.get("/settings", {
 Pass a `Logger` instance to the `ApiClient`. It automatically logs structured details for every request, failure, and retry.
 
 ```typescript
-import { createLogger } from "bytekit/logger";
-import { ApiClient } from "bytekit/api-client";
+import { createLogger } from "@bonloujs/core/logger";
+import { ApiClient } from "@bonloujs/core/api-client";
 
 const api = new ApiClient({
     baseUrl: "https://api.com",
@@ -176,7 +176,7 @@ const api = new ApiClient({
 Use the `getList` method. It constructs the query string and handles the `PaginatedResponse` structure automatically.
 
 ```typescript
-import { ApiClient } from "bytekit/api-client";
+import { ApiClient } from "@bonloujs/core/api-client";
 const api = new ApiClient({ baseUrl: "https://api.com" });
 
 const response = await api.getList("/users", {
@@ -196,7 +196,7 @@ console.log("Total:", response.pagination.total); // Meta info
 Catch `ApiError` and use the `message` property, which is localized according to the client's `locale` config.
 
 ```typescript
-import { ApiClient, ApiError } from "bytekit/api-client";
+import { ApiClient, ApiError } from "@bonloujs/core/api-client";
 
 const api = new ApiClient({ baseUrl: "https://api.com", locale: "en" });
 
@@ -217,7 +217,7 @@ try {
 Define the `retryPolicy` object in the constructor with the desired `maxAttempts`.
 
 ```typescript
-import { ApiClient } from "bytekit/api-client";
+import { ApiClient } from "@bonloujs/core/api-client";
 
 const api = new ApiClient({
     baseUrl: "https://api.com",

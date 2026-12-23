@@ -1,4 +1,4 @@
-# Bytekit - AI Context Document
+# Bonlou - AI Context Document
 
 > Este documento proporciona contexto completo del proyecto para modelos de IA/LLM.
 
@@ -6,7 +6,7 @@
 
 | Attribute | Value |
 |-----------|-------|
-| **Name** | `bytekit` (formerly `@sebamar88/utils`) |
+| **Name** | `@bonloujs/core` (formerly `bytekit`, `@sebamar88/utils`) |
 | **Author** | Sebastián Martinez |
 | **License** | MIT |
 | **Type** | TypeScript utilities library |
@@ -25,7 +25,7 @@ Librería de utilidades TypeScript modernas para desarrollo web/node, que incluy
 ## 📁 Project Structure
 
 ```
-bytekit/
+bonlou/
 ├── src/                      # Source code (TypeScript)
 │   ├── index.ts              # Main entry point
 │   ├── utils/
@@ -143,12 +143,12 @@ The package supports both namespace import and tree-shakeable modular imports:
 
 ```typescript
 // Full import
-import { ApiClient, Logger, DateUtils } from "bytekit";
+import { ApiClient, Logger, DateUtils } from "@bonloujs/core";
 
 // Modular imports (better tree-shaking)
-import { ApiClient } from "bytekit/api-client";
-import { DateUtils } from "bytekit/date-utils";
-import { StringUtils } from "bytekit/string-utils";
+import { ApiClient } from "@bonloujs/core/api-client";
+import { DateUtils } from "@bonloujs/core/date-utils";
+import { StringUtils } from "@bonloujs/core/string-utils";
 ```
 
 ## ⚙️ Configuration Files
@@ -189,6 +189,6 @@ All modules are designed to work in both Node.js and browser environments:
 
 ## 🔗 Related Resources
 
-- **GitHub Repo**: https://github.com/sebamar88/bytekit
-- **NPM Package**: https://www.npmjs.com/package/bytekit
-- **Wiki**: https://github.com/sebamar88/bytekit/wiki
+- **GitHub Repo**: https://github.com/sebamar88/Bonlou
+- **NPM Package**: https://www.npmjs.com/package/@bonloujs/core
+- **Wiki**: https://github.com/sebamar88/Bonlou/wiki

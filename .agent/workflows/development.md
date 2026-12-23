@@ -1,4 +1,4 @@
-# Bytekit Development Workflows
+# Bonlou Development Workflows
 
 > Flujos de trabajo comunes para desarrollo y mantenimiento del proyecto.
 
@@ -6,8 +6,8 @@
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/sebamar88/bytekit.git
-cd bytekit
+git clone https://github.com/sebamar88/Bonlou.git
+cd Bonlou
 
 # 2. Install dependencies
 pnpm install
@@ -250,7 +250,7 @@ Follow Keep a Changelog format in `CHANGELOG.md`:
 ### Enable Debug Logging
 
 ```typescript
-import { enableDebugMode, logDebug } from 'bytekit/debug';
+import { enableDebugMode, logDebug } from '@bonloujs/core/debug';
 
 // Enable debug mode
 enableDebugMode(true);

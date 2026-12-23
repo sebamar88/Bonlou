@@ -19,7 +19,7 @@
 
 > The base `PromisePool` class in `src/utils/async/promise-pool.ts` and its export in `src/utils/async/index.ts` were created as part of planning. This phase confirms everything is connected.
 
-- [X] T001 Verify `npm run build` passes and `PromisePool` is exported from `bytekit/async` in `src/utils/async/index.ts`
+- [X] T001 Verify `npm run build` passes and `PromisePool` is exported from `@bonloujs/core/async` in `src/utils/async/index.ts`
 
 ---
 
@@ -111,11 +111,11 @@
 - [X] T027 [P] Add full JSDoc to all public members (`PromisePool`, `PromisePoolOptions`, `PoolTimeoutError`, `run()`) in `src/utils/async/promise-pool.ts`
 - [X] T028 [P] Create usage example file in `examples/promise-pool.ts` matching the `quickstart.md` scenarios
 - [X] T029 [P] Document `PromisePool` and `PoolTimeoutError` in `docs/api-reference/async.mdx`
-- [X] T030 [P] Add `PromisePool` section to `bytekit.wiki/Async-Toolkit.md` with API table and examples
+- [X] T030 [P] Add `PromisePool` section to `bonlou.wiki/Async-Toolkit.md` with API table and examples
 - [X] T031 Verify test coverage ≥95% with `npm run coverage` and fix any gaps
 - [X] T032 Validate quickstart scenarios from `specs/003-promise-pool/quickstart.md` run without errors
 - [X] T033 [P] Measure bundle size delta: run `npm run build` before and after, assert `PromisePool` export adds <1KB gzipped (use `bundlephobia` or `size-limit` locally)
-- [X] T034 [P] Add JavaScript (CJS/ESM) usage examples to `specs/003-promise-pool/quickstart.md` and `bytekit.wiki/Async-Toolkit.md` (constitution requirement: examples in both TS and JS)
+- [X] T034 [P] Add JavaScript (CJS/ESM) usage examples to `specs/003-promise-pool/quickstart.md` and `bonlou.wiki/Async-Toolkit.md` (constitution requirement: examples in both TS and JS)
 
 ---
 
