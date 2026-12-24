@@ -21,41 +21,92 @@ import { safeSerialize } from "./SafeSerialization.js";
 
 const ABSOLUTE_URL = /^[a-z][a-z\d+\-.]*:\/\//i;
 
-// Keys that make an object a request options bag. `method`, `mode` and
-// `body` also appear in data, so they only count next to a strong key.
-const REQUEST_OPTION_KEYS = new Set([
-    "body",
-    "headers",
-    "method",
+// Names that only exist in this library: one is enough to mean "options"
+const LIBRARY_OPTION_KEYS = new Set([
     "searchParams",
+    "errorLocale",
     "timeoutMs",
-    "signal",
+    "validateResponse",
     "skipRetry",
     "skipInterceptors",
-    "validateResponse",
-    "pipeline",
-    "errorLocale",
-    "logHeaders",
-    "logSensitiveData",
-]);
-const STRONG_REQUEST_OPTION_KEYS = new Set([
-    "body",
-    "headers",
-    "searchParams",
-    "timeoutMs",
-    "signal",
-    "skipRetry",
-    "skipInterceptors",
-    "validateResponse",
-    "pipeline",
-    "errorLocale",
     "logHeaders",
     "logSensitiveData",
 ]);
 
+const oneOf =
+    (...values: string[]) =>
+    (value: unknown) =>
+        values.includes(value as string);
+const isObject = (value: unknown) =>
+    typeof value === "object" && value !== null;
+
+// Names that data can also use, so the value must be valid for fetch too
+const FETCH_OPTION_CHECKS = new Map<string, (value: unknown) => boolean>([
+    ["body", () => true],
+    ["headers", isObject],
+    ["signal", (value) => isObject(value) && "aborted" in (value as object)],
+    ["pipeline", (value) => isObject(value) && "process" in (value as object)],
+    [
+        "method",
+        (value) =>
+            typeof value === "string" &&
+            /^(get|head|post|put|patch|delete|options)$/i.test(value),
+    ],
+    ["mode", oneOf("cors", "no-cors", "same-origin", "navigate")],
+    ["credentials", oneOf("include", "omit", "same-origin")],
+    [
+        "cache",
+        oneOf(
+            "default",
+            "no-store",
+            "reload",
+            "no-cache",
+            "force-cache",
+            "only-if-cached"
+        ),
+    ],
+    ["redirect", oneOf("follow", "error", "manual")],
+    ["referrer", (value) => typeof value === "string"],
+    ["referrerPolicy", (value) => typeof value === "string"],
+    ["integrity", (value) => typeof value === "string"],
+    ["keepalive", (value) => typeof value === "boolean"],
+    ["window", (value) => value === null],
+]);
+
+// Runtime and framework extras: accepted next to an option, never enough alone
+const EXTRA_FETCH_KEYS = new Set([
+    "priority",
+    "duplex",
+    "dispatcher",
+    "next",
+    "cf",
+]);
+
+// Objects such as schemas are compared by identity
+const objectIds = new WeakMap<object, number>();
+let nextObjectId = 0;
+const batchKeyPart = (value: unknown) => {
+    if (typeof value !== "function" && !isObject(value)) return value;
+    const object = value as object;
+    if (!objectIds.has(object)) objectIds.set(object, nextObjectId++);
+    return { ref: objectIds.get(object) };
+};
+
 // Batched requests share a result only when every part of the request matches
-const defaultBatchKey = (url: string, init: RequestInit) =>
-    JSON.stringify([init.method, url, init.headers, init.body]);
+const defaultBatchKey = (
+    url: string,
+    { method, headers, body, ...rest }: RequestInit
+) =>
+    JSON.stringify([
+        method,
+        url,
+        headers,
+        body,
+        Object.entries(rest)
+            .filter(([, value]) => value !== undefined)
+            .sort(([a], [b]) => (a < b ? -1 : 1))
+            .map(([key, value]) => [key, batchKeyPart(value)]),
+    ]);
 
 export type QueryParamValue = string | number | boolean | null | undefined;
 export type QueryParam =
@@ -346,11 +397,11 @@ export class ApiClient {
         }
         const urlStr = String(url);
         const withSlash = urlStr.endsWith("/") ? urlStr : `${urlStr}/`;
-        if (ABSOLUTE_URL.test(withSlash)) {
-            this.baseUrl = new URL(withSlash);
-        } else {
-            // Relative base such as "/api" is resolved by the browser, not here
+        if (withSlash.startsWith("/")) {
+            // A base such as "/api" is resolved by the browser, not here
             this.basePath = withSlash;
+        } else {
+            this.baseUrl = new URL(withSlash);
         }
         this.headers = defaultHeaders ?? {};
         this.fetchImpl = fetchImpl ?? globalThis.fetch.bind(globalThis);
@@ -800,7 +851,9 @@ export class ApiClient {
         if (this._batcher && !options.signal) {
             const body = this.prepareBody(options.body);
             if (body === undefined || typeof body === "string") {
+                const { searchParams, ...rest } = options;
                 const init: RequestInit = {
+                    ...rest,
                     method: (options.method ?? "GET").toUpperCase(),
                     headers: Object.fromEntries(
                         this.mergeHeaders(
@@ -809,7 +862,7 @@ export class ApiClient {
                     ),
                     body,
                 };
-                const url = this.buildUrl(path, options.searchParams);
+                const url = this.buildUrl(path, searchParams);
                 return this._batcher.add<T>(url, init, () =>
                     this.executeRequest(path, options)
                 );
@@ -944,6 +997,10 @@ export class ApiClient {
 
                         return data as T;
                     } catch (err: unknown) {
+                        // The caller chose to stop: not an error to log or convert
+                        if (!timedOut && callerSignal?.aborted) {
+                            throw callerSignal.reason;
+                        }
                         const failure = timedOut
                             ? new ApiError(
                                   408,
@@ -952,9 +1009,7 @@ export class ApiClient {
                                   null,
                                   true
                               )
-                            : callerSignal?.aborted
-                              ? callerSignal.reason
-                              : err;
+                            : err;
                         this.handleRequestError(failure, path, rest.method);
                     } finally {
                         clearTimeout(timer);
@@ -1033,11 +1088,15 @@ export class ApiClient {
             return false;
         }
 
-        const keys = Object.keys(obj);
+        const entries = Object.entries(obj);
+        if (entries.some(([key]) => LIBRARY_OPTION_KEYS.has(key))) return true;
         return (
-            keys.length > 0 &&
-            keys.every((key) => REQUEST_OPTION_KEYS.has(key)) &&
-            keys.some((key) => STRONG_REQUEST_OPTION_KEYS.has(key))
+            entries.some(([key]) => FETCH_OPTION_CHECKS.has(key)) &&
+            entries.every(
+                ([key, value]) =>
+                    EXTRA_FETCH_KEYS.has(key) ||
+                    FETCH_OPTION_CHECKS.get(key)?.(value) === true
+            )
         );
     }
 

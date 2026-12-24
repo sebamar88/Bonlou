@@ -299,3 +299,104 @@ describe("ApiClient cancellation", () => {
         expect(error.name).toBe("AbortError");
     }, 2000);
 });
+
+describe("ApiClient fetch options next to body", () => {
+    it.each([
+        ["credentials", { credentials: "include" }],
+        ["cache", { cache: "no-store" }],
+        ["keepalive", { keepalive: true }],
+        ["mode and headers", { mode: "cors", headers: { "X-A": "1" } }],
+        ["redirect", { redirect: "manual" }],
+        ["framework options", { credentials: "include", next: {} }],
+        ["a library option and an unknown key", { timeoutMs: 900, foo: 1 }],
+    ])("keeps %s as options", async (_name, extra) => {
+        let init: RequestInit = {};
+        const api = new ApiClient({
+            baseUrl,
+            fetchImpl: async (_url, received) => {
+                init = received ?? {};
+                return new Response(null, { status: 204 });
+            },
+        });
+        await api.post("/x", { body: { a: 1 }, ...extra } as never);
+        expect(init.body).toBe('{"a":1}');
+    });
+
+    it.each([
+        { priority: "high" },
+        { signal: "SIGTERM" },
+        { pipeline: "nightly" },
+        { body: "text", mode: "dark" },
+    ])("sends %j as data", async (value) => {
+        await new ApiClient({ baseUrl }).post("/x", value as never);
+        expect(hits[0].body).toBe(JSON.stringify(value));
+    });
+});
+
+describe("ApiClient cancellation without retries", () => {
+    it("rejects with the caller's reason, not a timeout", async () => {
+        const controller = new AbortController();
+        setTimeout(() => controller.abort(), 30);
+        const error = await settle(
+            new ApiClient({ baseUrl }).get("/hang", {
+                signal: controller.signal,
+                skipRetry: true,
+            })
+        );
+        expect(error).toBe(controller.signal.reason);
+    });
+});
+
+describe("ApiClient batching with per-request options", () => {
+    const strict = {
+        parse: () => {
+            throw new Error("bad shape");
+        },
+    };
+
+    it("validates each request with its own schema", async () => {
+        const api = new ApiClient({ baseUrl, batch: { windowMs: 10 } });
+        const [plain, validated] = await Promise.allSettled([
+            api.get("/x"),
+            api.get("/x", { validateResponse: strict }),
+        ]);
+        expect(plain.status).toBe("fulfilled");
+        expect(validated.status).toBe("rejected");
+    });
+
+    it("still shares requests that use the same schema", async () => {
+        const schema = { parse: (data: unknown) => data };
+        const api = new ApiClient({ baseUrl, batch: { windowMs: 10 } });
+        await Promise.all([
+            api.get("/x", { validateResponse: schema }),
+            api.get("/x", { validateResponse: schema }),
+        ]);
+        expect(hits).toHaveLength(1);
+    });
+});
+
+describe("ApiClient relative baseUrl", () => {
+    it.each([
+        ["/api", "/users", { q: 1 }, "/api/users?q=1"],
+        ["/api/", "users?a=1", { q: 1 }, "/api/users?a=1&q=1"],
+        ["/api", "/users", undefined, "/api/users"],
+        ["/api", "https://other.test/x", undefined, "https://other.test/x"],
+    ])("joins %s and %s", async (base, path, searchParams, expected) => {
+        let requested = "";
+        const api = new ApiClient({
+            baseUrl: base,
+            fetchImpl: async (url) => {
+                requested = String(url);
+                return new Response(null, { status: 204 });
+            },
+        });
+        await api.get(path, { searchParams });
+        expect(requested).toBe(expected);
+    });
+
+    it("still rejects a host without a protocol", () => {
+        expect(() => new ApiClient({ baseUrl: "api.example.com" })).toThrow(
+            /Invalid URL/
+        );
+    });
+});
