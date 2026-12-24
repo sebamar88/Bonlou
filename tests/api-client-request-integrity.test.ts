@@ -307,6 +307,10 @@ describe("ApiClient fetch options next to body", () => {
         ["keepalive", { keepalive: true }],
         ["mode and headers", { mode: "cors", headers: { "X-A": "1" } }],
         ["redirect", { redirect: "manual" }],
+        ["referrer", { referrer: "https://a.test/" }],
+        ["referrerPolicy", { referrerPolicy: "no-referrer" }],
+        ["integrity", { integrity: "sha256-abc" }],
+        ["window", { window: null }],
         ["framework options", { credentials: "include", next: {} }],
         ["a library option and an unknown key", { timeoutMs: 900, foo: 1 }],
     ])("keeps %s as options", async (_name, extra) => {
@@ -327,6 +331,8 @@ describe("ApiClient fetch options next to body", () => {
         { signal: "SIGTERM" },
         { pipeline: "nightly" },
         { body: "text", mode: "dark" },
+        { body: "text", window: "left" },
+        { body: "text", referrer: 7 },
     ])("sends %j as data", async (value) => {
         await new ApiClient({ baseUrl }).post("/x", value as never);
         expect(hits[0].body).toBe(JSON.stringify(value));
@@ -362,6 +368,16 @@ describe("ApiClient batching with per-request options", () => {
         ]);
         expect(plain.status).toBe("fulfilled");
         expect(validated.status).toBe("rejected");
+    });
+
+    it("shares requests only when their options match, in any order", async () => {
+        const api = new ApiClient({ baseUrl, batch: { windowMs: 10 } });
+        await Promise.all([
+            api.get("/x", { timeoutMs: 900, errorLocale: "en" }),
+            api.get("/x", { errorLocale: "en", timeoutMs: 900 }),
+            api.get("/x", { errorLocale: "es", timeoutMs: 900 }),
+        ]);
+        expect(hits).toHaveLength(2);
     });
 
     it("still shares requests that use the same schema", async () => {
