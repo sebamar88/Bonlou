@@ -7,9 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
+### Fixed
 
-- No changes yet.
+- `batch` no longer merges different requests: POST bodies, `searchParams` and headers keep their own responses. Requests with an `AbortSignal` or a binary body run alone.
+- `post(path, { body })` sends `body` as the payload, and objects with a `method`, `mode` or `body` field next to other data are sent as data.
+- `Uint8Array`, other typed arrays and `URLSearchParams` are sent as raw bytes or form data.
+- 4xx responses (except 408 and 429) and caller cancellations no longer open the circuit breaker.
+- `timeoutMs` covers reading the response body, not only the headers.
+- A cancelled request rejects with the caller's own `AbortSignal` reason instead of `RetryError`.
 
 ## [4.0.1] - 2026-12-24
 

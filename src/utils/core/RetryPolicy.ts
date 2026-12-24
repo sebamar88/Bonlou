@@ -109,7 +109,10 @@ export class CircuitBreaker {
      * );
      * ```
      */
-    async execute<T>(fn: () => Promise<T>): Promise<T> {
+    async execute<T>(
+        fn: () => Promise<T>,
+        countsAsFailure: (error: unknown) => boolean = () => true
+    ): Promise<T> {
         if (this.state === "open") {
             if (this.shouldAttemptReset()) {
                 this.state = "half-open";
@@ -134,7 +137,7 @@ export class CircuitBreaker {
             this.onSuccess();
             return result;
         } catch (error) {
-            this.onFailure();
+            if (countsAsFailure(error)) this.onFailure();
             throw error;
         }
     }
