@@ -160,7 +160,7 @@ function generateInterface(name: string, schema: any): string {
         const properties = schema.properties || {};
         /* v8 ignore start */
         const required = schema.required || [];
-        /* v8 ignore end */
+        /* v8 ignore stop */
 
         const props = Object.entries(properties)
             .map(([propName, propSchema]: [string, any]) => {

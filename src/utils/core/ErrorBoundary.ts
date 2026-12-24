@@ -264,7 +264,7 @@ export class ErrorBoundary {
                     const err = e instanceof Error ? e : new Error(String(e));
                     this.logger?.error("Error handling sync error", {}, err);
                 }
-                /* v8 ignore end */
+                /* v8 ignore stop */
             );
             throw appError;
         }
@@ -315,7 +315,7 @@ export class ErrorBoundary {
                             err
                         );
                     }
-                    /* v8 ignore end */
+                    /* v8 ignore stop */
                 );
                 throw appError;
             }

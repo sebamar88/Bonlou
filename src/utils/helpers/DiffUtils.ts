@@ -192,7 +192,7 @@ export class DiffUtils {
                 key === "prototype"
             )
                 return undefined;
-            /* v8 ignore end */
+            /* v8 ignore stop */
             current = (current as Record<string, unknown>)[key];
         }
 
@@ -216,7 +216,7 @@ export class DiffUtils {
         if (!lastKey || keys.some((k) => BLOCKED_KEYS.has(k))) {
             return;
         }
-        /* v8 ignore end */
+        /* v8 ignore stop */
 
         let current = obj;
 

@@ -416,3 +416,52 @@ describe("ApiClient relative baseUrl", () => {
         );
     });
 });
+
+describe("ApiClient request edge cases", () => {
+    it("sends a string passed directly to post", async () => {
+        await new ApiClient({ baseUrl }).post("/x", "plain text");
+        expect(hits[0].body).toBe("plain text");
+    });
+
+    it("does not send a request whose signal is already aborted", async () => {
+        const reason = new Error("already gone");
+        const error = await settle(
+            new ApiClient({ baseUrl }).get("/x", {
+                signal: AbortSignal.abort(reason),
+                skipRetry: true,
+            })
+        );
+        expect(error).toBe(reason);
+        expect(hits).toHaveLength(0);
+    });
+
+    it("uses POST for streamJsonLines when there is a body", async () => {
+        const api = new ApiClient({ baseUrl });
+        for await (const _item of api.streamJsonLines("/x", { a: 1 })) {
+            // Only the request matters here
+        }
+        expect(hits[0]).toMatchObject({ method: "POST", body: '{"a":1}' });
+    });
+
+    it("logs headers in full only when sensitive logging is on", async () => {
+        const logged: unknown[] = [];
+        const logger = {
+            debug: (_message: string, context: { headers?: unknown }) => {
+                if (context.headers) logged.push(context.headers);
+            },
+            error: () => {},
+        };
+        const api = new ApiClient({
+            baseUrl,
+            logger: logger as never,
+            logHeaders: true,
+            defaultHeaders: { Authorization: "secret" },
+        });
+        await api.get("/x");
+        await api.get("/x", { logSensitiveData: true });
+        expect(logged).toEqual([
+            { authorization: "[REDACTED]" },
+            { authorization: "secret" },
+        ]);
+    });
+});

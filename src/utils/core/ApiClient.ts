@@ -271,7 +271,7 @@ export class ApiError extends Error {
             } catch {
                 parts.push(`Body: ${String(safeSerialize(this.body))}`);
             }
-            /* v8 ignore end */
+            /* v8 ignore stop */
         }
 
         if (this.stack) {
@@ -808,7 +808,7 @@ export class ApiClient {
         if (err instanceof Error && err.name === "AbortError") {
             throw new ApiError(408, "Timeout", "Request timeout", null, true);
         }
-        /* v8 ignore end */
+        /* v8 ignore stop */
 
         // Enhanced logging for ApiError
         if (err instanceof ApiError) {
@@ -925,7 +925,7 @@ export class ApiClient {
                         ...(shouldLogHeaders ? { headers: headersForLog } : {}),
                         body: requestBodyForLog,
                     });
-                    /* v8 ignore end */
+                    /* v8 ignore stop */
 
                     // The timeout covers the whole exchange, response body included
                     let timedOut = false;
