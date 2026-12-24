@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- No changes yet.
+- Documentation moved to `https://bonlou.mintlify.app/`. The package `homepage` now points there.
 
 ## [4.0.0] - 2026-12-23
 
