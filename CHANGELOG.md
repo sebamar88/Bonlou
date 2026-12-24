@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- No changes yet.
+
+## [4.0.2] - 2026-12-24
+
 ### Fixed
 
 - `batch` no longer merges different requests: requests are shared only when the URL, `searchParams`, headers, body and options all match. Requests with an `AbortSignal` or a binary body run alone.
