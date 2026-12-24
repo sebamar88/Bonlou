@@ -4,7 +4,10 @@ export interface RetryConfig {
     maxAttempts?: number;
     /** Delay in milliseconds before the first retry. Defaults to `100`. */
     initialDelayMs?: number;
-    /** Maximum delay in milliseconds between retries. Defaults to `10000`. */
+    /**
+     * Maximum delay in milliseconds between retries. Defaults to `10000`.
+     * `ApiClient` does not retry when a `Retry-After` header asks for more.
+     */
     maxDelayMs?: number;
     /**
      * Multiplier applied to the delay after each failed attempt (exponential

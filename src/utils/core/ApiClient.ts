@@ -220,13 +220,24 @@ export interface PaginatedResponse<T> {
     };
 }
 
+/** Reads a `Retry-After` header (seconds or HTTP date) as milliseconds. */
+const parseRetryAfter = (header: string | null): number | undefined => {
+    const value = header?.trim() ?? "";
+    if (/^\d+$/.test(value)) return Number(value) * 1000;
+    // HTTP dates start with the day name; Date.parse alone accepts "-5"
+    const date = /^[a-z]{3}/i.test(value) ? Date.parse(value) : NaN;
+    return Number.isNaN(date) ? undefined : Math.max(0, date - Date.now());
+};
+
 export class ApiError extends Error {
     constructor(
         public readonly status: number,
         public readonly statusText: string,
         message: string,
         public readonly body?: unknown,
-        public readonly isTimeout = false
+        public readonly isTimeout = false,
+        /** Wait requested by the server's `Retry-After` header, in milliseconds. */
+        public readonly retryAfterMs?: number
     ) {
         super(message);
         this.name = "ApiError";
@@ -1021,19 +1032,29 @@ export class ApiClient {
         }
 
         const config = this.retryPolicy.getConfig();
+        // Set by shouldRetry, which runs right before backoff
+        let retryAfterMs: number | undefined;
         return retryFn(executeRequest, {
             maxAttempts: config.maxAttempts,
             baseDelay: config.initialDelayMs,
             maxDelay: config.maxDelayMs,
-            backoff: "exponential",
+            backoff: (attempt) =>
+                retryAfterMs ??
+                config.initialDelayMs *
+                    config.backoffMultiplier ** (attempt - 1),
             signal: callerSignal,
-            shouldRetry: (err) =>
-                /* v8 ignore next */
-                config.shouldRetry?.(
-                    err instanceof Error ? err : new Error(String(err)),
+            shouldRetry: (err) => {
+                retryAfterMs =
+                    err instanceof ApiError ? err.retryAfterMs : undefined;
+                // Retrying before the server allows it would only fail again
+                if ((retryAfterMs ?? 0) > config.maxDelayMs) return false;
+                return config.shouldRetry(
+                    err instanceof Error
+                        ? err
+                        : /* v8 ignore next */ new Error(String(err)),
                     0
-                    /* v8 ignore next */
-                ) ?? false,
+                );
+            },
         }).catch((err: unknown) => {
             // A cancelled caller gets its own reason, not a RetryError
             if (callerSignal?.aborted) throw callerSignal.reason;
@@ -1205,7 +1226,9 @@ export class ApiClient {
             response.status,
             response.statusText,
             message,
-            body
+            body,
+            false,
+            parseRetryAfter(response.headers.get("retry-after"))
         );
     }
 
