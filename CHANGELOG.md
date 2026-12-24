@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- No changes yet.
+
+## [4.1.0] - 2026-12-24
+
 ### Added
 
 - `ApiClient` waits the time in the `Retry-After` header before it retries. If the server asks for more than `retryPolicy.maxDelayMs`, the request fails at once with the `ApiError`.
