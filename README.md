@@ -1,5 +1,7 @@
 # Bonlou
 
+![bonlou.js](https://raw.githubusercontent.com/sebamar88/Bonlou/main/assets/banner.webp)
+
  **EN:** A lean, high-performance TypeScript toolkit focused on **Isomorphic HTTP Networking** and **Advanced Async Utilities** . Deep-zero dependencies.  
  **ES:** Un toolkit TypeScript ligero y de alto rendimiento enfocado en **Networking HTTP Isomórfico** y **Utilidades Asíncronas Avanzadas** . Cero dependencias.
 
