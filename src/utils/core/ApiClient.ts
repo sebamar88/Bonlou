@@ -225,7 +225,7 @@ const parseRetryAfter = (header: string | null): number | undefined => {
     const value = header?.trim() ?? "";
     if (/^\d+$/.test(value)) return Number(value) * 1000;
     // HTTP dates start with the day name; Date.parse alone accepts "-5"
-    const date = /^[a-z]{3}/i.test(value) ? Date.parse(value) : NaN;
+    const date = /^[a-z]{3}/i.test(value) ? Date.parse(value) : Number.NaN;
     return Number.isNaN(date) ? undefined : Math.max(0, date - Date.now());
 };
 
