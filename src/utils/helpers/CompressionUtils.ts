@@ -68,7 +68,7 @@ export class CompressionUtils {
         if (typeof globalThis !== "undefined" && globalThis.btoa) {
             return globalThis.btoa(str);
         }
-        /* v8 ignore end */
+        /* v8 ignore stop */
         // Node.js fallback
         /* v8 ignore next */
         return Buffer.from(str, "utf-8").toString("base64");
@@ -83,7 +83,7 @@ export class CompressionUtils {
         if (typeof globalThis !== "undefined" && globalThis.atob) {
             return globalThis.atob(str);
         }
-        /* v8 ignore end */
+        /* v8 ignore stop */
         // Node.js fallback
         /* v8 ignore next */
         return Buffer.from(str, "base64").toString("utf-8");
@@ -169,7 +169,7 @@ export class CompressionUtils {
                 // Fallback to simple compression
                 return this.compress(str);
             }
-            /* v8 ignore end */
+            /* v8 ignore stop */
         }
         // Browser fallback (unreachable in Node.js)
         /* v8 ignore next */
@@ -196,7 +196,7 @@ export class CompressionUtils {
                 }
                 return data.toString();
             }
-            /* v8 ignore end */
+            /* v8 ignore stop */
         }
         // Browser fallback (unreachable in Node.js)
         /* v8 ignore start */
@@ -204,7 +204,7 @@ export class CompressionUtils {
             return this.decompress(data);
         }
         return data.toString();
-        /* v8 ignore end */
+        /* v8 ignore stop */
     }
 
     /**
@@ -253,7 +253,7 @@ export class CompressionUtils {
             return this.decompress(data);
         }
         return data.toString();
-        /* v8 ignore end */
+        /* v8 ignore stop */
     }
 
     /**

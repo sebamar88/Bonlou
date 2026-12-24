@@ -78,7 +78,7 @@ export class ResponseValidator {
             /* v8 ignore start */
         } else if (schema.type === "boolean" && typeof data === "boolean") {
             errors.push(...this.validateBoolean(data, schema, path));
-            /* v8 ignore end */
+            /* v8 ignore stop */
         }
 
         return errors;

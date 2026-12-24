@@ -96,7 +96,7 @@ function inferType(data: unknown, name: string, depth = 0): string {
     if (depth > MAX_INFERENCE_DEPTH) {
         return `type ${name} = unknown; // max depth exceeded`;
     }
-    /* v8 ignore end */
+    /* v8 ignore stop */
 
     if (data === null) {
         return `type ${name} = null;`;
@@ -106,7 +106,7 @@ function inferType(data: unknown, name: string, depth = 0): string {
     if (data === undefined) {
         return `type ${name} = undefined;`;
     }
-    /* v8 ignore end */
+    /* v8 ignore stop */
 
     const type = typeof data;
 
@@ -135,7 +135,7 @@ function inferType(data: unknown, name: string, depth = 0): string {
         /* v8 ignore start */
     }
     return `type ${name} = unknown;`;
-    /* v8 ignore end */
+    /* v8 ignore stop */
 }
 
 /**

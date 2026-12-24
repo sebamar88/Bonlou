@@ -19,6 +19,95 @@ import { RequestQueue, RequestQueueOptions } from "../async/request-queue.js";
 import { RequestBatcher, BatchOptions } from "../async/request-batcher.js";
 import { safeSerialize } from "./SafeSerialization.js";
 
+const ABSOLUTE_URL = /^[a-z][a-z\d+\-.]*:\/\//i;
+
+// Names that only exist in this library: one is enough to mean "options"
+const LIBRARY_OPTION_KEYS = new Set([
+    "searchParams",
+    "errorLocale",
+    "timeoutMs",
+    "validateResponse",
+    "skipRetry",
+    "skipInterceptors",
+    "logHeaders",
+    "logSensitiveData",
+]);
+
+const oneOf =
+    (...values: string[]) =>
+    (value: unknown) =>
+        values.includes(value as string);
+const isObject = (value: unknown) =>
+    typeof value === "object" && value !== null;
+
+// Names that data can also use, so the value must be valid for fetch too
+const FETCH_OPTION_CHECKS = new Map<string, (value: unknown) => boolean>([
+    ["body", () => true],
+    ["headers", isObject],
+    ["signal", (value) => isObject(value) && "aborted" in (value as object)],
+    ["pipeline", (value) => isObject(value) && "process" in (value as object)],
+    [
+        "method",
+        (value) =>
+            typeof value === "string" &&
+            /^(get|head|post|put|patch|delete|options)$/i.test(value),
+    ],
+    ["mode", oneOf("cors", "no-cors", "same-origin", "navigate")],
+    ["credentials", oneOf("include", "omit", "same-origin")],
+    [
+        "cache",
+        oneOf(
+            "default",
+            "no-store",
+            "reload",
+            "no-cache",
+            "force-cache",
+            "only-if-cached"
+        ),
+    ],
+    ["redirect", oneOf("follow", "error", "manual")],
+    ["referrer", (value) => typeof value === "string"],
+    ["referrerPolicy", (value) => typeof value === "string"],
+    ["integrity", (value) => typeof value === "string"],
+    ["keepalive", (value) => typeof value === "boolean"],
+    ["window", (value) => value === null],
+]);
+
+// Runtime and framework extras: accepted next to an option, never enough alone
+const EXTRA_FETCH_KEYS = new Set([
+    "priority",
+    "duplex",
+    "dispatcher",
+    "next",
+    "cf",
+]);
+
+// Objects such as schemas are compared by identity
+const objectIds = new WeakMap<object, number>();
+let nextObjectId = 0;
+const batchKeyPart = (value: unknown) => {
+    if (typeof value !== "function" && !isObject(value)) return value;
+    const object = value as object;
+    if (!objectIds.has(object)) objectIds.set(object, nextObjectId++);
+    return { ref: objectIds.get(object) };
+};
+
+// Batched requests share a result only when every part of the request matches
+const defaultBatchKey = (
+    url: string,
+    { method, headers, body, ...rest }: RequestInit
+) =>
+    JSON.stringify([
+        method,
+        url,
+        headers,
+        body,
+        Object.entries(rest)
+            .filter(([, value]) => value !== undefined)
+            .sort(([a], [b]) => (a < b ? -1 : 1))
+            .map(([key, value]) => [key, batchKeyPart(value)]),
+    ]);
+
 export type QueryParamValue = string | number | boolean | null | undefined;
 export type QueryParam =
     | QueryParamValue
@@ -72,7 +161,14 @@ export interface RequestOptions<TResponse = unknown> extends Omit<
     "body"
 > {
     searchParams?: Record<string, QueryParam>;
-    body?: FormData | string | Blob | ArrayBuffer | Record<string, unknown>;
+    body?:
+        | FormData
+        | string
+        | Blob
+        | ArrayBuffer
+        | ArrayBufferView
+        | URLSearchParams
+        | Record<string, unknown>;
     errorLocale?: Locale;
     timeoutMs?: number;
     validateResponse?: ValidationSchema | SchemaAdapter<TResponse>;
@@ -175,7 +271,7 @@ export class ApiError extends Error {
             } catch {
                 parts.push(`Body: ${String(safeSerialize(this.body))}`);
             }
-            /* v8 ignore end */
+            /* v8 ignore stop */
         }
 
         if (this.stack) {
@@ -235,7 +331,8 @@ const GENERIC_ERROR_MESSAGE: Record<
 // Main API client
 // ------------------------------------
 export class ApiClient {
-    private readonly baseUrl: URL;
+    private readonly baseUrl?: URL;
+    private readonly basePath: string = "";
     private readonly headers: HeadersInit;
     private readonly fetchImpl: typeof fetch;
     private readonly locale: Locale;
@@ -299,7 +396,13 @@ export class ApiClient {
             );
         }
         const urlStr = String(url);
-        this.baseUrl = new URL(urlStr.endsWith("/") ? urlStr : `${urlStr}/`);
+        const withSlash = urlStr.endsWith("/") ? urlStr : `${urlStr}/`;
+        if (withSlash.startsWith("/")) {
+            // A base such as "/api" is resolved by the browser, not here
+            this.basePath = withSlash;
+        } else {
+            this.baseUrl = new URL(withSlash);
+        }
         this.headers = defaultHeaders ?? {};
         this.fetchImpl = fetchImpl ?? globalThis.fetch.bind(globalThis);
         this.locale = locale;
@@ -334,7 +437,12 @@ export class ApiClient {
 
         this.pool = pool ? new PromisePool(pool) : undefined;
         this._queue = queue ? new RequestQueue(queue) : undefined;
-        this._batcher = batch ? new RequestBatcher(batch) : undefined;
+        this._batcher = batch
+            ? new RequestBatcher({
+                  ...batch,
+                  keyFn: batch.keyFn ?? defaultBatchKey,
+              })
+            : undefined;
     }
 
     // -------------------------
@@ -589,6 +697,8 @@ export class ApiClient {
             !(body instanceof FormData) &&
             !(body instanceof Blob) &&
             !(body instanceof ArrayBuffer) &&
+            !ArrayBuffer.isView(body) &&
+            !(body instanceof URLSearchParams) &&
             !headers.has("Content-Type")
         ) {
             headers.set("Content-Type", "application/json");
@@ -619,7 +729,7 @@ export class ApiClient {
         let init: RequestInit = {
             ...rest,
             headers: headersObject,
-            body: preparedBody,
+            body: preparedBody as BodyInit | undefined,
             signal,
         };
 
@@ -698,7 +808,7 @@ export class ApiClient {
         if (err instanceof Error && err.name === "AbortError") {
             throw new ApiError(408, "Timeout", "Request timeout", null, true);
         }
-        /* v8 ignore end */
+        /* v8 ignore stop */
 
         // Enhanced logging for ApiError
         if (err instanceof ApiError) {
@@ -735,14 +845,28 @@ export class ApiClient {
             );
         }
 
-        // US4: RequestBatcher — time-window deduplication
-        if (this._batcher) {
-            const pathStr = String(path);
-            const method = (options.method ?? "GET").toUpperCase();
-            const proxyInit: RequestInit = { method };
-            return this._batcher.add<T>(pathStr, proxyInit, (_url, _init) =>
-                this.executeRequest(path, options)
-            );
+        // US4: RequestBatcher — time-window deduplication. Only requests that
+        // the key fully describes are shared. A caller's AbortSignal or a
+        // binary body would change the outcome, so those run alone.
+        if (this._batcher && !options.signal) {
+            const body = this.prepareBody(options.body);
+            if (body === undefined || typeof body === "string") {
+                const { searchParams, ...rest } = options;
+                const init: RequestInit = {
+                    ...rest,
+                    method: (options.method ?? "GET").toUpperCase(),
+                    headers: Object.fromEntries(
+                        this.mergeHeaders(
+                            options.headers
+                        ) as unknown as Iterable<[string, string]>
+                    ),
+                    body,
+                };
+                const url = this.buildUrl(path, searchParams);
+                return this._batcher.add<T>(url, init, () =>
+                    this.executeRequest(path, options)
+                );
+            }
         }
 
         // T026: legacy pool support (003) — if a pool is configured, route through it
@@ -768,86 +892,127 @@ export class ApiClient {
             logSensitiveData,
             ...requestOptions
         } = options;
+        const callerSignal = requestOptions.signal ?? undefined;
 
         const executeRequest = async (): Promise<T> => {
-            return this.circuitBreaker.execute(async () => {
-                const { errorLocale, ...rest } = requestOptions;
+            return this.circuitBreaker.execute(
+                async () => {
+                    const { errorLocale, ...rest } = requestOptions;
 
-                // Prepare request configuration
-                const { url, init, timeout, controller } =
-                    await this.prepareRequestConfig(
-                        path,
-                        requestOptions,
-                        skipInterceptors
-                    );
+                    // Prepare request configuration
+                    const { url, init, timeout, controller } =
+                        await this.prepareRequestConfig(
+                            path,
+                            requestOptions,
+                            skipInterceptors
+                        );
 
-                // Log request
-                const shouldLogHeaders = logHeaders ?? this.logHeaders;
-                const allowSensitiveLogs =
-                    logSensitiveData ?? this.logSensitiveData;
-                const headersForLog = shouldLogHeaders
-                    ? allowSensitiveLogs
-                        ? this.normalizeHeaders(init.headers)
-                        : this.redactHeaders(
-                              this.normalizeHeaders(init.headers)
-                          )
-                    : undefined;
-                const requestBodyForLog = allowSensitiveLogs
-                    ? rest.body
-                    : safeSerialize(rest.body);
+                    // Log request
+                    const shouldLogHeaders = logHeaders ?? this.logHeaders;
+                    const allowSensitiveLogs =
+                        logSensitiveData ?? this.logSensitiveData;
+                    const headersForLog = shouldLogHeaders
+                        ? this.headersForLog(init.headers, allowSensitiveLogs)
+                        : undefined;
+                    const requestBodyForLog = allowSensitiveLogs
+                        ? rest.body
+                        : safeSerialize(rest.body);
 
-                /* v8 ignore start */
-                this.logger?.debug("HTTP Request", {
-                    method: rest.method,
-                    url,
-                    ...(shouldLogHeaders ? { headers: headersForLog } : {}),
-                    body: requestBodyForLog,
-                });
-                /* v8 ignore end */
-
-                try {
-                    const response = await this.withTimeout(
-                        this.fetchImpl(url, init),
-                        timeout,
-                        controller
-                    );
-
-                    // Response interceptor
-                    const interceptorsEnabled =
-                        !!this.interceptors &&
-                        !this.disableInterceptors &&
-                        !skipInterceptors;
-                    const finalResponse =
-                        interceptorsEnabled && this.interceptors?.response
-                            ? await this.interceptors.response(response)
-                            : response;
-
-                    if (!finalResponse.ok) {
-                        throw await this.toApiError(finalResponse, errorLocale);
-                    }
-
-                    // Process response
-                    let data: unknown = await this.processResponse<T>(
-                        finalResponse,
-                        validateResponse
-                    );
-
-                    // Apply optional pipeline post-processing
-                    if (pipeline) {
-                        data = await pipeline.process(data as T);
-                    }
-
-                    this.logger?.debug("HTTP Response", {
-                        status: finalResponse.status,
+                    /* v8 ignore start */
+                    this.logger?.debug("HTTP Request", {
+                        method: rest.method,
                         url,
-                        data: allowSensitiveLogs ? data : safeSerialize(data),
+                        ...(shouldLogHeaders ? { headers: headersForLog } : {}),
+                        body: requestBodyForLog,
                     });
+                    /* v8 ignore stop */
 
-                    return data as T;
-                } catch (err: unknown) {
-                    this.handleRequestError(err, path, rest.method);
-                }
-            });
+                    // The timeout covers the whole exchange, response body included
+                    let timedOut = false;
+                    let rejectDeadline: (error: ApiError) => void = () => {};
+                    const deadline = new Promise<never>((_, reject) => {
+                        rejectDeadline = reject;
+                    });
+                    deadline.catch(() => {});
+                    // Some fetch implementations ignore the signal, so the deadline must win too
+                    const guard = <V>(pending: Promise<V>) =>
+                        Promise.race([pending, deadline]);
+                    const timer = setTimeout(() => {
+                        timedOut = true;
+                        controller.abort();
+                        rejectDeadline(
+                            new ApiError(
+                                408,
+                                "Timeout",
+                                "Request timeout",
+                                null,
+                                true
+                            )
+                        );
+                    }, timeout);
+
+                    try {
+                        const response = await guard(this.fetchImpl(url, init));
+
+                        // Response interceptor
+                        const interceptorsEnabled =
+                            !!this.interceptors &&
+                            !this.disableInterceptors &&
+                            !skipInterceptors;
+                        const finalResponse =
+                            interceptorsEnabled && this.interceptors?.response
+                                ? await this.interceptors.response(response)
+                                : response;
+
+                        if (!finalResponse.ok) {
+                            throw await guard(
+                                this.toApiError(finalResponse, errorLocale)
+                            );
+                        }
+
+                        // Process response
+                        let data: unknown = await guard(
+                            this.processResponse<T>(
+                                finalResponse,
+                                validateResponse
+                            )
+                        );
+
+                        // Apply optional pipeline post-processing
+                        if (pipeline) {
+                            data = await pipeline.process(data as T);
+                        }
+
+                        this.logger?.debug("HTTP Response", {
+                            status: finalResponse.status,
+                            url,
+                            data: allowSensitiveLogs
+                                ? data
+                                : safeSerialize(data),
+                        });
+
+                        return data as T;
+                    } catch (err: unknown) {
+                        // The caller chose to stop: not an error to log or convert
+                        if (!timedOut && callerSignal?.aborted) {
+                            throw callerSignal.reason;
+                        }
+                        const failure = timedOut
+                            ? new ApiError(
+                                  408,
+                                  "Timeout",
+                                  "Request timeout",
+                                  null,
+                                  true
+                              )
+                            : err;
+                        this.handleRequestError(failure, path, rest.method);
+                    } finally {
+                        clearTimeout(timer);
+                    }
+                },
+                (err) => this.countsAsCircuitFailure(err, callerSignal)
+            );
         };
 
         // Use retry policy unless explicitly skipped
@@ -861,6 +1026,7 @@ export class ApiClient {
             baseDelay: config.initialDelayMs,
             maxDelay: config.maxDelayMs,
             backoff: "exponential",
+            signal: callerSignal,
             shouldRetry: (err) =>
                 /* v8 ignore next */
                 config.shouldRetry?.(
@@ -868,6 +1034,10 @@ export class ApiClient {
                     0
                     /* v8 ignore next */
                 ) ?? false,
+        }).catch((err: unknown) => {
+            // A cancelled caller gets its own reason, not a RetryError
+            if (callerSignal?.aborted) throw callerSignal.reason;
+            throw err;
         });
     }
 
@@ -904,50 +1074,26 @@ export class ApiClient {
         if (typeof obj !== "object" || obj === null) {
             return false;
         }
-
-        // Si es un body binario u obvio, no son opciones
         if (
             obj instanceof FormData ||
             obj instanceof Blob ||
-            obj instanceof ArrayBuffer
+            obj instanceof ArrayBuffer ||
+            ArrayBuffer.isView(obj) ||
+            obj instanceof URLSearchParams
         ) {
             return false;
         }
 
-        const knownKeys = [
-            "searchParams",
-            "errorLocale",
-            "timeoutMs",
-            "validateResponse",
-            "skipRetry",
-            "skipInterceptors",
-            "logHeaders",
-            // También incluir keys de RequestInit que NO suelen estar en un body
-            "method",
-            "mode",
-            "credentials",
-            "cache",
-            "redirect",
-            "referrer",
-            "referrerPolicy",
-            "integrity",
-            "keepalive",
-            "window",
-        ];
-
-        const objKeys = Object.keys(obj);
-
-        // Si tiene alguna de las keys exclusivas de RequestOptions, es RequestOptions
-        const hasRequestOptionKey = objKeys.some((key) =>
-            knownKeys.includes(key)
+        const entries = Object.entries(obj);
+        if (entries.some(([key]) => LIBRARY_OPTION_KEYS.has(key))) return true;
+        return (
+            entries.some(([key]) => FETCH_OPTION_CHECKS.has(key)) &&
+            entries.every(
+                ([key, value]) =>
+                    EXTRA_FETCH_KEYS.has(key) ||
+                    FETCH_OPTION_CHECKS.get(key)?.(value) === true
+            )
         );
-
-        // Si tiene headers, verificamos que no sea un body que casualmente los incluya
-        // (por ejemplo, un objeto de configuración que se está enviando)
-        const hasHeaders = "headers" in obj;
-        const bodyHeuristic = objKeys.length < 5; // Heurística: si tiene pocas keys y tiene headers, es probable que sean opciones
-
-        return hasRequestOptionKey || (hasHeaders && bodyHeuristic);
     }
 
     private mergeHeaders(overrides?: HeadersInit) {
@@ -966,6 +1112,14 @@ export class ApiClient {
         return normalized;
     }
 
+    private headersForLog(
+        headers: HeadersInit | undefined,
+        allowSensitive: boolean
+    ) {
+        const normalized = this.normalizeHeaders(headers);
+        return allowSensitive ? normalized : this.redactHeaders(normalized);
+    }
+
     private redactHeaders(headers: Record<string, string>) {
         const redacted: Record<string, string> = {};
         for (const [key, value] of Object.entries(headers)) {
@@ -982,34 +1136,12 @@ export class ApiClient {
             body instanceof FormData ||
             typeof body === "string" ||
             body instanceof Blob ||
-            body instanceof ArrayBuffer
+            body instanceof ArrayBuffer ||
+            ArrayBuffer.isView(body) ||
+            body instanceof URLSearchParams
         )
             return body;
         return JSON.stringify(body);
-    }
-
-    private async withTimeout<T>(
-        promise: Promise<T>,
-        ms: number,
-        controller: AbortController
-    ): Promise<T> {
-        return new Promise((resolve, reject) => {
-            const timer = setTimeout(() => {
-                controller.abort();
-                reject(
-                    new ApiError(408, "Timeout", "Request timeout", null, true)
-                );
-            }, ms);
-            promise
-                .then((res) => {
-                    clearTimeout(timer);
-                    resolve(res);
-                })
-                .catch((err) => {
-                    clearTimeout(timer);
-                    reject(err);
-                });
-        });
     }
 
     private buildUrl(
@@ -1018,20 +1150,39 @@ export class ApiClient {
     ): string {
         const pathStr = String(path);
         const normalized = pathStr.startsWith("/") ? pathStr.slice(1) : pathStr;
-        const url = new URL(normalized, this.baseUrl);
+        const queryString = params
+            ? UrlHelper.stringify(params as Record<string, unknown>)
+            : "";
 
-        if (params) {
-            const queryString = UrlHelper.stringify(
-                params as Record<string, unknown>
-            );
-            if (queryString) {
-                url.search = url.search
-                    ? `${url.search}&${queryString}`
-                    : `?${queryString}`;
-            }
+        if (!this.baseUrl && !ABSOLUTE_URL.test(pathStr)) {
+            const joined = `${this.basePath}${normalized}`;
+            if (!queryString) return joined;
+            return `${joined}${joined.includes("?") ? "&" : "?"}${queryString}`;
+        }
+
+        const url = new URL(normalized, this.baseUrl);
+        if (queryString) {
+            url.search = url.search
+                ? `${url.search}&${queryString}`
+                : `?${queryString}`;
         }
 
         return url.toString();
+    }
+
+    /** 4xx answers (except 408 and 429) and caller cancellations do not trip the breaker. */
+    private countsAsCircuitFailure(err: unknown, signal?: AbortSignal) {
+        if (signal?.aborted) return false;
+        if (
+            err instanceof ApiError &&
+            err.status >= 400 &&
+            err.status < 500 &&
+            err.status !== 408 &&
+            err.status !== 429
+        ) {
+            return false;
+        }
+        return true;
     }
 
     private async toApiError(response: Response, locale?: Locale) {
