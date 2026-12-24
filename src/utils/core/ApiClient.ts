@@ -912,11 +912,7 @@ export class ApiClient {
                     const allowSensitiveLogs =
                         logSensitiveData ?? this.logSensitiveData;
                     const headersForLog = shouldLogHeaders
-                        ? allowSensitiveLogs
-                            ? this.normalizeHeaders(init.headers)
-                            : this.redactHeaders(
-                                  this.normalizeHeaders(init.headers)
-                              )
+                        ? this.headersForLog(init.headers, allowSensitiveLogs)
                         : undefined;
                     const requestBodyForLog = allowSensitiveLogs
                         ? rest.body
@@ -1114,6 +1110,14 @@ export class ApiClient {
             normalized[key] = value;
         });
         return normalized;
+    }
+
+    private headersForLog(
+        headers: HeadersInit | undefined,
+        allowSensitive: boolean
+    ) {
+        const normalized = this.normalizeHeaders(headers);
+        return allowSensitive ? normalized : this.redactHeaders(normalized);
     }
 
     private redactHeaders(headers: Record<string, string>) {
